@@ -55,7 +55,7 @@ It needs PostgreSQL and these variables: `APNS_KEY_FILE` (the .p8 key), `APNS_KE
 
 ## Compiling the addresses into the app
 
-1. Replace the addresses in `zenvira/servers.conf`. An invalid line fails the build.
+1. Replace the addresses in `zenvira/servers.conf`. Then run `cabal test simplex-chat-test --test-option=-m --test-option="Random servers"`: an invalid line makes the app fail at start, and the test shows it.
 2. Replace the `.example` hosts of verified links, see [SIGNING.md](./SIGNING.md#verified-links).
 3. `scripts/zenvira/check-release.sh` must pass.
 4. Build the core library, then the apps.

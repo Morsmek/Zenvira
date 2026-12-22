@@ -6,14 +6,13 @@
 
 -- | Preset operator, servers and contacts of Zenvira.
 --
--- Servers are configured in zenvira/servers.conf.
+-- Servers are configured in zenvira/servers.conf. The file is validated by tests and not when it is compiled:
+-- a splice that calls a function of this package makes GHC load simplexmq, which fails in Android and iOS builds.
 module Simplex.Chat.Operators.Zenvira where
 
-import qualified Data.ByteString.Char8 as B
 import Data.FileEmbed (embedFile)
 import qualified Data.List.NonEmpty as L
 import qualified Data.Text as T
-import Language.Haskell.TH (litE, stringL)
 import Simplex.Chat.Operators
 import Simplex.Chat.Operators.ServersConf (ServersConf (..), parseServersConf, serversConfHosts)
 import Simplex.Chat.Protocol (mkRelayProfile)
@@ -22,14 +21,7 @@ import Simplex.Messaging.Agent.Store.Entity
 import Simplex.Messaging.Protocol (NtfServer, ProtocolType (..))
 
 zenviraServers :: ServersConf
-zenviraServers =
-  either error id . parseServersConf $
-    B.pack
-      $( let s = $(embedFile "zenvira/servers.conf")
-          in case parseServersConf s of
-              Right _ -> litE $ stringL $ B.unpack s
-              Left e -> fail $ "zenvira/servers.conf: " <> e
-       )
+zenviraServers = either (error . ("zenvira/servers.conf: " <>)) id $ parseServersConf $(embedFile "zenvira/servers.conf")
 
 -- .onion hosts are not included, clients that use them fall back to these hosts to match the operator
 zenviraDomains :: [String]
