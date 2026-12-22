@@ -98,7 +98,7 @@ start() {
     setsid "$app_dir/bin/simplex" < /dev/null >> "$UI_OUT/app.log" 2>&1 &
   echo $! > "$state/app.pid"
 
-  if ! timeout 120 xdotool search --sync --onlyvisible --name '^SimpleX$' > "$state/window"; then
+  if ! timeout 120 xdotool search --sync --onlyvisible --name '^Zenvira$' > "$state/window"; then
     echo "error: no app window after 120 s"
     return 1
   fi

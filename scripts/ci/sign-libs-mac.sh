@@ -3,7 +3,7 @@
 set -euo pipefail
 
 libs=$1
-team=5NN7GUYB6T
+team=$APPLE_TEAM_ID
 keychain=/tmp/simplex.keychain
 temp=$(mktemp -d)
 trap 'rm -rf "$keychain" "$temp"' EXIT
@@ -18,7 +18,7 @@ security list-keychains -s $(security list-keychains | xargs) "$keychain"
 
 for lib in "$libs"/*.dylib; do
   codesign --remove-signature "$lib"
-  codesign --timestamp --options runtime --force --sign "Developer ID Application: SimpleX Chat Ltd ($team)" --keychain "$keychain" "$lib"
+  codesign --timestamp --options runtime --force --sign "$APPLE_SIGNING_IDENTITY" --keychain "$keychain" "$lib"
 done
 
 ditto -c -k --keepParent "$libs" "$temp/libs.zip"
