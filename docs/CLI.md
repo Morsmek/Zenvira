@@ -54,19 +54,7 @@ See [Encryption Primitives Used](https://github.com/simplex-chat/simplexmq/blob/
 
 #### Linux and MacOS
 
-To **install** or **update** `simplex-chat`, you should run the install script. To do that, use the following cURL or Wget command:
-
-```sh
-curl -o- https://raw.githubusercontent.com/simplex-chat/simplex-chat/stable/install.sh | bash
-```
-
-```sh
-wget -qO- https://raw.githubusercontent.com/simplex-chat/simplex-chat/stable/install.sh | bash
-```
-
-Once the chat client downloads, you can run it with `simplex-chat` command in your terminal.
-
-Alternatively, you can manually download the chat binary for your system from the [latest stable release](https://github.com/simplex-chat/simplex-chat/releases) and make it executable as shown below.
+Download the binary for your system from [Zenvira releases](https://github.com/Morsmek/Zenvira/releases), if there are any, or build it from source as described below, and make it executable. The binary keeps the name `simplex-chat`.
 
 ```sh
 chmod +x <binary>

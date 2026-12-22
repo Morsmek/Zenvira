@@ -4,12 +4,12 @@ title: Making connections
 # Connect to somebody in the chat
 
 Because you have no identifier on the SimpleX network, nobody can contact you
-unless you share a 1-time link or your SimpleX address, as a QR code or a
+unless you share a 1-time link or your Zenvira address, as a QR code or a
 link, or a SimpleX name registered for your address. Members of groups you join
 can also send you contact requests, when direct messages are allowed in the
 group.
 
-Your SimpleX address is optional. You can change or delete it without losing any
+Your Zenvira address is optional. You can change or delete it without losing any
 of your connections, for example when you receive spam contact requests.
 
 Private Connection — connect using a 1-time link, or its QR code shown in person
@@ -21,7 +21,7 @@ create your own group, see [Groups](./secret-groups.md).
 Channel — join a channel via its link or its SimpleX name, see
 [Channels](./channels.md).
 
-## Your SimpleX contact address
+## Your Zenvira contact address
 
 You can [create an optional long term
 address](./app-settings.md#your-simplex-contact-address) for other people to
@@ -32,20 +32,20 @@ platforms, or in email signatures.
 When people connect to you via this address, you will receive a connection
 request that you can accept or reject. You can configure an automatic acceptance
 of connection request and an automatic welcome message that will be sent to the
-new contacts. You can also share this address as part of your SimpleX profile,
+new contacts. You can also share this address as part of your Zenvira profile,
 so group members can connect to you (in the groups that allow direct messages
-and SimpleX links), and your contacts can share it with others - if this is
+and Zenvira links), and your contacts can share it with others - if this is
 something that you want.
 
 If you start receiving too many requests via this address it is always safe to remove it – all the connections you created via this address will remain active, as this address is not used to deliver the messages.
 
-### Comparison of 1-time invitation links and SimpleX Contact addresses
+### Comparison of 1-time invitation links and Zenvira Contact addresses
 
 <table>
   <tr>
     <th></th>
     <th>1-time invitation link</th>
-    <th>SimpleX contact address</th>
+    <th>Zenvira contact address</th>
   </tr>
   <tr>
     <td>Can be used many times?</td>
@@ -75,7 +75,7 @@ If you start receiving too many requests via this address it is always safe to r
   <tr>
     <td>Advantages over other platforms</td>
     <td>There is no direct analogy, other platforms don’t offer one-time invitations without any fixed part identifying the user.</td>
-    <td>Unlike addresses in other platforms, SimpleX addresses are not used to deliver the messages &mdash; only the initial connection requests.<br>It means that removing this address will not break the contacts made via it (like changing an email address would), it would only prevent new connections, which makes it a good solution against spam and abuse.</td>
+    <td>Unlike addresses in other platforms, Zenvira addresses are not used to deliver the messages &mdash; only the initial connection requests.<br>It means that removing this address will not break the contacts made via it (like changing an email address would), it would only prevent new connections, which makes it a good solution against spam and abuse.</td>
   </tr>
   <tr>
     <td>Vulnerability to attacks</td>
@@ -96,7 +96,7 @@ If you start receiving too many requests via this address it is always safe to r
 
 ## Connect via a link or a name
 
-To connect via a 1-time link or a SimpleX address that you received:
+To connect via a 1-time link or a Zenvira address that you received:
 
 - Tap the pencil button, then "Scan / Paste link" (iOS), "Paste link / Scan"
   (Android) or "Paste link" (desktop), and paste the link, or scan its QR code

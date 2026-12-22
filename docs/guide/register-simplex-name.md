@@ -36,8 +36,6 @@ Setting up a name takes two parts. On the website you register the name and add
 your link, so people can find your link by name. In the app you set the same name
 on your profile - to prevent any other names from opening your profile or channel.
 
-![Steps to register a SimpleX name](./diagrams/simplex-name-steps.svg)
-
 ## Step 1. Create a wallet
 
 Install MetaMask (browser extension or mobile app) and create a wallet. Write
@@ -53,11 +51,7 @@ name you want in **Search for a name** and open it. Choose how many years to
 register for, then tap **Next**. Names are currently 6 characters or more, and
 some names are reserved.
 
-![Register your name and choose the registration period](./images/register-name.png)
-
 On **Create your profile**, paste your SimpleX link into the matching field:
-
-![Create your profile](./images/create-your-profile.png)
 
 - **SimpleX contact** for one-to-one chats. Copy your address from the app
   (**Create SimpleX address**) and paste it here. People reach it with `@name`.
@@ -81,8 +75,6 @@ blockchain can see which name you want. The wait lets that first transaction
 settle, and the second transaction then reveals and claims the name. Without this
 two-step process, someone could see your registration in progress and grab the
 name before you.
-
-![The three steps to secure your name](./images/before-we-start.png)
 
 ## Step 3. Check what the app sees
 

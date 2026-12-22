@@ -37,8 +37,6 @@ signature. Messages can also be signed, see [Message signing](#message-signing).
 
 ## Create a channel
 
-<img src="./images/channels-create.png" alt="Create public channel screen with the channel name field, Configure relays and Create public channel" width="300">
-
 1. Tap the pencil button in the chat list, then tap **Create public channel**.
 2. Tap the picture to add a channel image, and enter the channel name.
 3. Tap **Create public channel**.
@@ -127,7 +125,7 @@ With **Share via chat**, you choose a chat, and the app adds a channel card to
 your message there. Recipients tap the card to open the channel.
 
 To let people find the channel by a name, the owner taps **Get SimpleX name
-(BETA)** in the chat info, below the channel link. See [Registering a SimpleX
+(BETA)** in the chat info, below the channel link. See [Registering a Zenvira
 name](./register-simplex-name.md).
 
 To show a preview of the channel on a website, see [Channel
@@ -135,7 +133,7 @@ webpage](./channel-webpage.md).
 
 ## Chat relays
 
-Chat relays forward channel messages to subscribers. The SimpleX Chat server
+Chat relays forward channel messages to subscribers. The Zenvira server
 operator provides preset relays, and you can add your own.
 
 Tap **Chat relays** in the channel's chat info to see the relays and their

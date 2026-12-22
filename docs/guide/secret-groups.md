@@ -11,8 +11,6 @@ them from there. For large audiences, use [channels](./channels.md).
 
 ## Creating a group
 
-<img src="./images/groups-create.png" alt="Create group screen with the group name field, the Create group button and the Incognito switch" width="330"> <img src="./images/groups-chat.png" alt="A group conversation with messages from several members" width="330">
-
 - Tap on the pencil button in the lower right-hand of the chat list.
 - Tap on "Create group".
 - Enter group display name.
@@ -26,7 +24,7 @@ members](#adding-members) later.
 
 On the group page, in "Group preferences", group owners can choose whether to
 allow disappearing messages, direct messages, deleting for everyone, message
-reactions, voice messages, files and media, SimpleX links, and visible history
+reactions, voice messages, files and media, Zenvira links, and visible history
 for new members.
 
 ## Adding members
@@ -77,8 +75,6 @@ Moderators, admins and owners can act only on members with the same or a lower
 role.
 
 ## Link to join group
-
-<img src="./images/groups-info.png" alt="Group page as seen by an admin, with Create group link" width="288">
 
 If you are a group owner or admin, you can create a link that can be used by anyone to join the group, making a group more public.
 

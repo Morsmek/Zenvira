@@ -1,0 +1,78 @@
+# Servers
+
+Zenvira uses the servers of SimpleXMQ without changes, except for the notification server. The addresses compiled into the app are placeholders (`*.zenvira.example`): **until they are replaced, a new profile cannot connect to anybody**, unless the user adds servers in Settings - Network & servers.
+
+| Server | Purpose | Needed for | Files |
+|---|---|---|---|
+| SMP | passes on messages | everything; at least 2, better 3, at different providers | `zenvira/deploy/smp` |
+| XFTP | stores encrypted files until they are received | files, voice messages, videos; at least 2 | `zenvira/deploy/xftp` |
+| TURN | relays calls when no direct connection is possible | calls | `zenvira/deploy/turn` |
+| NTF | sends notifications via Apple | instant notifications on iOS | `zenvira/deploy/ntf` |
+
+Each needs its own host, as all of them use port 443.
+
+## Message server
+
+On a host with Docker, DNS records for its domain, and open ports 80, 443 and 5223:
+
+```sh
+cp .env.example .env    # set ADDR and SMP_VERSION
+docker compose up -d
+docker compose logs smp-server | grep "smp://"
+```
+
+The last command prints the address, `smp://<fingerprint>@<host>`. The fingerprint is the hash of the server's CA certificate: apps refuse a server that has another one.
+
+**Back up `smp_configs` offline.** If its CA key is lost, all connections of all users via this server are lost, too. For better security, keep `ca.key` only offline, see [Private keys](../SERVER.md#private-keys).
+
+## File server
+
+The same with `zenvira/deploy/xftp`, port 443, `ADDR`, `XFTP_VERSION` and `QUOTA`. The address begins with `xftp://`.
+
+## Call relay
+
+Install `coturn`, copy `zenvira/deploy/turn/turnserver.conf` to `/etc/turnserver.conf`, and replace the credential, the domain and the certificate. See [WEBRTC.md](../WEBRTC.md) for the ports.
+
+Then replace `turn.zenvira.example` and `REPLACE_TURN_CREDENTIAL` in:
+
+- `packages/simplex-chat-webrtc/src/call.ts` and the file compiled from it, `apps/multiplatform/common/src/commonMain/resources/assets/www/call.js`
+- `apps/ios/Shared/Views/Call/WebRTCClient.swift`
+
+The credential can be extracted from the app. The configuration therefore limits bandwidth and refuses private addresses.
+
+## Notification server (iOS)
+
+It signs its requests with your Apple key, and Apple accepts them only for your app, so the servers of SimpleX Chat Ltd cannot notify Zenvira. The bundle ID and the team ID are constants in upstream's code; `zenvira-apns.patch` changes them:
+
+```sh
+git clone https://github.com/simplex-chat/simplexmq && cd simplexmq
+git checkout 30d3edf0e272c2da0af64f83dce9b7d53a5f1eb2
+git apply <Zenvira>/zenvira/deploy/ntf/zenvira-apns.patch
+cabal build -fserver_postgres exe:ntf-server
+```
+
+It needs PostgreSQL and these variables: `APNS_KEY_FILE` (the .p8 key), `APNS_KEY_ID`, `APNS_TEAM_ID`. Then `ntf-server init --fqdn <host>` prints its address, and `ntf-server start` runs it. As the server is modified, its source must be offered to its users (AGPL, section 13).
+
+## Compiling the addresses into the app
+
+1. Replace the addresses in `zenvira/servers.conf`. An invalid line fails the build.
+2. Replace the `.example` hosts of verified links, see [SIGNING.md](./SIGNING.md#verified-links).
+3. `scripts/zenvira/check-release.sh` must pass.
+4. Build the core library, then the apps.
+
+In existing profiles, the apps add new preset servers at the next start. The connections made via a removed server keep using it, so do not switch it off until they have moved.
+
+## Trying it without own domains
+
+Local servers on one computer, for development:
+
+```sh
+SMP_SERVER_CFG_PATH=... smp-server init --yes --no-password --ip 127.0.0.1 --disable-web
+smp-server start
+```
+
+`scripts/zenvira/smoke-test.mjs` starts a message server and a file server like this, and tests the terminal app with them.
+
+## Web pages of the message server
+
+The message server shows a page when a link is opened in a browser, and serves the files that confirm [verified links](./SIGNING.md#verified-links). Both are compiled into the server, and written to `/var/opt/simplex/www` at each start. The published image has the pages and the app IDs of SimpleX Chat, so to serve your own, change `apps/common/Web/static` of simplexmq and build the image from its `Dockerfile`, then set its name as `SIMPLEX_IMAGE` in `.env`. This does not change the protocol. As the server is then modified, its source must be offered to its users.

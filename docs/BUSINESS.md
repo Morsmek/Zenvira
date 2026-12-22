@@ -75,9 +75,7 @@ To install SimpleX Chat CLI in the cloud, follow this:
 
 4. Install CLI:
 
-   ```sh
-   curl -o- https://raw.githubusercontent.com/simplex-chat/simplex-chat/stable/install.sh | bash
-   ```
+   See [CLI guide](./CLI.md#download-chat-client).
 
 5. Run the CLI:
 

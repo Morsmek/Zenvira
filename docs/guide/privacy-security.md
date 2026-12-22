@@ -3,7 +3,7 @@ title: Privacy & security
 ---
 # Privacy and Security
 
-SimpleX Chat default configuration aims to balance privacy, security and convenience. You may want to change the default options.
+Zenvira default configuration aims to balance privacy, security and convenience. You may want to change the default options.
 
 This page lists the main features and options that affect privacy and security.
 
@@ -25,9 +25,7 @@ messages." See [How channels work](./channels.md#how-channels-work).
 
 ## Security code verification
 
-<img src="./images/privacy-security-verify-code.png" alt="Security code on iOS" width="288">
-
-SimpleX Chat always establishes connection via link passed via an independent
+Zenvira always establishes connection via link passed via an independent
 channel, so servers cannot substitute the encryption keys. In some scenarios,
 the invitation links can be substituted in transit (MITM attack). To protect
 against such attacks, you should verify the security code with your contacts:
@@ -49,7 +47,7 @@ This can be validated by one of the following:
 You can verify the security code of a group member in the same way, in the
 member's info.
 
-Read more in [this post](../../blog/20230103-simplex-chat-v4.4-disappearing-messages.md#connection-security-verification)
+Read more in [this post](https://github.com/simplex-chat/simplex-chat/blob/stable/blog/20230103-simplex-chat-v4.4-disappearing-messages.md#connection-security-verification)
 
 ## Database passphrase
 

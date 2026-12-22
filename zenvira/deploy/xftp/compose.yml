@@ -1,0 +1,17 @@
+# File relay. Based on scripts/docker/docker-compose-xftp.yml of simplexmq (AGPLv3). See docs/zenvira/SERVERS.md
+name: zenvira-xftp
+
+services:
+  xftp-server:
+    image: ${SIMPLEX_XFTP_IMAGE:-simplexchat/xftp-server:${XFTP_VERSION:?"Please pin the server version."}}
+    environment:
+      ADDR: ${ADDR?"Please specify the domain."}
+      QUOTA: ${QUOTA?"Please specify disk quota."}
+      PASS: ${PASS:-}
+    volumes:
+      - ./xftp_configs:/etc/opt/simplex-xftp
+      - ./xftp_state:/var/opt/simplex-xftp
+      - ./xftp_files:/srv/xftp
+    ports:
+      - 443:443
+    restart: unless-stopped

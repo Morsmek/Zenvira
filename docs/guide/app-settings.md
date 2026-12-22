@@ -23,7 +23,7 @@ The menu also has **Use from desktop** (iOS and Android) or **Link a mobile**
 Tap on your avatar/name to update your current profile names and avatar.
 
 Display name can have spaces, but it is recommended to use latin characters and
-numbers to make it easier to type these names to the users who use [SimpleX Chat
+numbers to make it easier to type these names to the users who use [Zenvira
 for the terminal](../CLI.md) (CLI).
 
 **Please note**: When you save your profile, the update will be sent to all your contacts (excluding the contacts with whom your incognito profiles were shared). If you have a large number of contacts it can take several seconds.
@@ -34,7 +34,7 @@ This page allows adding and configuring your chat profiles. Please see [Your cha
 
 ### Incognito
 
-This feature is unique to SimpleX Chat – it is independent from chat profiles.
+This feature is unique to Zenvira – it is independent from chat profiles.
 
 When you choose "Incognito" for a new connection, your current profile name and
 image are not shared with this contact or group. It allows connections with
@@ -44,9 +44,7 @@ or group.
 
 Please read more in [Incognito mode](./chat-profiles.md#incognito-mode).
 
-### Your SimpleX contact address
-
-<img src="./images/making-connections-address.png" alt="SimpleX address" width="288">
+### Your Zenvira contact address
 
 This page allows you to create a long term address that can be used by other people to connect with you. Unlike 1-time invitation links, these addresses can be used many times, that makes them good to share online, e.g. on other social media platforms.
 
@@ -78,8 +76,6 @@ preferences".
 Tap **Settings** in the menu to open these settings, see [Opening the app
 settings](#opening-the-app-settings).
 
-<img src="./images/app-settings-settings.png" alt="Your settings on iOS" width="288">
-
 **Migrate to another device** is described in [Managing
 data](./managing-data.md#migrate-to-another-device), and **Audio & video calls**
 in [Audio & video calls](./audio-video-calls.md).
@@ -91,7 +87,7 @@ periodic or only when the app is running. On iOS, the third mode is **No push
 server**: the app checks messages in the background when iOS allows it. There
 are some differences in how these options work on iOS and Android, see
 [Notifications](./notifications.md). Please read more in [this
-post](../../blog/20220404-simplex-chat-instant-notifications.md) about how
+post](https://github.com/simplex-chat/simplex-chat/blob/stable/blog/20220404-simplex-chat-instant-notifications.md) about how
 notifications work.
 
 You can also configure whether the message preview is shown when the message
@@ -109,10 +105,10 @@ change other network settings.
 
 #### SMP servers
 
-By default, the app uses the servers of two preset operators, SimpleX Chat and
-Flux. You can disable them and add your own servers in **Your servers**. When
-more than one operator is enabled, the app uses different operators in each
-conversation to protect your privacy.
+By default, the app uses the servers operated by Zenvira. You can disable them
+and add your own servers in **Your servers**. When more than one operator is
+enabled, the app uses different operators in each conversation to protect your
+privacy.
 
 This page also allows testing the connection with the servers.
 
@@ -168,8 +164,6 @@ the **Connection** mode is available with developer options.
 
 #### Advanced network settings
 
-<img src="./images/app-settings-advanced-network-settings.png" alt="Advanced network settings on iOS" width="330">
-
 If your network is slow, and connections to the servers keep failing (the server
 status icon in the chat list toolbar shows it), please increase TCP and protocol
 timeouts in this page.
@@ -182,9 +176,9 @@ address, private routing uses your SMP servers to deliver messages." By default,
 
 This page is labelled **Your privacy** in the app settings.
 
-#### SimpleX Lock
+#### Zenvira Lock
 
-SimpleX Lock when enabled requires to pass the device authentication or to enter
+Zenvira Lock when enabled requires to pass the device authentication or to enter
 the app passcode when you open the app or use some security- or
 privacy-sensitive features. You choose it in **Lock mode** (iOS and Android);
 the desktop app uses the app passcode.
@@ -196,7 +190,7 @@ To enable it later:
 
 - [Open the app settings](#opening-the-app-settings).
 - Tap on "Your privacy".
-- Tap on "SimpleX Lock" and toggle on "Enable lock".
+- Tap on "Zenvira Lock" and toggle on "Enable lock".
 - Confirm your phone credentials, or set the app passcode.
 
 Done! Now you will be required to authenticate when you start or resume the app
@@ -226,12 +220,12 @@ link preview from the website. The first time you type a link, the app asks
 - Tap on "Your privacy".
 - Toggle on "Send link previews".
 
-#### SimpleX Links
+#### Zenvira Links
 
 This option is in [Developer tools](#developer-tools), in the section
 **Deprecated options**.
 
-This option affects how the links to connect to other SimpleX users or to join groups are shown in the conversations. You can choose between:
+This option affects how the links to connect to other Zenvira users or to join groups are shown in the conversations. You can choose between:
 
 - _description_ (default): only the link description and server host name are shown. The link won't be opened in the browser.
 - _full link_: the full link is shown. The link will still not be opened in the browser.
@@ -262,26 +256,9 @@ Read more in [Managing data](./managing-data.md) page.
 
 In the app settings, it is labelled **Help & support**.
 
-This section has information on how to use the app and the links to connect to the team. Please use [Send questions and ideas](https://simplex.chat/contact#/?v=1&smp=smp%3A%2F%2FPQUV2eL0t7OStZOoAsPEV2QYWt4-xilbakvGUGOItUo%3D%40smp6.simplex.im%2FK1rslx-m5bpXVIdMZg9NLUZ_8JBm8xTt%23%2F%3Fv%3D1%26dh%3DMCowBQYDK2VuAyEALDeVe-sG8mRY22LsXlPgiwTNs9dbiLrNuA7f3ZMAJ2w%253D%26srv%3Dbylepyau3ty4czmn77q4fglvperknl4bi2eb2fdy2bh4jxtf32kf73yd.onion) to connect to us via the chat to ask any questions, make any suggestions and report any issues.
+This section has information on how to use the app, and a link to report issues on GitHub.
 
-## Support SimpleX Chat
-
-Tap **Support SimpleX** in the app settings to get a supporter badge, see
-[Supporter badges](./supporter-badges.md).
-
-These links are in **Help & support**, in the section **Support the project**:
-
-- contribute - the link to the information about how to contribute and to donate to the project.
-- rate the app - rate and review it on the App Store or Play Store - your feedback helps a lot.
-- star on GitHub - that also helps us grow very much.
-
-The app settings also have **Crowdfunding on Wefunder**, in the section **Own a
-part of SimpleX Chat**: it opens **Invest in SimpleX Chat**, with a link to the
-SimpleX Chat crowdfunding on Wefunder. It is shown in the iOS app and in the
-Android app from Google Play when the store country is the United States or is
-not known, and in the desktop app and other Android builds in every country.
-
-Thank you for your support!
+**About Zenvira** in the same section has the version, the license, the link to the source code and the list of the open-source components.
 
 ## Developer tools
 

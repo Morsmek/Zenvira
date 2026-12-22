@@ -23,8 +23,6 @@ To open your chat database settings:
 
 ### Database passphrase
 
-<img src="./images/managing-data-passphrase.png" alt="Database passphrase screen on iOS with Save passphrase in Keychain turned on" width="300">
-
 By default, database passphrase is random, you have to set it manually to be able to export it.
 
 To set your own passphrase, tap **Database passphrase**, enter it in **New
@@ -64,12 +62,10 @@ asks for the passphrase of the imported database.
 
 ### Delete database
 
-Here you can delete your chat database. All your SimpleX Chat data will be lost,
+Here you can delete your chat database. All your Zenvira data will be lost,
 unless you have just exported the chat database.
 
 ## Delete files and media
-
-<img src="./images/managing-data-chat-data.png" alt="Chat data screen on iOS with Delete messages after, Database passphrase and export, and Delete all files" width="300">
 
 You can delete all sent and received files and media stored in the app with
 **Delete all files** in **Chat data**, without deleting the messages. When you

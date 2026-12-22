@@ -6,7 +6,7 @@ title: Notifications
 The app shows notifications for new messages, contact requests, new contacts and
 calls. How it receives messages in the background depends on the platform. iOS
 does not allow apps to run a background service, so the iOS app can use the
-SimpleX Chat push server, which sends notifications through Apple's push
+Zenvira push server, which sends notifications through Apple's push
 service. The Android app receives messages itself, without a push server. The
 desktop app receives messages while it runs.
 
@@ -16,8 +16,6 @@ see [Choose notifications mode](./README.md#choose-notifications-mode). The
 default mode is **Instant**. You can change it later in the settings.
 
 ## Notifications on iOS
-
-<img src="./images/notifications-ios-modes.png" alt="iOS Push notifications screen with the modes Instant, Periodic and No push server" width="300">
 
 There are three modes:
 
@@ -47,12 +45,10 @@ server**. **Test notifications** checks the connection to the push server and
 the notification token of your device. If there is a problem, the app shows
 **Notifications error** with **Register**, which registers the token again.
 
-If notifications for SimpleX Chat are turned off in the iOS settings, the app
+If notifications for Zenvira are turned off in the iOS settings, the app
 shows **Notifications are disabled!** with **Open Settings**.
 
 ## Notifications on Android
-
-<img src="./images/notifications-android-modes.png" alt="Android Private notifications screen with the modes Instant, Periodic and When app is running" width="300">
 
 The Android app receives messages itself, with a background service or with
 periodic checks. The modes have different names at the first start and in the
@@ -67,7 +63,7 @@ settings:
 To change the mode, open **Settings**, tap **Notifications**, then
 **Notification service**, and choose a mode.
 
-While the service runs, Android shows the notification **SimpleX Chat service**
+While the service runs, Android shows the notification **Zenvira service**
 with **Receiving messages…**. Its **Hide** button opens the system settings of
 this notification.
 
@@ -97,8 +93,8 @@ in [Appearance](./app-settings.md#appearance), and the app keeps running in the
 system tray. The first time you close the window, the app asks **Minimize to
 tray?** with **Close the app** and **Minimize to tray**. Messages are not
 received after the app is closed. The tray icon shows a dot when there are
-unread messages, and its tooltip shows how many. Its menu has **Show SimpleX**
-and **Quit SimpleX**. **Close to tray** is available when the system has a tray.
+unread messages, and its tooltip shows how many. Its menu has **Show Zenvira**
+and **Quit Zenvira**. **Close to tray** is available when the system has a tray.
 
 ## Notifications and the database passphrase
 
@@ -151,4 +147,4 @@ profiles are always muted. To mute or unmute a profile, see [Hiding and muting
 chat profiles](./chat-profiles.md#hiding-and-muting-chat-profiles).
 
 The design of notifications on iOS and Android is explained in [this
-post](../../blog/20220404-simplex-chat-instant-notifications.md).
+post](https://github.com/simplex-chat/simplex-chat/blob/stable/blog/20220404-simplex-chat-instant-notifications.md).

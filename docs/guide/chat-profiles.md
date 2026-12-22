@@ -5,17 +5,17 @@ title: Chat profiles
 
 ## Creating additional chat profiles
 
-SimpleX Chat allows creating as many chat profiles as you like. Same as the first
+Zenvira allows creating as many chat profiles as you like. Same as the first
 profile, they are stored on your device and shared only with your contacts. You
 can use different profiles, for example for family and work, or one with a
 pseudonym. All of them receive messages at the same time.
 
-To create an additional SimpleX Chat profile:
+To create an additional Zenvira profile:
 
 - Tap your profile image in the chat list toolbar to open the profile menu.
 - Select "Your chat profiles".
 - Tap on "Add profile".
-- Unlock via fingerprint or PIN, if you have [SimpleX
+- Unlock via fingerprint or PIN, if you have [Zenvira
   Lock](./app-settings.md#simplex-lock) enabled.
 - Create a new profile by inputting your display name, and optionally a bio and
   a profile image.
@@ -24,8 +24,6 @@ To create an additional SimpleX Chat profile:
 ## Hiding and muting chat profiles
 
 v4.6 added the ability to mute and to hide chat profiles.
-
-<img src="./images/chat-profiles-hide-profile.png" alt="Hide profile screen with the fields Password to show and Confirm password" width="300">
 
 These actions are available via long-press (Android), swipe right (iOS) or
 right-click (desktop) on the profile in the list.
@@ -43,7 +41,7 @@ You can also switch profile via "Your chat profiles" in the same menu.
 
 ## Incognito mode
 
-This feature is unique to SimpleX Chat – it is independent from chat profiles.
+This feature is unique to Zenvira – it is independent from chat profiles.
 
 When you choose "Incognito" for a new connection, your currently chosen profile
 name and image are hidden from this contact, group or channel. It allows
@@ -78,7 +76,7 @@ To edit your profile:
 
 ## Move your chat profiles to another device
 
-SimpleX Chat stores all user data on client devices using a portable encrypted
+Zenvira stores all user data on client devices using a portable encrypted
 database format that can be exported and transferred to any supported device.
 
 You can move all profiles with "Migrate to another device" in the app settings:
@@ -87,12 +85,12 @@ you scan a QR code or paste a link, see [Migrate to another
 device](./managing-data.md#migrate-to-another-device). You can also export the
 database to a file and import it on the new device.
 
-To export your SimpleX Chat data:
+To export your Zenvira data:
 
 - [Open the app settings](./app-settings.md#opening-the-app-settings).
 - Select "Chat data", then "Database passphrase & export".
 - Stop chat by toggling "Chat is running" (tap "Stop” in the confirmation dialog).
-- Confirm it with fingerprint or PIN, in case you have [SimpleX Lock](./app-settings.md#simplex-lock) enabled.
+- Confirm it with fingerprint or PIN, in case you have [Zenvira Lock](./app-settings.md#simplex-lock) enabled.
 - If you didn't set it before, [set a
   passphrase](./managing-data.md#database-passphrase) in "Database passphrase".
   Initially, the database is encrypted with a random passphrase that is stored
@@ -101,10 +99,10 @@ To export your SimpleX Chat data:
 - Tap on "Export database" - it won't allow exporting unless you have set a passphrase.
 - Save the file on your device or share it via any available option.
 
-To import your SimpleX Chat data in the app on another device:
+To import your Zenvira data in the app on another device:
 
 - Transfer the database file to the new device.
-- Install SimpleX Chat app.
+- Install Zenvira app.
 - Create chat profile with any name by following the steps in [Create your first
   chat profile](./README.md#create-your-first-chat-profile) – you will replace
   it soon.

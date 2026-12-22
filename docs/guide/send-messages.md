@@ -3,7 +3,7 @@ title: Sending messages
 ---
 # Sending, editing and deleting messages
 
-Sending text messages on SimpleX Chat is pretty straightforward, tap on your contact and then tap on text area, type in your message and tap on "Send" button.
+Sending text messages on Zenvira is pretty straightforward, tap on your contact and then tap on text area, type in your message and tap on "Send" button.
 
 You need to open a conversation to send messages.
 
@@ -46,15 +46,12 @@ other apps, with their share button.
 
 On desktop, you can also paste images and files, or drag them into the chat.
 
-Files can be up to 1 GB, or larger with a [supporter
-badge](./supporter-badges.md).
+Files can be up to 1 GB.
 
 ### Sending voice messages
 
-<img src="./images/send-messages-chat.png" alt="A chat with the message field, the paperclip on the left, and the microphone and lightning buttons on the right" width="288">
-
 - Tap 🎤 (microphone) button on the right of the message entry box.
-- Allow SimpleX Chat to record the voice if prompted. On Android, you will have
+- Allow Zenvira to record the voice if prompted. On Android, you will have
   to tap on the microphone button once again if this happens.
 - Speak, once you've finished the recording, tap on the square stop icon on the right.
 - You may listen to the recording before sending it, and re-record if necessary.
@@ -69,8 +66,6 @@ disabled in this conversation. Tap it to see why. Ask your contact or group
 owner to enable them (they are enabled by default).
 
 ### How to use disappearing messages
-
-<img src="./images/send-messages-contact-preferences.png" alt="Contact preferences with You allow, Contact allows and Delete after for disappearing messages" width="288">
 
 - Tap on name of the conversation.
 - Tap "Contact preferences".
@@ -127,7 +122,7 @@ If you sent this message yourself within the last 24 hours, you will be offered 
   conversation preferences)
 - `delete for me` - this will delete the message only locally.
 
-Please read about [reasons for not allowing full deletion by default](../../blog/20221206-simplex-chat-v4.3-voice-messages.md#irreversible-message-deletion). TL;DR: data sovereignty.
+Please read about [reasons for not allowing full deletion by default](https://github.com/simplex-chat/simplex-chat/blob/stable/blog/20221206-simplex-chat-v4.3-voice-messages.md#irreversible-message-deletion). TL;DR: data sovereignty.
 
 ## Moderating messages in the groups
 

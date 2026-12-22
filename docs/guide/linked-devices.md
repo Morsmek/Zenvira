@@ -3,7 +3,7 @@ title: Linked devices
 ---
 # Linked devices
 
-You can use the chat profiles of the SimpleX app on your mobile (iOS or Android)
+You can use the chat profiles of the Zenvira app on your mobile (iOS or Android)
 from the desktop app. Your profiles, contacts and messages stay on the mobile.
 The desktop app shows them, and the mobile app performs the actions that you
 take on the desktop. The mobile connects to the desktop over the local network,
@@ -46,8 +46,6 @@ On the mobile:
    the same, tap **Confirm** on the mobile.
 
 The desktop then shows the chats of the mobile.
-
-<img src="./images/linked-devices-connect-to-desktop.png" alt="Connect to desktop screen on iOS with the device name and the QR code scanner" width="300">
 
 The desktop waits 60 seconds for the mobile to connect, then closes the QR code.
 To get a new QR code, click **Link a mobile** again.
