@@ -17,6 +17,7 @@ build-type:     Simple
 extra-source-files:
     README.md
     PRIVACY.md
+    zenvira/servers.conf
     cabal.project
     src/Simplex/Chat/Image/DisplayP3-v4.icc
 
@@ -68,6 +69,8 @@ library
       Simplex.Chat.Operators
       Simplex.Chat.Operators.Conditions
       Simplex.Chat.Operators.Presets
+      Simplex.Chat.Operators.ServersConf
+      Simplex.Chat.Operators.Zenvira
       Simplex.Chat.Options
       Simplex.Chat.Options.DB
       Simplex.Chat.PaymentService

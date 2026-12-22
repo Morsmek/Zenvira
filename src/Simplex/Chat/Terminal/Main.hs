@@ -23,7 +23,7 @@ import System.Terminal (withTerminal)
 
 simplexChatCLI :: ChatConfig -> Maybe (ServiceName -> ChatConfig -> ChatOpts -> IO ()) -> IO ()
 simplexChatCLI cfg server_ = do
-  appDir <- getAppUserDataDirectory "simplex"
+  appDir <- getAppUserDataDirectory "zenvira"
   opts <- getChatOpts appDir "simplex_v1"
   simplexChatCLI' cfg opts server_
 
