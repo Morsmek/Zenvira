@@ -3888,6 +3888,7 @@ export interface NoteFolder {
 }
 
 export enum OperatorTag {
+  Zenvira = "zenvira",
   Simplex = "simplex",
   Flux = "flux",
 }

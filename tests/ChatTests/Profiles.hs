@@ -4969,14 +4969,14 @@ testShortLinkChangePreparedContactUser = testChat2 aliceProfile bobProfile test
       bob ##> ("/_prepare contact 1 " <> fullLink <> " " <> shortLink <> " " <> contactSLinkData)
       bob <## "alice: contact is prepared"
 
-      -- 2 ids are for "user contacts", 1 id is for second user contact card, so alice is id 4
-      bob ##> "/_set contact user @4 2"
+      -- 2 ids are for "user contacts", so alice is id 3
+      bob ##> "/_set contact user @3 2"
       bob <## "contact alice changed from user bob to user robert"
 
       bob ##> "/user robert"
       showActiveUser bob "robert"
 
-      bob ##> "/_connect contact @4 text hello"
+      bob ##> "/_connect contact @3 text hello"
       bob
         <### [ "alice: connection started",
                WithTime "@alice hello"
@@ -5022,16 +5022,15 @@ testShortLinkChangePreparedContactUserDuplicate = testChat2 aliceProfile bobProf
       bob <## "alice: contact is prepared"
 
       -- 2 ids are for "user contacts"
-      -- 1 id is for second user contact card
       -- 1 for second user's alice
-      -- so this alice is id 5
-      bob ##> "/_set contact user @5 2"
+      -- so this alice is id 4
+      bob ##> "/_set contact user @4 2"
       bob <## "contact alice changed from user bob to user robert, new local name: alice_1"
 
       bob ##> "/user robert"
       showActiveUser bob "robert"
 
-      bob ##> "/_connect contact @5 text hello"
+      bob ##> "/_connect contact @4 text hello"
       bob
         <### [ "alice_1: connection started",
                WithTime "@alice_1 hello"

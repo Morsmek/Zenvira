@@ -192,6 +192,12 @@ def main():
     replace(MP / "android/src/main/icon_dark_blue-playstore.png", tile(dark, TOP, 0.68), opaque=True)
     replace(ROOT / "fastlane/metadata/android/en-US/images/icon.png", tile(light, "url(#g)", 0.68), opaque=True)
     replace(ROOT / "tests/fixtures/logo-large-rgba.png", wordmark(INK))
+    # tests check the size of this file, so it is padded with a JPEG comment
+    jpg = io.BytesIO()
+    Image.open(ROOT / "tests/fixtures/logo-large-rgba.png").convert("RGB").resize((200, 200)).save(jpg, "JPEG", quality=85)
+    jpg = jpg.getvalue()
+    pad = 32080 - len(jpg) - 4
+    (ROOT / "tests/fixtures/logo.jpg").write_bytes(jpg[:2] + b"\xff\xfe" + (pad + 2).to_bytes(2, "big") + bytes(pad) + jpg[2:])
 
     # Desktop packages
     dist = MP / "desktop/src/jvmMain/resources/distribute"

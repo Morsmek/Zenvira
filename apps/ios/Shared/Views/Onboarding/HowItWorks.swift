@@ -83,7 +83,7 @@ struct WhySimpleX: View {
                     Text("Messages, files and calls are end-to-end encrypted. Servers pass on encrypted messages, and delete them once they are delivered.")
                     Text("There is no user ID, not even a random one. Each conversation uses its own pair of addresses, so that servers can't tell which conversations belong to the same person.")
                     Text("You choose the servers. Use the preset ones, or run your own, and still talk to everyone else.")
-                    Text("Zenvira is free software, built on the open-source Zenvira and its protocols. Anybody can read the code, check how it works, and build it.")
+                    Text("Zenvira is free software, built on the open-source SimpleX Chat and its protocols. Anybody can read the code, check how it works, and build it.")
                     Text("Your conversations are yours.")
                 }
             }

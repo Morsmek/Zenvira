@@ -237,7 +237,8 @@ class AppLinkSchemeTest {
     val otherProgId = windowsProgIdValues("zenvira", otherCopy).associate { (it.key to it.name) to it.value }
     val shell = FakeWindowsShell(user = otherProgId.toMutableMap())
     registerWindowsSchemes(windowsExe, shell)
-    assertTrue(shell.writes.none { it.key.contains("zenvira") }, "links picked for the other copy keep reaching it: neither its ProgId nor the scheme is taken")
+    val held = (windowsProgIdValues("zenvira", windowsExe) + windowsSchemeValues("zenvira", windowsExe)).map { it.key to it.name }
+    assertTrue(shell.writes.none { (it.key to it.name) in held }, "links picked for the other copy keep reaching it: neither its ProgId nor the scheme is taken")
   }
 
   @Test

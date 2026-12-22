@@ -3581,6 +3581,7 @@ SubscribeError:
 ## OperatorTag
 
 **Enum type**:
+- "zenvira"
 - "simplex"
 - "flux"
 

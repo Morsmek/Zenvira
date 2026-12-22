@@ -17,7 +17,7 @@ class AppLinksTest {
 
   @Test
   fun acceptsTheSchemeInAnyCase() {
-    val link = "SimplexChat:/badge/code/SB0000000000000000000"
+    val link = "ZenVira:/badge/code/SB0000000000000000000"
     assertEquals(link, linkFromArgs(arrayOf(link)))
   }
 

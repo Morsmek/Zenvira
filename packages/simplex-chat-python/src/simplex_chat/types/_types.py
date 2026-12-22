@@ -2718,7 +2718,7 @@ class NoteFolder(TypedDict):
     favorite: bool
     unread: bool
 
-OperatorTag = Literal["simplex", "flux"]
+OperatorTag = Literal["zenvira", "simplex", "flux"]
 
 class OwnerVerification_verified(TypedDict):
     type: Literal["verified"]

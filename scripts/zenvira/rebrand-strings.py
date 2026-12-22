@@ -15,7 +15,7 @@ IOS = ROOT / "apps/ios"
 BRAND_COLOR = "0F8F82"  # the same as ZenviraTeal in Color.kt
 
 KEEP = re.compile(
-    r"SimpleX (public )?names?\b|simplex\.domains|Trail of Bits|Flux|SimpleX Chat Ltd|SimpleX network\b|SimpleX Network\b(?! News)"
+    r"SimpleX (public )?names?\b|simplex\.domains|Trail of Bits|Flux|SimpleX Chat Ltd|open-source SimpleX Chat|SimpleX network\b|SimpleX Network\b(?! News)"
     r"|support(s|ed)? SimpleX|invest|Own a part|plans to earn|doubling every year|already bet|SimpleX Chat contributors", re.I)
 NAME = re.compile(r"(?<![\w./@#-])(SimpleX Chat|SimpleX|Simplex Chat|Simplex)(?![\w./]*[/@]|[A-Z_]|-(NSE|SE)\b|\.(?=\w))")
 # Texts replaced with the texts in base/strings.xml in all languages, as old translations have a different meaning
