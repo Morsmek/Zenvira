@@ -323,7 +323,7 @@ private struct InviteView: View {
 
     @ViewBuilder private var sectionHeaderText: some View {
         if onboarding {
-            Text("Send the link via any messenger - it's secure. Ask to paste into SimpleX.")
+            Text("Send the link via any messenger - it's secure. Ask to paste into Zenvira.")
                 .font(.body).foregroundColor(theme.colors.onBackground).textCase(nil)
         } else {
             Text("Share this 1-time invite link").foregroundColor(theme.colors.secondary)
@@ -657,8 +657,8 @@ private struct ConnectView: View {
                             connect(pastedLink)
                         case .none:
                             alert = .newChatSomeAlert(alert: SomeAlert(
-                                alert: mkAlert(title: "Invalid link", message: "The text you pasted is not a SimpleX link."),
-                                id: "pasteLinkView: code is not a SimpleX link"
+                                alert: mkAlert(title: "Invalid link", message: "The text you pasted is not a Zenvira link."),
+                                id: "pasteLinkView: code is not a Zenvira link"
                             ))
                         }
                     }
@@ -689,8 +689,8 @@ private struct ConnectView: View {
                 connect(link)
             } else {
                 alert = .newChatSomeAlert(alert: SomeAlert(
-                    alert: mkAlert(title: "Invalid QR code", message: "The code you scanned is not a SimpleX link QR code."),
-                    id: "processQRCode: code is not a SimpleX link"
+                    alert: mkAlert(title: "Invalid QR code", message: "The code you scanned is not a Zenvira link QR code."),
+                    id: "processQRCode: code is not a Zenvira link"
                 ))
             }
         case let .failure(e):
@@ -1467,7 +1467,7 @@ func planAndConnect(
                         logger.debug("planAndConnect, .contactAddress, .ownLink")
                         await MainActor.run {
                             showAskCurrentOrIncognitoProfileSheet(
-                                title: NSLocalizedString("Connect to yourself?\nThis is your own SimpleX address!", comment: "new chat sheet title"),
+                                title: NSLocalizedString("Connect to yourself?\nThis is your own Zenvira address!", comment: "new chat sheet title"),
                                 actionStyle: .destructive,
                                 connectionLink: connectionLink,
                                 connectionPlan: connectionPlan,

@@ -1770,6 +1770,7 @@ struct DBEncryptionConfig: Codable {
 }
 
 enum OperatorTag: String, Codable {
+    case zenvira = "zenvira"
     case simplex = "simplex"
     case flux = "flux"
 }
@@ -1785,29 +1786,15 @@ struct ServerOperatorInfo {
 }
 
 let operatorsInfo: Dictionary<OperatorTag, ServerOperatorInfo> = [
-    .simplex: ServerOperatorInfo(
+    .zenvira: ServerOperatorInfo(
         description: [
-            "SimpleX Chat is the first communication network that has no user profile IDs of any kind, not even random numbers or identity keys.",
-            "SimpleX Chat Ltd develops the communication software for SimpleX network."
+            "The servers pass on encrypted messages and files, without user profile IDs of any kind."
         ],
-        website: URL(string: "https://simplex.chat")!,
+        website: Brand.sourceURL,
         logo: "decentralized",
         largeLogo: "logo",
         logoDarkMode: "decentralized-light",
         largeLogoDarkMode: "logo-light"
-    ),
-    .flux: ServerOperatorInfo(
-        description: [
-            "Flux is the largest decentralized cloud, based on a global network of user-operated nodes.",
-            "Flux offers a powerful, scalable, and affordable cutting edge technology platform for all.",
-            "Flux operates servers in SimpleX network to improve its privacy and decentralization."
-        ],
-        website: URL(string: "https://runonflux.com")!,
-        selfhost: (text: "Self-host SimpleX servers on Flux", link: URL(string: "https://home.runonflux.io/apps/marketplace?q=simplex")!),
-        logo: "flux_logo_symbol",
-        largeLogo: "flux_logo",
-        logoDarkMode: "flux_logo_symbol",
-        largeLogoDarkMode: "flux_logo-light"
     ),
 ]
 
@@ -1903,7 +1890,7 @@ struct ServerOperator: Identifiable, Equatable, Codable {
 
     static let dummyOperatorInfo = ServerOperatorInfo(
         description: ["Default"],
-        website: URL(string: "https://simplex.chat")!,
+        website: Brand.sourceURL,
         logo: "decentralized",
         largeLogo: "logo",
         logoDarkMode: "decentralized-light",
@@ -1920,10 +1907,10 @@ struct ServerOperator: Identifiable, Equatable, Codable {
 
     static var sampleData1 = ServerOperator(
         operatorId: 1,
-        operatorTag: .simplex,
-        tradeName: "SimpleX Chat",
-        legalName: "SimpleX Chat Ltd",
-        serverDomains: ["simplex.im"],
+        operatorTag: .zenvira,
+        tradeName: "Zenvira",
+        legalName: nil,
+        serverDomains: ["zenvira.example"],
         conditionsAcceptance: .accepted(acceptedAt: nil, autoAccepted: false),
         enabled: true,
         smpRoles: ServerRoles(storage: true, proxy: true, names: true),

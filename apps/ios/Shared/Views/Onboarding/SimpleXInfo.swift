@@ -51,7 +51,7 @@ struct SimpleXInfo: View {
                 .frame(maxWidth: .infinity)
                 #endif
 
-                Text("Be free\nin your network")
+                Text("Talk freely.\nStay private.")
                     .font(.largeTitle)
                     .bold()
                     .multilineTextAlignment(.center)
@@ -64,7 +64,7 @@ struct SimpleXInfo: View {
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
 
-                Text("The first network where you own\nyour contacts and groups.")
+                Text("No phone number. No email.\nNo account to hand over.")
                     .font(.footnote)
                     .foregroundColor(theme.colors.secondary)
                     .multilineTextAlignment(.center)
@@ -80,7 +80,7 @@ struct SimpleXInfo: View {
                 Button {
                     showWhyBuilt = true
                 } label: {
-                    Label("Why SimpleX is built.", systemImage: "info.circle")
+                    Label("Why Zenvira is built.", systemImage: "info.circle")
                         .font(.headline)
                 }
             }

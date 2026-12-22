@@ -294,6 +294,7 @@ private struct SnapshotScene {
 
 private func previewScenes() -> [SnapshotScene] {
     [
+        SnapshotScene(AboutView_Previews.self),
         SnapshotScene(ActiveCallOverlay_Previews.self),
         SnapshotScene(AddChannelView_Previews.self, device: true),
         SnapshotScene(AddContactLearnMore_Previews.self),
@@ -360,7 +361,6 @@ private func previewScenes() -> [SnapshotScene] {
         SnapshotScene(FramedItemView_Deleted_Previews.self, allSizes: true),
         SnapshotScene(FramedItemView_Edited_Previews.self, allSizes: true),
         SnapshotScene(FramedItemView_Previews.self, allSizes: true),
-        SnapshotScene(GetStakeBanner_Previews.self),
         SnapshotScene(GroupChatInfoView_Previews.self, device: true),
         SnapshotScene(GroupLinkView_Previews.self),
         SnapshotScene(GroupMemberInfoView_Previews.self, device: true),
@@ -383,7 +383,6 @@ private func previewScenes() -> [SnapshotScene] {
         SnapshotScene(NativeTextEditor_Previews.self),
         SnapshotScene(NetworkServersView_Previews.self),
         SnapshotScene(NewChatMenuButton_Previews.self),
-        SnapshotScene(NewFeaturesView_NamesOpen_Previews.self),
         SnapshotScene(NewFeaturesView_Previews.self),
         SnapshotScene(NewServerView_Previews.self),
         SnapshotScene(NotificationsModeView_Previews.self, device: true),
@@ -1008,7 +1007,7 @@ private final class SnapshotFixtures {
         bob = Self.member(3, "bob", .member)
         carol = Self.member(4, "carol", .member, image: imageBase64(UIColor(red: 0.55, green: 0.35, blue: 0.75, alpha: 1), CGSize(width: 64, height: 64)))
         team = Self.group(1, "team", channel: false)
-        news = Self.group(2, "SimpleX news", channel: true)
+        news = Self.group(2, "Zenvira news", channel: true)
         var c = Contact.sampleData
         c.profile = LocalProfile(profileId: 2, displayName: "bob", fullName: "", localAlias: "")
         c.localDisplayName = "bob"
@@ -1117,7 +1116,7 @@ private final class SnapshotFixtures {
     }
 
     func media() -> some View {
-        let link = MsgContent.link(text: "https://simplex.chat", preview: LinkPreview(uri: "https://simplex.chat", title: "SimpleX Chat: private and secure messenger without any user IDs", image: landscape))
+        let link = MsgContent.link(text: "https://simplex.chat", preview: LinkPreview(uri: "https://simplex.chat", title: "Zenvira: private and secure messenger without any user IDs", image: landscape))
         return VStack(spacing: 0) {
             chatRows(direct, [
                 msg(.directRcv, "https://simplex.chat", -20, content: link)

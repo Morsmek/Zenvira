@@ -109,7 +109,6 @@ struct BadgesChooseBadgeView: View {
                             }
                         }
                         .frame(height: 22)
-                        BadgeInvestorOffer(level: selectedLevel)
                     }
                     .padding(.bottom, g.safeAreaInsets.bottom == 0 ? 20 : 0)
                 }
@@ -179,25 +178,6 @@ struct BadgesChooseBadgeView: View {
             .frame(width: 1, height: 1)
             .hidden()
         }
-    }
-}
-
-struct BadgeInvestorOffer: View {
-    @EnvironmentObject var theme: AppTheme
-    let level: BadgeLevel
-
-    var body: some View {
-        VStack(spacing: 4) {
-            Text(level.investorOffer)
-                .font(.footnote)
-            Link(destination: wefunderURL) {
-                Text("Learn more on Wefunder")
-                    .font(.subheadline)
-                    .foregroundColor(theme.colors.primary)
-            }
-        }
-        .multilineTextAlignment(.center)
-        .fixedSize(horizontal: false, vertical: true)
     }
 }
 

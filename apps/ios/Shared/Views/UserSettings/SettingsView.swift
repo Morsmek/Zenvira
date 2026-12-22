@@ -11,9 +11,7 @@ import SwiftUI
 import StoreKit
 import SimpleXChat
 
-let simplexTeamURL = URL(string: "simplex:/a#lrdvu2d8A1GumSmoKb2krQmtKhWXq-tyGpHuM7aMwsw?h=smp6.simplex.im")!
 
-let simplexNewsURL = URL(string: "simplex:/c#grcfG3ulVI4Sh6ow33qBsmSk7uEy3gRSl2KkJ5ER6tA?h=smp18.simplex.im")!
 
 let appVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
 
@@ -62,8 +60,6 @@ let DEFAULT_ONE_HAND_UI_CARD_SHOWN = "oneHandUICardShown"
 let DEFAULT_ADDRESS_CREATION_CARD_SHOWN = "addressCreationCardShown"
 let DEFAULT_SUPPORTER_BANNER_SHOWN = "supporterBannerShown"
 let DEFAULT_SUPPORTER_BANNER_TAPPED = "supporterBannerTapped"
-let DEFAULT_GET_STAKE_BANNER_TAPPED = "getStakeBannerTapped"
-let DEFAULT_GET_STAKE_BANNER_DISMISSED = "getStakeBannerDismissed"
 let DEFAULT_TOOLBAR_MATERIAL = "toolbarMaterial"
 let DEFAULT_CONNECT_VIA_LINK_TAB = "connectViaLinkTab"
 let DEFAULT_LIVE_MESSAGE_ALERT_SHOWN = "liveMessageAlertShown"
@@ -129,8 +125,6 @@ let appDefaults: [String: Any] = [
     DEFAULT_ADDRESS_CREATION_CARD_SHOWN: false,
     DEFAULT_SUPPORTER_BANNER_SHOWN: false,
     DEFAULT_SUPPORTER_BANNER_TAPPED: false,
-    DEFAULT_GET_STAKE_BANNER_TAPPED: false,
-    DEFAULT_GET_STAKE_BANNER_DISMISSED: false,
     DEFAULT_TOOLBAR_MATERIAL: ToolbarMaterial.defaultMaterial,
     DEFAULT_CONNECT_VIA_LINK_TAB: ConnectViaLinkTab.scan.rawValue,
     DEFAULT_LIVE_MESSAGE_ALERT_SHOWN: false,
@@ -165,8 +159,6 @@ let hintDefaults = [
     DEFAULT_ADDRESS_CREATION_CARD_SHOWN,
     DEFAULT_SUPPORTER_BANNER_SHOWN,
     DEFAULT_SUPPORTER_BANNER_TAPPED,
-    DEFAULT_GET_STAKE_BANNER_TAPPED,
-    DEFAULT_GET_STAKE_BANNER_DISMISSED,
     DEFAULT_LIVE_MESSAGE_ALERT_SHOWN,
     DEFAULT_SIGN_MESSAGE_ALERT_SHOWN,
     DEFAULT_SHOW_HIDDEN_PROFILES_NOTICE,
@@ -366,24 +358,26 @@ struct SettingsView: View {
                 }
             }
 
-            let badgeRow = badgeRowTexts()
-            Section {
-                NavigationLink {
-                    BadgesView()
-                        .modifier(ThemedBackground())
-                } label: {
-                    let badgeType = chatModel.currentUser?.profile.localBadge?.badge.badgeType ?? .supporter
-                    ZStack(alignment: .leading) {
-                        Image(badgeImageName(badgeType))
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 24, height: 24)
-                        Text(badgeRow.label).padding(.leading, indent)
+            if Brand.badgePurchases {
+                let badgeRow = badgeRowTexts()
+                Section {
+                    NavigationLink {
+                        BadgesView()
+                            .modifier(ThemedBackground())
+                    } label: {
+                        let badgeType = chatModel.currentUser?.profile.localBadge?.badge.badgeType ?? .supporter
+                        ZStack(alignment: .leading) {
+                            Image(badgeImageName(badgeType))
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 24, height: 24)
+                            Text(badgeRow.label).padding(.leading, indent)
+                        }
                     }
+                } footer: {
+                    Text(badgeRow.benefits)
+                        .foregroundColor(theme.colors.secondary)
                 }
-            } footer: {
-                Text(badgeRow.benefits)
-                    .foregroundColor(theme.colors.secondary)
             }
 
             Section(header: Text("Advanced settings").foregroundColor(theme.colors.secondary)) {
@@ -424,16 +418,6 @@ struct SettingsView: View {
                 }
             }
 
-            if isInUS {
-                Section(header: Text("Own a part of SimpleX Chat").foregroundColor(theme.colors.secondary)) {
-                    NavigationLink {
-                        GetStakeView(fromSettings: true, showFirstImage: true)
-                            .navigationBarTitle("", displayMode: .inline)
-                    } label: {
-                        settingsRow("dollarsign.circle", color: theme.colors.secondary) { Text("Crowdfunding on Wefunder") }
-                    }
-                }
-            }
         }
         .navigationTitle("Your settings")
         .modifier(ThemedBackground(grouped: true))
@@ -475,43 +459,21 @@ struct SettingsView: View {
                 }
 
                 NavigationLink {
-                    SimpleXInfo(onboarding: false)
-                        .navigationBarTitle("", displayMode: .inline)
-                        .modifier(ThemedBackground())
-                        .frame(maxHeight: .infinity, alignment: .top)
+                    AboutView()
+                        .navigationTitle("About Zenvira")
+                        .modifier(ThemedBackground(grouped: true))
                 } label: {
-                    settingsRow("info", color: theme.colors.secondary) { Text("About SimpleX Chat") }
+                    settingsRow("info", color: theme.colors.secondary) { Text("About Zenvira") }
                 }
             }
 
             Section(header: Text("Contact").foregroundColor(theme.colors.secondary)) {
-                settingsRow("antenna.radiowaves.left.and.right", color: theme.colors.secondary) {
-                    Button("Follow SimpleX Network News") {
-                        dismiss()
-                        DispatchQueue.main.async {
-                            ChatModel.shared.appOpenUrl = simplexNewsURL
-                        }
-                    }
+                settingsRow("exclamationmark.bubble", color: theme.colors.secondary) {
+                    ExternalLink("Report an issue", destination: Brand.issuesURL)
                 }
-                .disabled(chatModel.chatRunning != true)
-                settingsRow("number", color: theme.colors.secondary) {
-                    Button("Send questions and ideas") {
-                        dismiss()
-                        DispatchQueue.main.async {
-                            // simplexTeamURL targets this same app; route to the in-app connect flow
-                            // (UIApplication.shared.open is dropped for self-owned URLs in the foreground)
-                            ChatModel.shared.appOpenUrl = simplexTeamURL
-                        }
-                    }
-                }
-                .disabled(chatModel.chatRunning != true)
-                settingsRow("envelope", color: theme.colors.secondary) { Text("[Send us email](mailto:chat@simplex.chat)") }
             }
 
             Section(header: Text("Support the project").foregroundColor(theme.colors.secondary)) {
-                settingsRow("keyboard", color: theme.colors.secondary) {
-                    ExternalLink("Contribute", destination: URL(string: "https://github.com/simplex-chat/simplex-chat#contribute")!)
-                }
                 settingsRow("star", color: theme.colors.secondary) {
                     Button("Rate the app") {
                         if let scene = sceneDelegate.windowScene {
@@ -519,7 +481,7 @@ struct SettingsView: View {
                         }
                     }
                 }
-                ExternalLink(destination: URL(string: "https://github.com/simplex-chat/simplex-chat")!) {
+                ExternalLink(destination: Brand.sourceURL) {
                     ZStack(alignment: .leading) {
                         Image(colorScheme == .dark ? "github_light" : "github")
                             .resizable()

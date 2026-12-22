@@ -114,7 +114,7 @@ struct ContentView: View {
             }
         }
         .alert(isPresented: $alertManager.presentAlert) { alertManager.alertView! }
-        .confirmationDialog("SimpleX Lock mode", isPresented: $showChooseLAMode, titleVisibility: .visible) {
+        .confirmationDialog("Zenvira Lock mode", isPresented: $showChooseLAMode, titleVisibility: .visible) {
             Button("System authentication") { initialEnableLA() }
             Button("Passcode entry") { showSetPasscode = true }
         }
@@ -405,8 +405,8 @@ struct ContentView: View {
 
     func laNoticeAlert() -> Alert {
         Alert(
-            title: Text("SimpleX Lock"),
-            message: Text("To protect your information, turn on SimpleX Lock.\nYou will be prompted to complete authentication before this feature is enabled."),
+            title: Text("Zenvira Lock"),
+            message: Text("To protect your information, turn on Zenvira Lock.\nYou will be prompted to complete authentication before this feature is enabled."),
             primaryButton: .default(Text("Turn on")) { showChooseLAMode = true },
             secondaryButton: .cancel()
          )
@@ -414,7 +414,7 @@ struct ContentView: View {
 
     private func initialEnableLA () {
         privacyLocalAuthModeDefault.set(.system)
-        authenticate(reason: NSLocalizedString("Enable SimpleX Lock", comment: "authentication reason")) { laResult in
+        authenticate(reason: NSLocalizedString("Enable Zenvira Lock", comment: "authentication reason")) { laResult in
             switch laResult {
             case .success:
                 chatModel.contentViewAccessAuthenticated = true
@@ -504,7 +504,7 @@ struct ContentView: View {
 }
 
 // the app's own scheme, for every link that is not a connection link, which stays on simplex:
-private let appLinkScheme = "simplexchat"
+private let appLinkScheme = "zenvira"
 private let badgeLinkPath = "/badge/code/"
 
 func isAppLink(_ url: URL) -> Bool {
@@ -514,7 +514,7 @@ func isAppLink(_ url: URL) -> Bool {
 // a link type added in a later version reaches this build too, so an unknown path asks for an update
 private func openAppLink(_ url: URL) {
     let path = url.path
-    if path.hasPrefix(badgeLinkPath) {
+    if Brand.badgePurchases && path.hasPrefix(badgeLinkPath) {
         openBadgeLink(String(path.dropFirst(badgeLinkPath.count)))
     } else {
         AlertManager.shared.showAlert(Alert(title: Text("Update the app to open this link.")))

@@ -36,7 +36,6 @@ import chat.simplex.common.views.helpers.badgeImage
 import chat.simplex.common.views.helpers.badgeTypeName
 import chat.simplex.common.views.helpers.openVerifiedSimplexUri
 import chat.simplex.common.views.usersettings.SettingsActionItem
-import chat.simplex.common.views.usersettings.simplexTeamUri
 import chat.simplex.res.*
 import kotlinx.datetime.Clock
 
@@ -126,7 +125,6 @@ fun BadgesYourBadgeView(badgeState: BadgeState, modalManager: ModalManager) {
     SectionSpacer()
     val issueError = badgeState.issueError
     if (issueError != null) {
-      val uriHandler = LocalUriHandler.current
       SectionView(title = stringResource(MR.strings.error), icon = painterResource(MR.images.ic_warning), iconTint = Color.Red, leadingIcon = true) {
         SectionItemView {
           Text(issueError.reason.text, color = MaterialTheme.colors.secondary)
@@ -135,12 +133,6 @@ fun BadgesYourBadgeView(badgeState: BadgeState, modalManager: ModalManager) {
         if (issueError.lastAttemptAt != issueError.failedSince) {
           InfoRow(stringResource(MR.strings.badges_error_last_attempt), localTimestamp(issueError.lastAttemptAt))
         }
-        SettingsActionItem(
-          painterResource(MR.images.ic_tag),
-          stringResource(MR.strings.badges_contact_team),
-          { uriHandler.openVerifiedSimplexUri(simplexTeamUri) },
-          textColor = MaterialTheme.colors.primary
-        )
       }
       SectionSpacer()
     }

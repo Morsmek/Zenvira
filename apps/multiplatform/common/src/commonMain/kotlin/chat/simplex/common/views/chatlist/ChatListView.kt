@@ -1,5 +1,6 @@
 package chat.simplex.common.views.chatlist
 
+import chat.simplex.common.Brand
 import LocalCardScreen
 import androidx.compose.foundation.*
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -243,8 +244,6 @@ fun ChatListView(chatModel: ChatModel, userPickerState: MutableStateFlow<Animate
     val showWhatsNew = shouldShowWhatsNew(chatModel)
     val showUpdatedConditions = chatModel.conditions.value.conditionsAction?.shouldShowNotice ?: false
     if (showWhatsNew || showUpdatedConditions) {
-      // Requested here, so that the country is known by the time the modal opens
-      platform.androidLoadPlayStoreCountry()
       delay(1000L)
       noticesShown = true
       ModalManager.center.showCustomModal { close -> WhatsNewView(close = close, updatedConditions = showUpdatedConditions) }
@@ -814,7 +813,7 @@ fun connectIfOpenedViaUri(rhId: Long?, uri: String, chatModel: ChatModel) {
 }
 
 // the app's own scheme, for every link that is not a connection link, which stays on simplex:
-internal const val appLinkScheme = "simplexchat"
+internal const val appLinkScheme = "zenvira"
 internal const val connectionLinkScheme = "simplex"
 private const val badgeLinkPath = "/badge/code/"
 
@@ -828,10 +827,10 @@ fun isConnectionLink(uri: String): Boolean =
 // a link type added in a later version reaches this build too, so an unknown path asks for an update
 private fun openAppLink(rhId: Long?, uri: String) {
   // a link that does not parse is dropped, as iOS never receives one; one that parses without
-  // a path, such as simplexchat:badge/code/X, is an unknown link on both platforms
+  // a path, such as zenvira:badge/code/X, is an unknown link on both platforms
   val parsed = uriCreateOrNull(uri) ?: return
   val path = parsed.path ?: ""
-  if (path.startsWith(badgeLinkPath)) {
+  if (Brand.BADGE_PURCHASES && path.startsWith(badgeLinkPath)) {
     openBadgeLink(rhId, path.removePrefix(badgeLinkPath))
   } else {
     AlertManager.shared.showAlertMsg(title = generalGetString(MR.strings.app_link_not_supported))
@@ -1006,10 +1005,6 @@ private fun BoxScope.ChatList(searchText: MutableState<TextFieldValue>, listStat
   val addressCreationCardShown = remember { appPrefs.addressCreationCardShown.state }
   val supporterBannerShown = remember { appPrefs.supporterBannerShown.state }
   val supporterBannerTapped = remember { appPrefs.supporterBannerTapped.state }
-  val getStakeBannerTapped = remember { appPrefs.getStakeBannerTapped.state }
-  val getStakeBannerDismissed = remember { appPrefs.getStakeBannerDismissed.state }
-  // read here rather than in the LazyColumn: it launches an effect, so it needs a composable scope
-  val crowdfunding = crowdfundingAvailable()
   val activeFilter = remember { chatModel.activeChatTagFilter }
 
   LaunchedEffect(listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset) {
@@ -1138,17 +1133,6 @@ private fun BoxScope.ChatList(searchText: MutableState<TextFieldValue>, listStat
               ModalManager.start.showCustomModal(id = ModalViewId.BADGES) { close -> BadgesView(ModalManager.start, close) }
             },
             onDismiss = ::showSupportSimpleXDismissAlert
-          )
-        }
-      }
-    } else if (chatModel.bannerSlotFree(ChatListBanner.GetStake) && crowdfunding && !getStakeBannerDismissed.value) {
-      item {
-        SideEffect { chatModel.chatListBanner = ChatListBanner.GetStake }
-        Box(Modifier.zIndex(1f).padding(16.dp)) {
-          GetStakeBanner(
-            showDismiss = getStakeBannerTapped.value && chatModel.chats.value.isNotEmpty(),
-            onTap = { openGetStake(ModalManager.start) },
-            onDismiss = { appPrefs.getStakeBannerDismissed.set(true) }
           )
         }
       }

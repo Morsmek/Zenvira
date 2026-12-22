@@ -1,5 +1,6 @@
 package chat.simplex.common.views.usersettings.networkAndServers
 
+import chat.simplex.common.Brand
 import SectionBottomSpacer
 import SectionCustomFooter
 import SectionDividerSpaced
@@ -335,7 +336,7 @@ private fun HowToButton() {
   SettingsActionItem(
     painterResource(MR.images.ic_open_in_new),
     stringResource(MR.strings.how_to_use_your_servers),
-    { uriHandler.openExternalLink("https://simplex.chat/docs/server.html") },
+    { uriHandler.openExternalLink(Brand.SERVERS_GUIDE_URL) },
     textColor = MaterialTheme.colors.primary,
     iconColor = MaterialTheme.colors.primary
   )

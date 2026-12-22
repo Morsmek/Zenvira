@@ -10,7 +10,6 @@ import Foundation
 import Security
 
 private let ACCESS_POLICY: CFString = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
-private let ACCESS_GROUP: String = "5NN7GUYB6T.chat.simplex.app"
 private let DATABASE_PASSWORD_ITEM: String = "databasePassword"
 private let APP_PASSWORD_ITEM: String = "appPassword"
 private let SELF_DESTRUCT_PASSWORD_ITEM: String = "selfDestructPassword"
@@ -112,8 +111,6 @@ private func baseItemQuery(forKey key: String) -> [NSString : AnyObject] {
     var query = [NSString : AnyObject]()
     query[kSecClass] = kSecClassGenericPassword
     query[kSecAttrAccount] = key as AnyObject?
-    #if TARGET_OS_IOS && !TARGET_OS_SIMULATOR
-        query[kSecAttrAccessGroup] = ACCESS_GROUP
-    #endif
+    // no access group: the default is the first of keychain-access-groups, which all targets share
     return query
 }

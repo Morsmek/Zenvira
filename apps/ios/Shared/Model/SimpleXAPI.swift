@@ -3325,7 +3325,7 @@ private func showClientNotice(_ server: String, _ preset: Bool, _ expiresAt: Dat
                     ? [
                         okAlertAction,
                         UIAlertAction(title: NSLocalizedString("Conditions of use", comment: "alert button"), style: .default, handler: { _ in
-                            UIApplication.shared.open(conditionsURL)
+                            UIApplication.shared.open(Brand.conditionsURL)
                         }),
                         howItWorks
                     ]

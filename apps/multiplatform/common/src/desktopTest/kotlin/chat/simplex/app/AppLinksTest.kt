@@ -66,6 +66,6 @@ class AppLinksTest {
   @Test
   fun lengthBoundCountsUtf8Bytes() {
     // The link has 4213 characters but 8413 bytes, so a bound counted in characters would accept it.
-    assertNull(linkFromArgs(arrayOf("simplexchat:/" + "é".repeat(4200))))
+    assertNull(linkFromArgs(arrayOf("zenvira:/" + "é".repeat(4200))))
   }
 }

@@ -45,7 +45,7 @@ compose {
         jvmArgs += "--add-exports=java.desktop/com.apple.eawt.event=ALL-UNNAMED"
       }
       nativeDistributions {
-        copyright = "(c) 2020-2026 SimpleX Chat"
+        copyright = "(c) 2026 Zenvira contributors, (c) 2020-2026 SimpleX Chat Ltd"
         // For debugging via VisualVM
         if (debugJava) {
           modules("jdk.zipfs", "jdk.unsupported", "jdk.management.agent")
@@ -68,27 +68,27 @@ compose {
           //, TargetFormat.AppImage // Gradle doesn't sync on Mac with it
         )
         linux {
-          iconFile.set(project.file("src/jvmMain/resources/distribute/simplex.png"))
+          iconFile.set(project.file("src/jvmMain/resources/distribute/zenvira.png"))
           appCategory = "Messenger"
         }
         windows {
-          packageName = "SimpleX"
-          iconFile.set(project.file("src/jvmMain/resources/distribute/simplex.ico"))
+          packageName = "Zenvira"
+          iconFile.set(project.file("src/jvmMain/resources/distribute/zenvira.ico"))
           console = false
           perUserInstall = false
           dirChooser = true
           shortcut = true
-          upgradeUuid = "CC9EFBC8-AFFF-40D8-BB69-FCD7CE99EFB9"
+          upgradeUuid = "6E0D5B0C-3F0B-4C52-9C0E-7A5B6C1F2E94"
         }
         macOS {
-          packageName = "SimpleX"
-          iconFile.set(project.file("src/jvmMain/resources/distribute/simplex.icns"))
+          packageName = "Zenvira"
+          iconFile.set(project.file("src/jvmMain/resources/distribute/zenvira.icns"))
           appCategory = "public.app-category.social-networking"
-          bundleID = "chat.simplex.app"
+          bundleID = "com.zenvira.app"
           infoPlist {
             extraKeysRawXml = """
               <key>NSMicrophoneUsageDescription</key>
-              <string>SimpleX needs microphone access to record voice messages</string>
+              <string>Zenvira needs microphone access to record voice messages</string>
               <key>CFBundleURLTypes</key>
               <array>
                 <dict>
@@ -96,7 +96,7 @@ compose {
                   <string>$bundleID</string>
                   <key>CFBundleURLSchemes</key>
                   <array>
-                    <string>simplexchat</string>
+                    <string>zenvira</string>
                     <string>simplex</string>
                   </array>
                 </dict>
@@ -122,9 +122,9 @@ compose {
           }
         }
         if (os.contains("mac") || os.contains("win")) {
-          packageName = "SimpleX"
+          packageName = "Zenvira"
         } else {
-          packageName = "simplex"
+          packageName = "zenvira"
         }
         // Packaging requires to have version like MAJOR.MINOR.PATCH
         var adjustedVersion = rootProject.extra["desktop.version_name"] as String

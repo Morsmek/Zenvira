@@ -83,6 +83,24 @@ struct SupportSimpleXBanner: View {
     }
 }
 
+struct BannerDismissButton: View {
+    @EnvironmentObject var theme: AppTheme
+    @Environment(\.colorScheme) var colorScheme: ColorScheme
+    let onDismiss: () -> Void
+
+    var body: some View {
+        Image(systemName: "multiply")
+            .foregroundColor(colorScheme == .dark ? theme.colors.onBackground : theme.colors.secondary)
+            .frame(width: 12, height: 12)
+            .padding(.top, 12)
+            .padding(.bottom, 4)
+            .padding(.trailing, 16)
+            .padding(.leading, 4)
+            .contentShape(Rectangle())
+            .onTapGesture(perform: onDismiss)
+    }
+}
+
 struct SupportSimpleXBanner_Previews: PreviewProvider {
     static var previews: some View {
         SupportSimpleXBanner(onTap: {}, onDismiss: {})

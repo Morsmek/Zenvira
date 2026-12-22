@@ -395,7 +395,7 @@ struct ConditionsTextView: View {
     @State private var failedToLoad: Bool = false
     @State private var conditionsHTML: String? = nil
 
-    let defaultConditionsLink = "https://github.com/simplex-chat/simplex-chat/blob/stable/PRIVACY.md"
+    let defaultConditionsLink = Brand.conditionsURL.absoluteString
 
     var body: some View {
         viewBody()
@@ -404,7 +404,7 @@ struct ConditionsTextView: View {
                 do {
                     let conditions = try await getUsageConditions()
                     let conditionsText = conditions.1
-                    let parentLink =  "https://github.com/simplex-chat/simplex-chat/blob/\(conditions.0.conditionsCommit)"
+                    let parentLink =  "\(Brand.sourceURL)/blob/\(conditions.0.conditionsCommit)"
                     let preparedText: String?
                     if let conditionsText {
                         let prepared = prepareMarkdown(conditionsText.trimmingCharacters(in: .whitespacesAndNewlines), parentLink)
@@ -432,7 +432,7 @@ struct ConditionsTextView: View {
                             .fill(Color(uiColor: .secondarySystemGroupedBackground))
                     )
             } else {
-                let conditionsLink = "https://github.com/simplex-chat/simplex-chat/blob/\(usageConditions.conditionsCommit)/PRIVACY.md"
+                let conditionsLink = Brand.conditionsURL(commit: usageConditions.conditionsCommit).absoluteString
                 conditionsLinkView(conditionsLink)
             }
         } else if failedToLoad {
@@ -603,15 +603,13 @@ struct SingleOperatorUsageConditionsView: View {
 
 func conditionsLinkButton() -> some View {
     let commit = ChatModel.shared.conditions.currentConditions.conditionsCommit
-    let mdUrl = URL(string: "https://github.com/simplex-chat/simplex-chat/blob/\(commit)/PRIVACY.md") ?? conditionsURL
+    let mdUrl = Brand.conditionsURL(commit: commit)
     return Menu {
         ExternalLink(destination: mdUrl) {
             Label("Open conditions", systemImage: "doc")
         }
-        if let commitUrl = URL(string: "https://github.com/simplex-chat/simplex-chat/commit/\(commit)") {
-            ExternalLink(destination: commitUrl) {
-                Label("Open changes", systemImage: "ellipsis")
-            }
+        ExternalLink(destination: Brand.commitURL(commit)) {
+            Label("Open changes", systemImage: "ellipsis")
         }
     } label: {
         Image(systemName: "arrow.up.right.circle")

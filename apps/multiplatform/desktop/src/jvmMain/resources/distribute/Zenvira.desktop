@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Zenvira
+Comment=Private and secure open-source messenger
+Exec=/opt/zenvira/bin/zenvira %u
+Icon=/opt/zenvira/lib/zenvira
+Categories=Network;Chat;
+MimeType=x-scheme-handler/zenvira;x-scheme-handler/simplex;

@@ -1,9 +1,9 @@
 /* Bundle display name */
-"CFBundleDisplayName" = "SimpleX NSE";
+"CFBundleDisplayName" = "Zenvira NSE";
 
 /* Bundle name */
-"CFBundleName" = "SimpleX NSE";
+"CFBundleName" = "Zenvira NSE";
 
 /* Copyright (human-readable) */
-"NSHumanReadableCopyright" = "Telif Hakkı © 2024 SimpleX Chat. Tüm hakları saklıdır.";
+"NSHumanReadableCopyright" = "Telif Hakkı © 2024 Zenvira. Tüm hakları saklıdır.";
 

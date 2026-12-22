@@ -4,7 +4,7 @@
 <dict>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
-		<string>chat.simplex.app.receive</string>
+		<string>com.zenvira.app.receive</string>
 	</array>
 	<key>CFBundleIcons</key>
 	<dict>
@@ -36,20 +36,10 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
-			<string>chat.simplex.app</string>
+			<string>com.zenvira.app.deeplink</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>simplex</string>
-			</array>
-		</dict>
-		<dict>
-			<key>CFBundleTypeRole</key>
-			<string>Editor</string>
-			<key>CFBundleURLName</key>
-			<string>chat.simplex.app.deeplink</string>
-			<key>CFBundleURLSchemes</key>
-			<array>
-				<string>simplexchat</string>
+				<string>zenvira</string>
 			</array>
 		</dict>
 	</array>

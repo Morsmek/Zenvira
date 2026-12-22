@@ -24,7 +24,6 @@ import chat.simplex.common.ui.theme.*
 import chat.simplex.common.views.helpers.*
 import chat.simplex.common.views.onboarding.OnboardingActionButton
 import chat.simplex.common.views.onboarding.TextButtonBelowOnboardingButton
-import chat.simplex.common.views.onboarding.WEFUNDER_URL
 import chat.simplex.res.*
 
 // TODO [badges]: replace with types produced by the badge purchase API when it lands.
@@ -126,7 +125,6 @@ fun BadgesChooseBadgeView(modalManager: ModalManager, unwindToDepth: Int) {
         } else {
           TextButtonBelowOnboardingButton("", null)
         }
-        BadgeInvestorOffer(selectedLevel)
       }
     }
   }
@@ -140,27 +138,6 @@ fun BadgeStoreFooter(content: @Composable () -> Unit) {
       RestorePurchasesRows(enabled = false)
     }
     Column(horizontalAlignment = Alignment.CenterHorizontally) { content() }
-  }
-}
-
-@Composable
-fun BadgeInvestorOffer(level: BadgeLevel, shown: Boolean = !platform.androidIsPlayStoreBuild) {
-  val uriHandler = LocalUriHandler.current
-  Column(if (shown) Modifier else Modifier.alpha(0f).clearAndSetSemantics {}, horizontalAlignment = Alignment.CenterHorizontally) {
-    Text(
-      stringResource(level.investorOffer),
-      style = MaterialTheme.typography.body2,
-      textAlign = TextAlign.Center
-    )
-    Text(
-      stringResource(MR.strings.badges_investor_offer_learn_more),
-      Modifier
-        .padding(top = 4.dp)
-        .clickable(enabled = shown) { uriHandler.openUriCatching(WEFUNDER_URL) },
-      style = MaterialTheme.typography.body1,
-      color = MaterialTheme.colors.primary,
-      textAlign = TextAlign.Center
-    )
   }
 }
 

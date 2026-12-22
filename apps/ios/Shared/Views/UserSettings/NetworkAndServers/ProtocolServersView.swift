@@ -10,7 +10,7 @@
 import SwiftUI
 import SimpleXChat
 
-private let howToUrl = URL(string: "https://simplex.chat/docs/server.html")!
+private let howToUrl = Brand.serversGuideURL
 
 struct YourServersView: View {
     @Environment(\.dismiss) var dismiss: DismissAction

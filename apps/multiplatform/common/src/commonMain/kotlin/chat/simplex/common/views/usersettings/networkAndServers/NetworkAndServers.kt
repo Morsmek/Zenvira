@@ -1,5 +1,6 @@
 package chat.simplex.common.views.usersettings.networkAndServers
 
+import chat.simplex.common.Brand
 import SectionBottomSpacer
 import SectionCustomFooter
 import SectionDividerSpaced
@@ -771,7 +772,7 @@ fun UsageConditionsView(
         modifier = Modifier
           .clip(shape = CircleShape)
           .clickable {
-            val commitUrl = "https://github.com/simplex-chat/simplex-chat/commit/$commit"
+            val commitUrl = Brand.commitUrl(commit)
             uriHandler.openExternalLink(commitUrl)
           }
           .padding(horizontal = 6.dp, vertical = 4.dp),

@@ -76,7 +76,7 @@ class ShareModel: ObservableObject {
     func setup(context: NSExtensionContext) {
         completion = { context.completeRequest(returningItems: nil) }
         if appLocalAuthEnabledGroupDefault.get() && !allowShareExtensionGroupDefault.get() {
-            errorAlert = ErrorAlert(title: "App is locked!", message: "You can allow sharing in Your privacy / SimpleX Lock settings.")
+            errorAlert = ErrorAlert(title: "App is locked!", message: "You can allow sharing in Your privacy / Zenvira Lock settings.")
             return
         }
         if let item = context.inputItems.first as? NSExtensionItem,
@@ -270,7 +270,7 @@ class ShareModel: ObservableObject {
                 return .failure(
                     ErrorAlert(
                         title: "No active profile",
-                        message: "Please create a profile in the SimpleX app"
+                        message: "Please create a profile in the Zenvira app"
                     )
                 )
             }

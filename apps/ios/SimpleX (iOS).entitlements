@@ -6,21 +6,16 @@
 	<string>development</string>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<string>applinks:simplex.chat</string>
-		<string>applinks:www.simplex.chat</string>
-		<string>applinks:simplex.chat?mode=developer</string>
-		<string>applinks:*.simplex.im</string>
-		<string>applinks:*.simplex.im?mode=developer</string>
-		<string>applinks:*.simplexonflux.com</string>
-		<string>applinks:*.simplexonflux.com?mode=developer</string>
+		<string>applinks:*.zenvira.example</string>
+		<string>applinks:*.zenvira.example?mode=developer</string>
 	</array>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.chat.simplex.app</string>
+		<string>group.com.zenvira.app</string>
 	</array>
 	<key>keychain-access-groups</key>
 	<array>
-		<string>$(AppIdentifierPrefix)chat.simplex.app</string>
+		<string>$(AppIdentifierPrefix)com.zenvira.app</string>
 	</array>
 	<key>com.apple.developer.networking.multicast</key>
 	<true/>

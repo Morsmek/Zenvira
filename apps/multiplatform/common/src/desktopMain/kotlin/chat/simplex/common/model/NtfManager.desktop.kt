@@ -1,5 +1,6 @@
 package chat.simplex.common.model
 
+import chat.simplex.common.Brand
 import androidx.compose.ui.graphics.*
 import chat.simplex.common.platform.*
 import chat.simplex.common.simplexWindowState
@@ -182,8 +183,8 @@ object NtfManager {
   private fun windowsDisplayNotification(title: String, text: String, icon: ImageBitmap?) {
     if (SystemTray.isSupported()) {
       val tray = SystemTray.getSystemTray()
-      tray.remove(tray.trayIcons.firstOrNull { it.toolTip == "SimpleX" })
-      val trayIcon = TrayIcon(icon?.toAwtImage(), "SimpleX")
+      tray.remove(tray.trayIcons.firstOrNull { it.toolTip == Brand.NAME })
+      val trayIcon = TrayIcon(icon?.toAwtImage(), Brand.NAME)
       trayIcon.isImageAutoSize = true
       tray.add(trayIcon)
       trayIcon.displayMessage(title, text, MessageType.INFO)

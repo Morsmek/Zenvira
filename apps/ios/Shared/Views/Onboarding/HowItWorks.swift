@@ -17,18 +17,18 @@ struct OldHowItWorks: View {
 
     var body: some View {
         VStack(alignment: .leading) {
-            Text("How SimpleX works")
+            Text("How Zenvira works")
                 .font(.largeTitle)
                 .bold()
                 .padding(.vertical)
             ScrollView {
                 VStack(alignment: .leading) {
                     Group {
-                        Text("To protect your privacy, SimpleX uses separate IDs for each of your contacts.")
+                        Text("To protect your privacy, Zenvira uses separate IDs for each of your contacts.")
                         Text("Only client devices store user profiles, contacts, groups, and messages.")
                         Text("All messages and files are sent **end-to-end encrypted**, with post-quantum security in direct messages.")
                         if !onboarding {
-                            ExternalLink("Read more in our GitHub repository.", destination: URL(string: "https://github.com/simplex-chat/simplex-chat#readme")!)
+                            ExternalLink("Read more in our GitHub repository.", destination: Brand.sourceURL)
                         }
                     }
                     .padding(.bottom)
@@ -72,19 +72,19 @@ struct WhySimpleX: View {
         VStack(alignment: .leading) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("You were born without an account")
+                    Text("Privacy is the default here.")
                         .font(.title)
                         .bold()
                         .foregroundColor(titleColor)
                         .padding(.top)
-                    Text("Nobody tracked your conversations. No one drew a map of where you'd been. Privacy was never a feature - it was the way of life.")
-                    Text("Then we moved online, and every platform asked for a piece of you - your name, your number, your friends. We accepted that the price of talking to others is letting someone know who we talk to. Every generation, people and tech, had it this way - telephone, email, messengers, social media. It seemed the only way possible.")
-                    Text("There is another way. A network with no phone numbers. No usernames. No accounts. No user identities of any kind. A network that connects people and carries encrypted messages without knowing who is connected.")
-                    Text("Not a better lock on someone else's door. Not a nicer landlord that respects your privacy, but still keeps the record of all visitors. You are not a guest. You are home. No king can enter it - you are sovereign.")
-                    Text("Your conversations belong to you, as it had always been before the Internet. The network is not a place you visit. It is a place you create and own. And nobody can take it from you, whether you make it private or public.")
-                    Text("The oldest human freedom - to speak to another person without being watched - built on infrastructure that cannot betray it.")
-                    Text("Because we destroyed the power to know who you are. So that your power can never be taken.")
-                    Text("Be free in your network.")
+                    Text("Most messengers begin by asking who you are: a phone number, an email, access to your address book. Zenvira doesn't ask.")
+                    Text("Your profile is created on your device and stays there. It is only shared with the people you connect to.")
+                    Text("You connect by sharing a one-time link or a QR code. There is no directory to be found in, and nobody can contact you unless you let them.")
+                    Text("Messages, files and calls are end-to-end encrypted. Servers pass on encrypted messages, and delete them once they are delivered.")
+                    Text("There is no user ID, not even a random one. Each conversation uses its own pair of addresses, so that servers can't tell which conversations belong to the same person.")
+                    Text("You choose the servers. Use the preset ones, or run your own, and still talk to everyone else.")
+                    Text("Zenvira is free software, built on the open-source Zenvira and its protocols. Anybody can read the code, check how it works, and build it.")
+                    Text("Your conversations are yours.")
                 }
             }
             .padding(.bottom, 16)

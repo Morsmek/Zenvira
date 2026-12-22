@@ -69,5 +69,5 @@ func currentShownBadge() -> BadgeState? {
 
 // false until the badge state is loaded for the current profile, so a supporter is never pitched to
 func noShownBadge() -> Bool {
-    BadgeModel.shared.badgeState?.shown != true && BadgeModel.shared.userId == ChatModel.shared.currentUser?.userId
+    Brand.badgePurchases && BadgeModel.shared.badgeState?.shown != true && BadgeModel.shared.userId == ChatModel.shared.currentUser?.userId
 }

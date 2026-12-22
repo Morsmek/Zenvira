@@ -136,8 +136,8 @@ struct UserAddressView: View {
                 )
             case .shareOnCreate:
                 return Alert(
-                    title: Text("Share address with SimpleX contacts?"),
-                    message: Text("Add address to your profile, so that your SimpleX contacts can share it with other people. Profile update will be sent to your SimpleX contacts."),
+                    title: Text("Share address with Zenvira contacts?"),
+                    message: Text("Add address to your profile, so that your Zenvira contacts can share it with other people. Profile update will be sent to your Zenvira contacts."),
                     primaryButton: .default(Text("Share")) {
                         setProfileAddress($progressIndicator, true) { shareViaProfile = false }
                         shareViaProfile = true
@@ -198,10 +198,10 @@ struct UserAddressView: View {
                 let simplexName = if let d = chatModel.currentUser?.profile.contactDomain?.domain { "@\(d)" } else { "" }
                 SetSimplexDomainView(
                     title: "Your SimpleX name",
-                    footer: "Let people connect to you via name registered with your SimpleX address.",
+                    footer: "Let people connect to you via name registered with your Zenvira address.",
                     prompt: "@yourname.simplex",
                     simplexName: simplexName,
-                    broadcastWarning: NSLocalizedString("Profile update will be sent to your SimpleX contacts.", comment: "alert title"),
+                    broadcastWarning: NSLocalizedString("Profile update will be sent to your Zenvira contacts.", comment: "alert title"),
                     save: { simplexDomain in
                         do {
                             let u = try await apiSetUserDomain(simplexDomain)
@@ -296,7 +296,7 @@ struct UserAddressView: View {
         Button {
             createAddress()
         } label: {
-            Label("Create SimpleX address", systemImage: "qrcode")
+            Label("Create Zenvira address", systemImage: "qrcode")
         }
     }
 
@@ -454,7 +454,7 @@ struct UserAddressView: View {
                 .navigationBarTitleDisplayMode(.inline)
         } label: {
             settingsRow("info.circle", color: theme.colors.secondary) {
-                Text("SimpleX address or 1-time link?")
+                Text("Zenvira address or 1-time link?")
             }
         }
     }
@@ -651,7 +651,7 @@ struct UserAddressSettingsView: View {
                     .onDisappear {
                         if savedSettings != settings {
                             showAlert(
-                                title: NSLocalizedString("SimpleX address settings", comment: "alert title"),
+                                title: NSLocalizedString("Zenvira address settings", comment: "alert title"),
                                 message: NSLocalizedString("Settings were changed.", comment: "alert message"),
                                 buttonTitle: NSLocalizedString("Save", comment: "alert button"),
                                 buttonAction: { saveAddressSettings(settings, $savedSettings) },
@@ -694,15 +694,15 @@ struct UserAddressSettingsView: View {
 
     private func shareWithContactsButton() -> some View {
         settingsRow("person", color: theme.colors.secondary) {
-            Toggle("Share with SimpleX contacts", isOn: $shareViaProfile)
+            Toggle("Share with Zenvira contacts", isOn: $shareViaProfile)
                 .onChange(of: shareViaProfile) { on in
                     if ignoreShareViaProfileChange {
                         ignoreShareViaProfileChange = false
                     } else {
                         if on {
                             showAlert(
-                                NSLocalizedString("Share address with SimpleX contacts?", comment: "alert title"),
-                                message: NSLocalizedString("Profile update will be sent to your SimpleX contacts.", comment: "alert message"),
+                                NSLocalizedString("Share address with Zenvira contacts?", comment: "alert title"),
+                                message: NSLocalizedString("Profile update will be sent to your Zenvira contacts.", comment: "alert message"),
                                 actions: {[
                                     UIAlertAction(
                                         title: NSLocalizedString("Cancel", comment: "alert action"),
@@ -727,7 +727,7 @@ struct UserAddressSettingsView: View {
                         } else {
                             showAlert(
                                 NSLocalizedString("Stop sharing address?", comment: "alert title"),
-                                message: NSLocalizedString("Profile update will be sent to your SimpleX contacts.", comment: "alert message"),
+                                message: NSLocalizedString("Profile update will be sent to your Zenvira contacts.", comment: "alert message"),
                                 actions: {[
                                     UIAlertAction(
                                         title: NSLocalizedString("Cancel", comment: "alert action"),

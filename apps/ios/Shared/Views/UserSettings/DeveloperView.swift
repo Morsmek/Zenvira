@@ -22,14 +22,14 @@ struct DeveloperView: View {
         VStack {
             List {
                 Section {
-                    ExternalLink(destination: URL(string: "https://github.com/simplex-chat/simplex-chat")!) {
+                    ExternalLink(destination: Brand.sourceURL) {
                         ZStack(alignment: .leading) {
                             Image(colorScheme == .dark ? "github_light" : "github")
                                 .resizable()
                                 .frame(width: 24, height: 24)
                                 .opacity(0.5)
                                 .colorMultiply(theme.colors.secondary)
-                            Text("Install SimpleX Chat for terminal")
+                            Text("Install Zenvira for terminal")
                                 .padding(.leading, 36)
                         }
                     }
@@ -70,7 +70,7 @@ struct DeveloperView: View {
                 }
                 Section("Deprecated options") {
                     settingsRow("link", color: theme.colors.secondary) {
-                        Picker("SimpleX links", selection: $simplexLinkMode) {
+                        Picker("Zenvira links", selection: $simplexLinkMode) {
                             ForEach(
                                 SimpleXLinkMode.values + (SimpleXLinkMode.values.contains(simplexLinkMode) ? [] : [simplexLinkMode])
                             ) { mode in

@@ -1,9 +1,9 @@
 /* Bundle display name */
-"CFBundleDisplayName" = "SimpleX NSE";
+"CFBundleDisplayName" = "Zenvira NSE";
 
 /* Bundle name */
-"CFBundleName" = "SimpleX NSE";
+"CFBundleName" = "Zenvira NSE";
 
 /* Copyright (human-readable) */
-"NSHumanReadableCopyright" = "ลิขสิทธิ์ © 2022 SimpleX Chat สงวนลิขสิทธิ์";
+"NSHumanReadableCopyright" = "ลิขสิทธิ์ © 2022 Zenvira สงวนลิขสิทธิ์";
 

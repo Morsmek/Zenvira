@@ -47,10 +47,10 @@
 "**e2e encrypted** video call" = "**E2E-verschlüsselter** Videoanruf";
 
 /* No comment provided by engineer. */
-"**More private**: check new messages every 20 minutes. Only device token is shared with our push server. It doesn't see how many contacts you have, or any message metadata." = "**Mehr Privatsphäre**: Es wird alle 20 Minuten auf neue Nachrichten geprüft. Nur Ihr Geräte-Token wird dem SimpleX-Chat-Server mitgeteilt, aber nicht wie viele Kontakte Sie haben oder welche Nachrichten Sie empfangen.";
+"**More private**: check new messages every 20 minutes. Only device token is shared with our push server. It doesn't see how many contacts you have, or any message metadata." = "**Mehr Privatsphäre**: Es wird alle 20 Minuten auf neue Nachrichten geprüft. Nur Ihr Geräte-Token wird dem Zenvira-Chat-Server mitgeteilt, aber nicht wie viele Kontakte Sie haben oder welche Nachrichten Sie empfangen.";
 
 /* No comment provided by engineer. */
-"**Most private**: do not use SimpleX Chat push server. The app will check messages in background, when the system allows it, depending on how often you use the app." = "**Beste Privatsphäre**: Es wird kein SimpleX-Chat-Benachrichtigungs-Server genutzt, Nachrichten werden in periodischen Abständen im Hintergrund geprüft (dies hängt davon ab, wie häufig Sie die App nutzen).";
+"**Most private**: do not use Zenvira push server. The app will check messages in background, when the system allows it, depending on how often you use the app." = "**Beste Privatsphäre**: Es wird kein Zenvira-Chat-Benachrichtigungs-Server genutzt, Nachrichten werden in periodischen Abständen im Hintergrund geprüft (dies hängt davon ab, wie häufig Sie die App nutzen).";
 
 /* No comment provided by engineer. */
 "**Please note**: using the same database on two devices will break the decryption of messages from your connections, as a security protection." = "**Bitte beachten Sie**: Aus Sicherheitsgründen wird die Nachrichtenentschlüsselung Ihrer Verbindungen abgebrochen, wenn Sie die gleiche Datenbank auf zwei Geräten nutzen.";
@@ -59,7 +59,7 @@
 "**Please note**: you will NOT be able to recover or change passphrase if you lose it." = "**Bitte beachten Sie**: Das Passwort kann NICHT wiederhergestellt oder geändert werden, wenn Sie es vergessen haben oder verlieren.";
 
 /* No comment provided by engineer. */
-"**Recommended**: device token and end-to-end encrypted notifications are sent to SimpleX Chat push server, but it does not see the message content, size or who it is from." = "**Empfohlen**: Nur Ihr Geräte-Token und ihre Benachrichtigungen werden an den SimpleX-Chat-Benachrichtigungs-Server gesendet, aber weder der Nachrichteninhalt noch deren Größe oder von wem sie gesendet wurde.";
+"**Recommended**: device token and end-to-end encrypted notifications are sent to Zenvira push server, but it does not see the message content, size or who it is from." = "**Empfohlen**: Nur Ihr Geräte-Token und ihre Benachrichtigungen werden an den Zenvira-Chat-Benachrichtigungs-Server gesendet, aber weder der Nachrichteninhalt noch deren Größe oder von wem sie gesendet wurde.";
 
 /* No comment provided by engineer. */
 "**Scan / Paste link**: to connect via a link you received." = "**Link scannen / einfügen**: Um eine Verbindung über den Link herzustellen, den Sie erhalten haben.";
@@ -343,7 +343,7 @@ channel relay bar */
 "`a + b`" = "\\`a + b`";
 
 /* email text */
-"<p>Hi!</p>\n<p><a href=\"%@\">Connect to me via SimpleX Chat</a></p>" = "<p>Hallo!</p>\n<p><a href=\"%@\">Verbinden Sie sich per SimpleX Chat mit mir</a></p>";
+"<p>Hi!</p>\n<p><a href=\"%@\">Connect to me via Zenvira</a></p>" = "<p>Hallo!</p>\n<p><a href=\"%@\">Verbinden Sie sich per Zenvira mit mir</a></p>";
 
 /* No comment provided by engineer. */
 "~strike~" = "\\~durchstreichen~";
@@ -436,7 +436,7 @@ time interval */
 "About operators" = "Über die Betreiber";
 
 /* No comment provided by engineer. */
-"About SimpleX Chat" = "Über SimpleX Chat";
+"About Zenvira" = "Über Zenvira";
 
 /* No comment provided by engineer. */
 "above, then choose:" = "Danach die gewünschte Aktion auswählen:";
@@ -515,7 +515,7 @@ swipe action */
 "Add" = "Hinzufügen";
 
 /* No comment provided by engineer. */
-"Add address to your profile, so that your SimpleX contacts can share it with other people. Profile update will be sent to your SimpleX contacts." = "Fügen Sie die Adresse Ihrem Profil hinzu, damit Ihre SimpleX-Kontakte sie mit anderen Personen teilen können. Es wird eine Profilaktualisierung an Ihre SimpleX-Kontakte gesendet.";
+"Add address to your profile, so that your Zenvira contacts can share it with other people. Profile update will be sent to your Zenvira contacts." = "Fügen Sie die Adresse Ihrem Profil hinzu, damit Ihre Zenvira-Kontakte sie mit anderen Personen teilen können. Es wird eine Profilaktualisierung an Ihre Zenvira-Kontakte gesendet.";
 
 /* No comment provided by engineer. */
 "Add badge" = "Badge hinzufügen";
@@ -755,7 +755,7 @@ swipe action */
 "Allow to send files and media." = "Das Senden von Dateien und Medien erlauben.";
 
 /* No comment provided by engineer. */
-"Allow to send SimpleX links." = "Das Senden von SimpleX-Links erlauben.";
+"Allow to send Zenvira links." = "Das Senden von Zenvira-Links erlauben.";
 
 /* No comment provided by engineer. */
 "Allow to send voice messages." = "Das Senden von Sprachnachrichten erlauben.";
@@ -1614,7 +1614,7 @@ server test step */
 "Connect to desktop" = "Mit dem Desktop verbinden";
 
 /* No comment provided by engineer. */
-"connect to SimpleX Chat developers." = "Mit den SimpleX Chat-Entwicklern verbinden.";
+"connect to Zenvira developers." = "Mit den Zenvira-Entwicklern verbinden.";
 
 /* No comment provided by engineer. */
 "Connect to your friends faster." = "Schneller mit Ihren Freunden verbinden.";
@@ -1623,7 +1623,7 @@ server test step */
 "Connect to yourself?\nThis is your own one-time link!" = "Mit Ihnen selbst verbinden?\nDas ist Ihr eigener Einmal-Link!";
 
 /* new chat sheet title */
-"Connect to yourself?\nThis is your own SimpleX address!" = "Sich mit Ihnen selbst verbinden?\nDas ist Ihre eigene SimpleX-Adresse!";
+"Connect to yourself?\nThis is your own Zenvira address!" = "Sich mit Ihnen selbst verbinden?\nDas ist Ihre eigene Zenvira-Adresse!";
 
 /* new chat sheet title */
 "Connect via contact address" = "Über die Kontakt-Adresse verbinden";
@@ -1803,7 +1803,7 @@ server test step */
 "contact should accept…" = "Kontakt sollte annehmen…";
 
 /* No comment provided by engineer. */
-"Contact SimpleX team" = "Kontakt mit dem SimpleX-Team aufnehmen";
+"Contact Zenvira team" = "Kontakt mit dem Zenvira-Team aufnehmen";
 
 /* No comment provided by engineer. */
 "Contact will be deleted - this cannot be undone!" = "Kontakt wird gelöscht. Dies kann nicht rückgängig gemacht werden!";
@@ -1893,7 +1893,7 @@ server test step */
 "Create queue" = "Warteschlange erstellen";
 
 /* No comment provided by engineer. */
-"Create SimpleX address" = "SimpleX-Adresse erstellen";
+"Create Zenvira address" = "Zenvira-Adresse erstellen";
 
 /* No comment provided by engineer. */
 "Create web preview." = "Eine Web-Vorschau erstellen.";
@@ -2292,10 +2292,10 @@ alert button */
 "Device" = "Gerät";
 
 /* No comment provided by engineer. */
-"Device authentication is disabled. Turning off SimpleX Lock." = "Die Geräteauthentifizierung ist deaktiviert. SimpleX-Sperre ist abgeschaltet.";
+"Device authentication is disabled. Turning off Zenvira Lock." = "Die Geräteauthentifizierung ist deaktiviert. Zenvira-Sperre ist abgeschaltet.";
 
 /* No comment provided by engineer. */
-"Device authentication is not enabled. You can turn on SimpleX Lock via Settings, once you enable device authentication." = "Die Geräteauthentifizierung ist deaktiviert. Sie können die SimpleX-Sperre über die Einstellungen aktivieren, sobald Sie die Geräteauthentifizierung aktiviert haben.";
+"Device authentication is not enabled. You can turn on Zenvira Lock via Settings, once you enable device authentication." = "Die Geräteauthentifizierung ist deaktiviert. Sie können die Zenvira-Sperre über die Einstellungen aktivieren, sobald Sie die Geräteauthentifizierung aktiviert haben.";
 
 /* No comment provided by engineer. */
 "different migration in the app/database: %@ / %@" = "Unterschiedlicher Migrationsstand in der App/Datenbank: %@ / %@";
@@ -2334,7 +2334,7 @@ alert button */
 "Disable for all" = "Für Alle deaktivieren";
 
 /* authentication reason */
-"Disable SimpleX Lock" = "SimpleX-Sperre deaktivieren";
+"Disable Zenvira Lock" = "Zenvira-Sperre deaktivieren";
 
 /* No comment provided by engineer. */
 "disabled" = "Deaktiviert";
@@ -2397,7 +2397,7 @@ alert button */
 "Do NOT use private routing." = "KEIN privates Routing nutzen.";
 
 /* No comment provided by engineer. */
-"Do NOT use SimpleX for emergency calls." = "SimpleX NICHT für Notrufe nutzen.";
+"Do NOT use Zenvira for emergency calls." = "Zenvira NICHT für Notrufe nutzen.";
 
 /* No comment provided by engineer. */
 "Documents:" = "Dokumente:";
@@ -2542,7 +2542,7 @@ chat item action */
 "Enable self-destruct passcode" = "Selbstzerstörungs-Zugangscode aktivieren";
 
 /* authentication reason */
-"Enable SimpleX Lock" = "SimpleX-Sperre aktivieren";
+"Enable Zenvira Lock" = "Zenvira-Sperre aktivieren";
 
 /* No comment provided by engineer. */
 "Enable TCP keep-alive" = "TCP-Keep-alive aktivieren";
@@ -3478,13 +3478,13 @@ servers warning */
 "How long?" = "Wie lang?";
 
 /* No comment provided by engineer. */
-"How SimpleX works" = "Wie SimpleX funktioniert";
+"How Zenvira works" = "Wie Zenvira funktioniert";
 
 /* No comment provided by engineer. */
 "How to" = "Anleitung";
 
 /* No comment provided by engineer. */
-"How to use it" = "Wie man SimpleX nutzt";
+"How to use it" = "Wie man Zenvira nutzt";
 
 /* No comment provided by engineer. */
 "How to use your servers" = "Wie Sie Ihre Server nutzen";
@@ -3628,7 +3628,7 @@ servers warning */
 "Initial role" = "Anfängliche Rolle";
 
 /* No comment provided by engineer. */
-"Install SimpleX Chat for terminal" = "Installieren Sie SimpleX Chat als Terminalanwendung";
+"Install Zenvira for terminal" = "Installieren Sie Zenvira als Terminalanwendung";
 
 /* No comment provided by engineer. */
 "Instant" = "Sofort";
@@ -3913,7 +3913,7 @@ servers warning */
 "Less traffic on mobile networks." = "Weniger Datenverkehr in mobilen Netzen.";
 
 /* No comment provided by engineer. */
-"Let people connect to you via name registered with your SimpleX address." = "Lassen Sie sich über den mit Ihrer SimpleX‑Adresse registrierten Namen verbinden.";
+"Let people connect to you via name registered with your Zenvira address." = "Lassen Sie sich über den mit Ihrer Zenvira‑Adresse registrierten Namen verbinden.";
 
 /* No comment provided by engineer. */
 "Let people join via name registered with this channel link." = "Ermöglichen Sie Beitritte über den mit diesem Kanal‑Link registrierten Namen.";
@@ -3922,7 +3922,7 @@ servers warning */
 "Let someone connect to you" = "Jemand mit Ihnen verbinden lassen";
 
 /* email subject */
-"Let's talk in SimpleX Chat" = "Lassen Sie uns in SimpleX Chat kommunizieren";
+"Let's talk in Zenvira" = "Lassen Sie uns in Zenvira kommunizieren";
 
 /* No comment provided by engineer. */
 "Light" = "Hell";
@@ -4090,7 +4090,7 @@ servers warning */
 "Members can send files and media." = "Gruppenmitglieder können Dateien und Medien versenden.";
 
 /* No comment provided by engineer. */
-"Members can send SimpleX links." = "Gruppenmitglieder können SimpleX-Links versenden.";
+"Members can send Zenvira links." = "Gruppenmitglieder können Zenvira-Links versenden.";
 
 /* No comment provided by engineer. */
 "Members can send voice messages." = "Gruppenmitglieder können Sprachnachrichten versenden.";
@@ -5111,7 +5111,7 @@ alert button */
 
 /* alert message
 alert title */
-"Profile update will be sent to your SimpleX contacts." = "Profil-Aktualisierung wird an Ihre SimpleX-Kontakte gesendet.";
+"Profile update will be sent to your Zenvira contacts." = "Profil-Aktualisierung wird an Ihre Zenvira-Kontakte gesendet.";
 
 /* No comment provided by engineer. */
 "Prohibit audio/video calls." = "Audio-/Video-Anrufe nicht erlauben.";
@@ -5144,7 +5144,7 @@ alert title */
 "Prohibit sending files and media." = "Das Senden von Dateien und Medien nicht erlauben.";
 
 /* No comment provided by engineer. */
-"Prohibit sending SimpleX links." = "Das Senden von SimpleX-Links nicht erlauben.";
+"Prohibit sending Zenvira links." = "Das Senden von Zenvira-Links nicht erlauben.";
 
 /* No comment provided by engineer. */
 "Prohibit sending voice messages." = "Das Senden von Sprachnachrichten nicht erlauben.";
@@ -5820,7 +5820,7 @@ chat item action */
 "Search links" = "Links suchen";
 
 /* No comment provided by engineer. */
-"Search or paste SimpleX link" = "Suchen oder SimpleX-Link einfügen";
+"Search or paste Zenvira link" = "Suchen oder Zenvira-Link einfügen";
 
 /* No comment provided by engineer. */
 "Search videos" = "Videos suchen";
@@ -5937,7 +5937,7 @@ chat item action */
 "Send request without message" = "Anfrage ohne Nachricht senden";
 
 /* No comment provided by engineer. */
-"Send the link via any messenger - it's secure. Ask to paste into SimpleX." = "Den Link über einen beliebigen Messenger versenden – es ist sicher. Bitte in SimpleX einfügen.";
+"Send the link via any messenger - it's secure. Ask to paste into Zenvira." = "Den Link über einen beliebigen Messenger versenden – es ist sicher. Bitte in Zenvira einfügen.";
 
 /* No comment provided by engineer. */
 "Send them from gallery or custom keyboards." = "Senden Sie diese aus dem Fotoalbum oder von individuellen Tastaturen.";
@@ -6154,7 +6154,7 @@ chat item action */
 "Share address publicly" = "Die Adresse öffentlich teilen";
 
 /* alert title */
-"Share address with SimpleX contacts?" = "Die Adresse mit SimpleX-Kontakten teilen?";
+"Share address with Zenvira contacts?" = "Die Adresse mit Zenvira-Kontakten teilen?";
 
 /* No comment provided by engineer. */
 "Share channel" = "Kanal teilen";
@@ -6178,19 +6178,19 @@ chat item action */
 "Share relay address" = "Router-Adresse teilen";
 
 /* No comment provided by engineer. */
-"Share SimpleX address on social media." = "Die SimpleX-Adresse auf sozialen Medien teilen.";
+"Share Zenvira address on social media." = "Die Zenvira-Adresse auf sozialen Medien teilen.";
 
 /* No comment provided by engineer. */
 "Share this 1-time invite link" = "Teilen Sie diesen Einmal-Einladungslink";
 
 /* No comment provided by engineer. */
-"Share to SimpleX" = "Mit SimpleX teilen";
+"Share to Zenvira" = "Mit Zenvira teilen";
 
 /* No comment provided by engineer. */
 "Share via chat" = "Per Chat teilen";
 
 /* No comment provided by engineer. */
-"Share with SimpleX contacts" = "Mit SimpleX-Kontakten teilen";
+"Share with Zenvira contacts" = "Mit Zenvira-Kontakten teilen";
 
 /* No comment provided by engineer. */
 "Share your address" = "Ihre Adresse teilen";
@@ -6202,7 +6202,7 @@ chat item action */
 "Short link" = "Verkürzter Link";
 
 /* No comment provided by engineer. */
-"Short SimpleX address" = "Verkürzte SimpleX-Adresse";
+"Short Zenvira address" = "Verkürzte Zenvira-Adresse";
 
 /* No comment provided by engineer. */
 "Show → on messages sent via private routing." = "Bei Nachrichten, die über privates Routing versendet wurden, → anzeigen.";
@@ -6257,25 +6257,25 @@ copied message info */
 "Signing proves you authored this message and can't be denied later." = "Die Signatur bestätigt, dass Sie diese Nachricht verfasst haben und sie später nicht abstreiten können.";
 
 /* No comment provided by engineer. */
-"SimpleX" = "SimpleX";
+"Zenvira" = "Zenvira";
 
 /* No comment provided by engineer. */
-"SimpleX address" = "SimpleX-Adresse";
+"Zenvira address" = "Zenvira-Adresse";
 
 /* No comment provided by engineer. */
-"SimpleX Address" = "SimpleX-Adresse";
+"Zenvira Address" = "Zenvira-Adresse";
 
 /* No comment provided by engineer. */
-"SimpleX address and 1-time links are safe to share via any messenger." = "Die SimpleX-Adresse und Einmal-Links können sicher über beliebige Messenger geteilt werden.";
+"Zenvira address and 1-time links are safe to share via any messenger." = "Die Zenvira-Adresse und Einmal-Links können sicher über beliebige Messenger geteilt werden.";
 
 /* No comment provided by engineer. */
-"SimpleX address or 1-time link?" = "SimpleX-Adresse oder Einmal-Link?";
+"Zenvira address or 1-time link?" = "Zenvira-Adresse oder Einmal-Link?";
 
 /* alert title */
-"SimpleX address settings" = "Einstellungen automatisch akzeptieren";
+"Zenvira address settings" = "Einstellungen automatisch akzeptieren";
 
 /* simplex link type */
-"SimpleX channel link" = "SimpleX-Kanallink";
+"Zenvira channel link" = "Zenvira-Kanallink";
 
 /* No comment provided by engineer. */
 "SimpleX Chat and Flux made an agreement to include Flux-operated servers into the app." = "SimpleX-Chat und Flux haben vereinbart, die von Flux betriebenen Server in die App aufzunehmen.";
@@ -6284,34 +6284,34 @@ copied message info */
 "SimpleX Chat security was audited by Trail of Bits." = "Die Sicherheit von SimpleX Chat wurde von Trail of Bits überprüft.";
 
 /* simplex link type */
-"SimpleX contact address" = "SimpleX-Kontaktadressen-Link";
+"Zenvira contact address" = "Zenvira-Kontaktadressen-Link";
 
 /* notification */
-"SimpleX encrypted message or connection event" = "SimpleX verschlüsselte Nachricht oder Verbindungs-Ereignis";
+"Zenvira encrypted message or connection event" = "Zenvira verschlüsselte Nachricht oder Verbindungs-Ereignis";
 
 /* simplex link type */
-"SimpleX group link" = "SimpleX Gruppen-Link";
+"Zenvira group link" = "Zenvira Gruppen-Link";
 
 /* chat feature */
-"SimpleX links" = "SimpleX-Links";
+"Zenvira links" = "Zenvira-Links";
 
 /* No comment provided by engineer. */
-"SimpleX links are prohibited." = "In dieser Gruppe sind SimpleX-Links nicht erlaubt.";
+"Zenvira links are prohibited." = "In dieser Gruppe sind Zenvira-Links nicht erlaubt.";
 
 /* No comment provided by engineer. */
-"SimpleX links not allowed" = "SimpleX-Links sind nicht erlaubt";
+"Zenvira links not allowed" = "Zenvira-Links sind nicht erlaubt";
 
 /* No comment provided by engineer. */
-"SimpleX Lock" = "SimpleX-Sperre";
+"Zenvira Lock" = "Zenvira-Sperre";
 
 /* No comment provided by engineer. */
-"SimpleX Lock mode" = "SimpleX Sperr-Modus";
+"Zenvira Lock mode" = "Zenvira Sperr-Modus";
 
 /* No comment provided by engineer. */
-"SimpleX Lock not enabled!" = "SimpleX-Sperre ist nicht aktiviert!";
+"Zenvira Lock not enabled!" = "Zenvira-Sperre ist nicht aktiviert!";
 
 /* No comment provided by engineer. */
-"SimpleX Lock turned on" = "SimpleX-Sperre aktiviert";
+"Zenvira Lock turned on" = "Zenvira-Sperre aktiviert";
 
 /* No comment provided by engineer. */
 "SimpleX name" = "SimpleX-Name";
@@ -6323,7 +6323,7 @@ copied message info */
 "SimpleX name not verified" = "SimpleX-Name ist nicht verifiziert";
 
 /* simplex link type */
-"SimpleX one-time invitation" = "SimpleX-Einmal-Einladung";
+"Zenvira one-time invitation" = "Zenvira-Einmal-Einladung";
 
 /* No comment provided by engineer. */
 "SimpleX protocols reviewed by Trail of Bits." = "Die SimpleX-Protokolle wurden von Trail of Bits überprüft.";
@@ -6335,7 +6335,7 @@ copied message info */
 "SimpleX public names (BETA)" = "Öffentliche SimpleX-Namen (BETA)";
 
 /* simplex link type */
-"SimpleX relay address" = "SimpleX Relais-Adresse";
+"Zenvira relay address" = "Zenvira Relais-Adresse";
 
 /* No comment provided by engineer. */
 "Simplified incognito mode" = "Vereinfachter Inkognito-Modus";
@@ -6447,7 +6447,7 @@ report reason */
 "Stop sharing address?" = "Das Teilen der Adresse beenden?";
 
 /* authentication reason */
-"Stop SimpleX" = "Stoppen Sie SimpleX";
+"Stop Zenvira" = "Stoppen Sie Zenvira";
 
 /* No comment provided by engineer. */
 "Stopping chat" = "Chat wird beendet";
@@ -6513,7 +6513,7 @@ report reason */
 "Subscribers can send files and media." = "Abonnenten können Dateien und Medien versenden.";
 
 /* No comment provided by engineer. */
-"Subscribers can send SimpleX links." = "Abonnenten können SimpleX-Links versenden.";
+"Subscribers can send Zenvira links." = "Abonnenten können Zenvira-Links versenden.";
 
 /* No comment provided by engineer. */
 "Subscribers can send voice messages." = "Abonnenten können Sprachnachrichten versenden.";
@@ -6665,7 +6665,7 @@ server test failure */
 "Tests failed!" = "Tests sind fehlgeschlagen!";
 
 /* No comment provided by engineer. */
-"Thank you for installing SimpleX Chat!" = "Vielen Dank, dass Sie SimpleX Chat installiert haben!";
+"Thank you for installing Zenvira!" = "Vielen Dank, dass Sie Zenvira installiert haben!";
 
 /* No comment provided by engineer. */
 "Thanks to the users – [contribute via Weblate](https://github.com/simplex-chat/simplex-chat/tree/stable#help-translating-simplex-chat)!" = "Dank der Nutzer - [Wirken Sie per Weblate mit](https://github.com/simplex-chat/simplex-chat/tree/stable#help-translating-simplex-chat)!";
@@ -6734,7 +6734,7 @@ server test failure */
 "The code you scanned is not a badge code." = "Der eingescannte Code ist kein Badge-Code.";
 
 /* No comment provided by engineer. */
-"The code you scanned is not a SimpleX link QR code." = "Der von Ihnen gescannte Code ist kein SimpleX-Link-QR-Code.";
+"The code you scanned is not a Zenvira link QR code." = "Der von Ihnen gescannte Code ist kein Zenvira-Link-QR-Code.";
 
 /* conn error description */
 "The connection reached the limit of undelivered messages" = "Die Verbindung hat das Limit für nicht zugestellte Nachrichten erreicht";
@@ -6833,7 +6833,7 @@ server test failure */
 "The store did not confirm this purchase." = "Der Store hat diesen Kauf nicht bestätigt.";
 
 /* No comment provided by engineer. */
-"The text you pasted is not a SimpleX link." = "Der von Ihnen eingefügte Text ist kein SimpleX-Link.";
+"The text you pasted is not a Zenvira link." = "Der von Ihnen eingefügte Text ist kein Zenvira-Link.";
 
 /* No comment provided by engineer. */
 "The uploaded database archive will be permanently removed from the servers." = "Das hochgeladene Datenbank-Archiv wird dauerhaft von den Servern entfernt.";
@@ -6984,13 +6984,13 @@ alert subtitle */
 "To protect timezone, image/voice files use UTC." = "Bild- und Sprachdateinamen enthalten UTC, um Informationen zur Zeitzone zu schützen.";
 
 /* No comment provided by engineer. */
-"To protect your information, turn on SimpleX Lock.\nYou will be prompted to complete authentication before this feature is enabled." = "Um Ihre Informationen zu schützen, schalten Sie die SimpleX-Sperre ein.\nSie werden aufgefordert, die Authentifizierung abzuschließen, bevor diese Funktion aktiviert wird.";
+"To protect your information, turn on Zenvira Lock.\nYou will be prompted to complete authentication before this feature is enabled." = "Um Ihre Informationen zu schützen, schalten Sie die Zenvira-Sperre ein.\nSie werden aufgefordert, die Authentifizierung abzuschließen, bevor diese Funktion aktiviert wird.";
 
 /* No comment provided by engineer. */
 "To protect your IP address, private routing uses your SMP servers to deliver messages." = "Zum Schutz Ihrer IP-Adresse, wird für die Nachrichten-Auslieferung privates Routing über Ihre konfigurierten SMP-Router genutzt.";
 
 /* No comment provided by engineer. */
-"To protect your privacy, SimpleX uses separate IDs for each of your contacts." = "Zum Schutz Ihrer Privatsphäre verwendet SimpleX an Stelle von Benutzerkennungen, die von allen anderen Plattformen verwendet werden, Kennungen für Nachrichtenwarteschlangen, die für jeden Ihrer Kontakte individuell sind.";
+"To protect your privacy, Zenvira uses separate IDs for each of your contacts." = "Zum Schutz Ihrer Privatsphäre verwendet Zenvira an Stelle von Benutzerkennungen, die von allen anderen Plattformen verwendet werden, Kennungen für Nachrichtenwarteschlangen, die für jeden Ihrer Kontakte individuell sind.";
 
 /* No comment provided by engineer. */
 "To prove to a contact or a server that you have a badge, the app generates a new proof that reveals only the badge type and the expiry date, rounded to a week." = "Um einem Kontakt oder Server nachzuweisen, dass Sie einen Badge besitzen, erzeugt die App einen neuen Nachweis, der nur den Badge-Typ und das auf eine Woche gerundete Ablaufdatum offenlegt.";
@@ -7306,7 +7306,7 @@ alert title */
 "Use servers" = "Verwende Server";
 
 /* No comment provided by engineer. */
-"Use SimpleX Chat servers?" = "Verwenden Sie SimpleX-Chat-Server?";
+"Use Zenvira servers?" = "Verwenden Sie Zenvira-Chat-Server?";
 
 /* No comment provided by engineer. */
 "Use SOCKS proxy" = "SOCKS-Proxy nutzen";
@@ -7339,7 +7339,7 @@ alert title */
 "Username" = "Benutzername";
 
 /* No comment provided by engineer. */
-"Using SimpleX Chat servers." = "Verwendung von SimpleX-Chat-Servern.";
+"Using Zenvira servers." = "Verwendung von Zenvira-Chat-Servern.";
 
 /* No comment provided by engineer. */
 "v%@" = "v%@";
@@ -7540,7 +7540,7 @@ alert title */
 "When you share an incognito profile with somebody, this profile will be used for the groups they invite you to." = "Wenn Sie ein Inkognito-Profil mit Jemandem teilen, wird dieses Profil auch für die Gruppen verwendet, für die Sie von diesem Kontakt eingeladen werden.";
 
 /* No comment provided by engineer. */
-"Why SimpleX is built." = "Warum SimpleX entwickelt wurde.";
+"Why Zenvira is built." = "Warum Zenvira entwickelt wurde.";
 
 /* No comment provided by engineer. */
 "WiFi" = "WiFi";
@@ -7696,7 +7696,7 @@ alert title */
 "You can hide or mute a user profile - swipe it to the right." = "Sie können ein Benutzerprofil verbergen oder stummschalten - wischen Sie es nach rechts.";
 
 /* No comment provided by engineer. */
-"You can make it visible to your SimpleX contacts via Settings." = "Sie können sie über Einstellungen für Ihre SimpleX-Kontakte sichtbar machen.";
+"You can make it visible to your Zenvira contacts via Settings." = "Sie können sie über Einstellungen für Ihre Zenvira-Kontakte sichtbar machen.";
 
 /* notification body */
 "You can now chat with %@" = "Sie können nun Nachrichten an %@ versenden";
@@ -7729,7 +7729,7 @@ alert title */
 "You can support SimpleX later in Settings." = "Sie können SimpleX später in den Einstellungen unterstützen.";
 
 /* No comment provided by engineer. */
-"You can turn on SimpleX Lock via Settings." = "Sie können die SimpleX-Sperre über die Einstellungen aktivieren.";
+"You can turn on Zenvira Lock via Settings." = "Sie können die Zenvira-Sperre über die Einstellungen aktivieren.";
 
 /* No comment provided by engineer. */
 "You can use markdown to format messages:" = "Um Nachrichteninhalte zu formatieren, können Sie Markdowns verwenden:";
@@ -7975,7 +7975,7 @@ alert title */
 "Your profile is stored on your device and only shared with your contacts." = "Ihr Profil wird auf Ihrem Gerät gespeichert und nur mit Ihren Kontakten geteilt.";
 
 /* No comment provided by engineer. */
-"Your profile is stored on your device and shared only with your contacts. SimpleX servers cannot see your profile." = "Ihr Profil wird auf Ihrem Gerät gespeichert und nur mit Ihren Kontakten geteilt. SimpleX-Server können Ihr Profil nicht einsehen.";
+"Your profile is stored on your device and shared only with your contacts. Zenvira servers cannot see your profile." = "Ihr Profil wird auf Ihrem Gerät gespeichert und nur mit Ihren Kontakten geteilt. Zenvira-Server können Ihr Profil nicht einsehen.";
 
 /* alert message */
 "Your profile was changed. If you save it, the updated profile will be sent to all your contacts." = "Ihr Profil wurde geändert. Wenn Sie es speichern, wird das aktualisierte Profil an alle Ihre Kontakte gesendet.";
@@ -8002,7 +8002,7 @@ alert title */
 "Your settings" = "Einstellungen";
 
 /* No comment provided by engineer. */
-"Your SimpleX address" = "Ihre SimpleX-Adresse";
+"Your Zenvira address" = "Ihre Zenvira-Adresse";
 
 /* No comment provided by engineer. */
 "Your SimpleX name" = "Ihr SimpleX-Name";

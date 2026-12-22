@@ -1,5 +1,6 @@
 package chat.simplex.common.views.usersettings
 
+import chat.simplex.common.Brand
 import SectionBottomSpacer
 import SectionItemViewSpaceBetween
 import androidx.compose.runtime.Composable
@@ -198,7 +199,7 @@ private fun howToButton() {
   val uriHandler = LocalUriHandler.current
   Row(
     verticalAlignment = Alignment.CenterVertically,
-    modifier = Modifier.clickable { uriHandler.openExternalLink("https://simplex.chat/docs/webrtc.html#configure-mobile-apps") }
+    modifier = Modifier.clickable { uriHandler.openExternalLink(Brand.SERVERS_GUIDE_URL) }
   ) {
     Text(stringResource(MR.strings.how_to), color = MaterialTheme.colors.primary)
     Icon(

@@ -1,5 +1,6 @@
 package chat.simplex.common.model
 
+import chat.simplex.common.Brand
 import SectionItemView
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.*
@@ -201,8 +202,6 @@ class AppPreferences {
   val addressCreationCardShown = mkBoolPreference(SHARED_PREFS_ADDRESS_CREATION_CARD_SHOWN, false)
   val supporterBannerShown = mkBoolPreference(SHARED_PREFS_SUPPORTER_BANNER_SHOWN, false)
   val supporterBannerTapped = mkBoolPreference(SHARED_PREFS_SUPPORTER_BANNER_TAPPED, false)
-  val getStakeBannerTapped = mkBoolPreference(SHARED_PREFS_GET_STAKE_BANNER_TAPPED, false)
-  val getStakeBannerDismissed = mkBoolPreference(SHARED_PREFS_GET_STAKE_BANNER_DISMISSED, false)
   val showMuteProfileAlert = mkBoolPreference(SHARED_PREFS_SHOW_MUTE_PROFILE_ALERT, true)
   val showReportsInSupportChatAlert = mkBoolPreference(SHARED_PREFS_SHOW_REPORTS_IN_SUPPORT_CHAT_ALERT, true)
   val appLanguage = mkStrPreference(SHARED_PREFS_APP_LANGUAGE, null)
@@ -291,8 +290,6 @@ class AppPreferences {
     hintPref(addressCreationCardShown, false),
     hintPref(supporterBannerShown, false),
     hintPref(supporterBannerTapped, false),
-    hintPref(getStakeBannerTapped, false),
-    hintPref(getStakeBannerDismissed, false),
     hintPref(liveMessageAlertShown, false),
     hintPref(signMessageAlertShown, false),
     hintPref(showHiddenProfilesNotice, true),
@@ -487,8 +484,6 @@ class AppPreferences {
     private const val SHARED_PREFS_ADDRESS_CREATION_CARD_SHOWN = "AddressCreationCardShown"
     private const val SHARED_PREFS_SUPPORTER_BANNER_SHOWN = "SupporterBannerShown"
     private const val SHARED_PREFS_SUPPORTER_BANNER_TAPPED = "SupporterBannerTapped"
-    private const val SHARED_PREFS_GET_STAKE_BANNER_TAPPED = "GetStakeBannerTapped"
-    private const val SHARED_PREFS_GET_STAKE_BANNER_DISMISSED = "GetStakeBannerDismissed"
     private const val SHARED_PREFS_SHOW_MUTE_PROFILE_ALERT = "ShowMuteProfileAlert"
     private const val SHARED_PREFS_SHOW_REPORTS_IN_SUPPORT_CHAT_ALERT = "ShowReportsInSupportChatAlert"
     private const val SHARED_PREFS_STORE_DB_PASSPHRASE = "StoreDBPassphrase"
@@ -4779,6 +4774,8 @@ enum class ServerProtocol {
 
 @Serializable
 enum class OperatorTag {
+  @SerialName("zenvira") Zenvira,
+  // operators in the upstream apps, that can be received from linked devices
   @SerialName("simplex") SimpleX,
   @SerialName("flux") Flux
 }
@@ -4793,29 +4790,17 @@ data class ServerOperatorInfo(
   val largeLogoDarkMode: ImageResource
 )
 val operatorsInfo: Map<OperatorTag, ServerOperatorInfo> = mapOf(
-  OperatorTag.SimpleX to ServerOperatorInfo(
+  OperatorTag.Zenvira to ServerOperatorInfo(
     description = listOf(
-      "SimpleX Chat is the first communication network that has no user profile IDs of any kind, not even random numbers or keys that identify the users.",
-      "SimpleX Chat Ltd develops the communication software for SimpleX network."
+      "Zenvira operates the servers preset in the app. They hold only encrypted messages, until they are delivered.",
+      "You can add your own servers, and use them together with or instead of preset servers."
     ),
-    website = "https://simplex.chat",
+    website = Brand.SOURCE_URL,
+    selfhost = "How to run your own servers" to Brand.SERVERS_GUIDE_URL,
     logo = MR.images.decentralized,
     largeLogo = MR.images.logo,
     logoDarkMode = MR.images.decentralized_light,
     largeLogoDarkMode = MR.images.logo_light
-  ),
-  OperatorTag.Flux to ServerOperatorInfo(
-    description = listOf(
-      "Flux is the largest decentralized cloud, based on a global network of user-operated nodes.",
-      "Flux offers a powerful, scalable, and affordable cutting edge technology platform for all.",
-      "Flux operates servers in SimpleX network to improve its privacy and decentralization."
-    ),
-    website = "https://runonflux.com",
-    selfhost = "Self-host SimpleX servers on Flux" to "https://home.runonflux.io/apps/marketplace?q=simplex",
-    logo = MR.images.flux_logo_symbol,
-    largeLogo = MR.images.flux_logo,
-    logoDarkMode = MR.images.flux_logo_symbol,
-    largeLogoDarkMode = MR.images.flux_logo_light
   ),
 )
 
@@ -4896,7 +4881,7 @@ data class ServerOperator(
   companion object {
     val dummyOperatorInfo = ServerOperatorInfo(
       description = listOf("Default"),
-      website = "https://simplex.chat",
+      website = Brand.UPSTREAM_URL,
       logo = MR.images.decentralized,
       largeLogo = MR.images.logo,
       logoDarkMode = MR.images.decentralized_light,
@@ -4905,10 +4890,10 @@ data class ServerOperator(
 
     val sampleData1 = ServerOperator(
       operatorId = 1,
-      operatorTag = OperatorTag.SimpleX,
-      tradeName = "SimpleX Chat",
-      legalName = "SimpleX Chat Ltd",
-      serverDomains = listOf("simplex.im"),
+      operatorTag = OperatorTag.Zenvira,
+      tradeName = "Zenvira",
+      legalName = null,
+      serverDomains = listOf("zenvira.example"),
       conditionsAcceptance = ConditionsAcceptance.Accepted(acceptedAt = null, autoAccepted = false),
       enabled = true,
       smpRoles = ServerRoles(storage = true, proxy = true, names = true),

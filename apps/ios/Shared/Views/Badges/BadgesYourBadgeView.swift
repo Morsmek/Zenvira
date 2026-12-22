@@ -98,15 +98,6 @@ struct BadgesYourBadgeView: View {
                         if issueError.lastAttemptAt != issueError.failedSince {
                             infoRow("Last attempt", badgeTimestamp(issueError.lastAttemptAt))
                         }
-                        settingsRow("number", color: theme.colors.secondary) {
-                            Button("Contact SimpleX team") {
-                                dismiss()
-                                DispatchQueue.main.async {
-                                    // simplexTeamURL targets this same app; route to the in-app connect flow
-                                    ChatModel.shared.appOpenUrl = simplexTeamURL
-                                }
-                            }
-                        }
                     } header: {
                         HStack(spacing: 6) {
                             Image(systemName: "exclamationmark.triangle")

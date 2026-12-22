@@ -1,5 +1,6 @@
 package chat.simplex.common.views.newchat
 
+import chat.simplex.common.Brand
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.*
@@ -33,10 +34,7 @@ import chat.simplex.common.model.*
 import chat.simplex.common.model.ChatController.appPrefs
 import chat.simplex.common.platform.*
 import chat.simplex.common.ui.theme.*
-import chat.simplex.common.views.chatlist.GetStakeBanner
-import chat.simplex.common.views.chatlist.openGetStake
 import chat.simplex.common.views.helpers.*
-import chat.simplex.common.views.onboarding.crowdfundingAvailable
 import chat.simplex.common.views.usersettings.UserAddressView
 import chat.simplex.res.*
 import kotlinx.coroutines.launch
@@ -57,6 +55,7 @@ fun shouldShowOnboarding(): Boolean {
 
 // the current profile's badge alert, if it is a kind the chat list has a banner for
 fun bannerBadgeAlert(): BadgeAlert? {
+  if (!Brand.BADGE_PURCHASES) return null
   val alert = BadgeModel.alert.value
   if (alert == null || !BadgeModel.isCurrent(chatModel.remoteHostId(), chatModel.currentUser.value?.userId)) return null
   return when (alert.kind) {
@@ -69,7 +68,7 @@ fun bannerBadgeAlert(): BadgeAlert? {
 // false until the badge state loads: if the pitch rendered before that, it would lock the slot, and a supporter's badge
 // arriving a moment later would hide it, leaving the slot empty for the session
 fun noShownBadge(): Boolean =
-  BadgeModel.badgeState.value?.shown != true && BadgeModel.isCurrent(chatModel.remoteHostId(), chatModel.currentUser.value?.userId)
+  Brand.BADGE_PURCHASES && BadgeModel.badgeState.value?.shown != true && BadgeModel.isCurrent(chatModel.remoteHostId(), chatModel.currentUser.value?.userId)
 
 fun hasConversations(chats: List<Chat>): Boolean =
   chats.any { chat ->
@@ -112,19 +111,17 @@ internal fun gradientPoints(aspectRatio: Float, scale: Float): GradientEndpoints
 }
 
 internal val lightStops = arrayOf(
-  0.0f to oklch(0.9219f, 0.0431f, 249.4f),
-  0.5f to oklch(0.9198f, 0.0471f, 240.7f),
-  0.9f to oklch(0.9772f, 0.0358f, 196.6f),
-  0.95f to oklch(0.9829f, 0.0104f, 70.0f),
-  1.0f to oklch(0.9886f, 0.0272f, 99.1f)
+  0.0f to oklch(0.9219f, 0.0431f, 200.0f),
+  0.5f to oklch(0.9298f, 0.0471f, 185.0f),
+  0.9f to oklch(0.9772f, 0.0358f, 170.0f),
+  1.0f to oklch(0.9886f, 0.0272f, 120.0f)
 )
 
 internal val darkStops = arrayOf(
-  0.4f to oklch(0.1578f, 0.0609f, 267.3f),
-  0.72f to oklch(0.4729f, 0.1574f, 267.3f),
-  0.9f to oklch(0.9024f, 0.0760f, 202.8f),
-  0.95f to oklch(0.9384f, 0.0354f, 65.0f),
-  1.0f to oklch(0.9744f, 0.0370f, 88.4f)
+  0.4f to oklch(0.2378f, 0.0350f, 200.0f),
+  0.72f to oklch(0.4729f, 0.0850f, 190.0f),
+  0.9f to oklch(0.8524f, 0.0960f, 178.0f),
+  1.0f to oklch(0.9744f, 0.0370f, 120.0f)
 )
 
 private fun Modifier.maxHeightByWidthRatio(ratio: Float) = layout { measurable, constraints ->
@@ -429,27 +426,7 @@ fun ConnectOnboardingView() {
     }
   }
 
-  val getStakeBannerDismissed = remember { appPrefs.getStakeBannerDismissed.state }
-  val showGetStakeBanner = chatModel.bannerSlotFree(ChatListBanner.GetStake) && crowdfundingAvailable() && !getStakeBannerDismissed.value
-  // on desktop the pages span the window, but the banner keeps the width it has in the chat list
-  val bannerMaxWidth = if (appPlatform.isDesktop) DEFAULT_START_MODAL_WIDTH * fontSizeSqrtMultiplier else Dp.Unspecified
-  val content = @Composable {
-    Column(Modifier.fillMaxSize()) {
-      Box(Modifier.weight(1f).fillMaxWidth()) {
-        pager()
-      }
-      if (showGetStakeBanner) {
-        SideEffect { chatModel.chatListBanner = ChatListBanner.GetStake }
-        Box(Modifier.align(Alignment.CenterHorizontally).widthIn(max = bannerMaxWidth).padding(start = DEFAULT_PADDING, end = DEFAULT_PADDING, bottom = 8.dp)) {
-          GetStakeBanner(
-            showDismiss = false,
-            onTap = cardClickOverride ?: { openGetStake(if (appPlatform.isDesktop) ModalManager.center else ModalManager.start) },
-            onDismiss = {}
-          )
-        }
-      }
-    }
-  }
+  val content = @Composable { pager() }
 
   if (appPlatform.isDesktop) {
     val maxContentWidth = DEFAULT_WINDOW_WIDTH - DEFAULT_START_MODAL_WIDTH * fontSizeSqrtMultiplier

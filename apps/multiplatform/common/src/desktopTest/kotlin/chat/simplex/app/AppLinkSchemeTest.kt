@@ -47,22 +47,22 @@ private const val OWNER_WRITABLE = "rwxr-xr-x"
 private const val GROUP_WRITABLE = "rwxrwxr-x"
 private const val OTHERS_WRITABLE = "rwxr-xrwx"
 private const val WORLD_WRITABLE = "rwxrwxrwx"
-private const val APPIMAGE_FILE_NAME = "SimpleX.AppImage"
+private const val APPIMAGE_FILE_NAME = "Zenvira.AppImage"
 private const val XDG_MIME = "xdg-mime"
 
 class AppLinkSchemeTest {
-  private val windowsExe = "C:\\Program Files\\SimpleX\\SimpleX.exe"
-  private val appLinkCommandKey = "Software\\Classes\\simplexchat\\shell\\open\\command"
+  private val windowsExe = "C:\\Program Files\\Zenvira\\Zenvira.exe"
+  private val appLinkCommandKey = "Software\\Classes\\zenvira\\shell\\open\\command"
   private val connectionCommandKey = "Software\\Classes\\simplex\\shell\\open\\command"
   private val appLinkCommand = appLinkCommandKey to ""
   private val connectionCommand = connectionCommandKey to ""
-  private val olderWindowsCommand = "\"C:\\Old\\SimpleX.exe\" \"%1\""
+  private val olderWindowsCommand = "\"C:\\Old\\Zenvira.exe\" \"%1\""
   private val appImagePath = "/home/user/$APPIMAGE_FILE_NAME"
 
   @Test
   fun windowsCommandQuotesTheAppAndTheLink() {
     assertEquals(
-      "\"C:\\Program Files\\SimpleX\\SimpleX.exe\" \"%1\"",
+      "\"C:\\Program Files\\Zenvira\\Zenvira.exe\" \"%1\"",
       windowsOpenCommand(windowsExe)
     )
   }
@@ -71,22 +71,22 @@ class AppLinkSchemeTest {
   fun windowsSchemeIsAUrlProtocolNamingItsProgId() {
     assertEquals(
       listOf(
-        RegistryValue(key = "Software\\Classes\\simplexchat", name = "", value = "URL:SimpleX Chat"),
-        RegistryValue(key = "Software\\Classes\\simplexchat", name = "URL Protocol", value = ""),
-        RegistryValue(key = "Software\\Classes\\simplexchat\\DefaultIcon", name = "", value = "\"$windowsExe\",0"),
+        RegistryValue(key = "Software\\Classes\\zenvira", name = "", value = "URL:Zenvira"),
+        RegistryValue(key = "Software\\Classes\\zenvira", name = "URL Protocol", value = ""),
+        RegistryValue(key = "Software\\Classes\\zenvira\\DefaultIcon", name = "", value = "\"$windowsExe\",0"),
         RegistryValue(key = appLinkCommandKey, name = "", value = "\"$windowsExe\" \"%1\""),
-        RegistryValue(key = "Software\\chat.simplex.app\\Capabilities\\URLAssociations", name = "simplexchat", value = "SimpleX.simplexchat"),
+        RegistryValue(key = "Software\\com.zenvira.app\\Capabilities\\URLAssociations", name = "zenvira", value = "Zenvira.zenvira"),
       ),
-      windowsSchemeValues("simplexchat", windowsExe),
+      windowsSchemeValues("zenvira", windowsExe),
       "app link scheme"
     )
     assertEquals(
       listOf(
-        RegistryValue(key = "Software\\Classes\\simplex", name = "", value = "URL:SimpleX Chat"),
+        RegistryValue(key = "Software\\Classes\\simplex", name = "", value = "URL:Zenvira"),
         RegistryValue(key = "Software\\Classes\\simplex", name = "URL Protocol", value = ""),
         RegistryValue(key = "Software\\Classes\\simplex\\DefaultIcon", name = "", value = "\"$windowsExe\",0"),
         RegistryValue(key = connectionCommandKey, name = "", value = "\"$windowsExe\" \"%1\""),
-        RegistryValue(key = "Software\\chat.simplex.app\\Capabilities\\URLAssociations", name = "simplex", value = "SimpleX.simplex"),
+        RegistryValue(key = "Software\\com.zenvira.app\\Capabilities\\URLAssociations", name = "simplex", value = "Zenvira.simplex"),
       ),
       windowsSchemeValues("simplex", windowsExe),
       "connection link scheme"
@@ -97,11 +97,11 @@ class AppLinkSchemeTest {
   fun windowsProgIdOpensTheExe() {
     assertEquals(
       listOf(
-        RegistryValue(key = "Software\\Classes\\SimpleX.simplexchat", name = "", value = "URL:SimpleX Chat"),
-        RegistryValue(key = "Software\\Classes\\SimpleX.simplexchat\\DefaultIcon", name = "", value = "\"$windowsExe\",0"),
-        RegistryValue(key = "Software\\Classes\\SimpleX.simplexchat\\shell\\open\\command", name = "", value = "\"$windowsExe\" \"%1\""),
+        RegistryValue(key = "Software\\Classes\\Zenvira.zenvira", name = "", value = "URL:Zenvira"),
+        RegistryValue(key = "Software\\Classes\\Zenvira.zenvira\\DefaultIcon", name = "", value = "\"$windowsExe\",0"),
+        RegistryValue(key = "Software\\Classes\\Zenvira.zenvira\\shell\\open\\command", name = "", value = "\"$windowsExe\" \"%1\""),
       ),
-      windowsProgIdValues("simplexchat", windowsExe)
+      windowsProgIdValues("zenvira", windowsExe)
     )
   }
 
@@ -109,13 +109,13 @@ class AppLinkSchemeTest {
   fun windowsApplicationIsListedInDefaultAppsAfterItsCapabilities() {
     assertEquals(
       listOf(
-        RegistryValue(key = "Software\\chat.simplex.app\\Capabilities", name = "ApplicationName", value = "SimpleX Chat"),
+        RegistryValue(key = "Software\\com.zenvira.app\\Capabilities", name = "ApplicationName", value = "Zenvira"),
         RegistryValue(
-          key = "Software\\chat.simplex.app\\Capabilities",
+          key = "Software\\com.zenvira.app\\Capabilities",
           name = "ApplicationDescription",
           value = "Private and secure open-source messenger - no user IDs (not even random numbers)"
         ),
-        RegistryValue(key = "Software\\RegisteredApplications", name = "SimpleX Chat", value = "Software\\chat.simplex.app\\Capabilities"),
+        RegistryValue(key = "Software\\RegisteredApplications", name = "Zenvira", value = "Software\\com.zenvira.app\\Capabilities"),
       ),
       windowsApplicationValues
     )
@@ -146,14 +146,14 @@ class AppLinkSchemeTest {
 
   @Test
   fun windowsRegistrationRepairsAValueMissingBesideAMatchingCommand() {
-    val shell = FakeWindowsShell(user = registered().apply { remove("Software\\Classes\\simplexchat" to "URL Protocol") })
+    val shell = FakeWindowsShell(user = registered().apply { remove("Software\\Classes\\zenvira" to "URL Protocol") })
     registerWindowsSchemes(windowsExe, shell)
-    assertEquals(windowsSchemeValues("simplexchat", windowsExe), shell.writes, "only the incomplete scheme is rewritten")
+    assertEquals(windowsSchemeValues("zenvira", windowsExe), shell.writes, "only the incomplete scheme is rewritten")
   }
 
   @Test
   fun windowsRegistrationAnnouncesARepairedApplicationListing() {
-    val shell = FakeWindowsShell(user = registered().apply { remove("Software\\RegisteredApplications" to "SimpleX Chat") })
+    val shell = FakeWindowsShell(user = registered().apply { remove("Software\\RegisteredApplications" to "Zenvira") })
     registerWindowsSchemes(windowsExe, shell)
     assertEquals(windowsApplicationValues, shell.writes, "only the application listing is rewritten")
     assertTrue(shell.notified, "Windows is told that associations changed")
@@ -165,7 +165,7 @@ class AppLinkSchemeTest {
     val shell = FakeWindowsShell(user = mutableMapOf(appLinkCommand to otherCommand, connectionCommand to otherCommand))
     registerWindowsSchemes(windowsExe, shell)
     assertEquals(
-      windowsProgIdValues("simplexchat", windowsExe) + windowsProgIdValues("simplex", windowsExe),
+      windowsProgIdValues("zenvira", windowsExe) + windowsProgIdValues("simplex", windowsExe),
       shell.writes,
       "only this app's own ProgIds are written; no scheme is taken and no application is listed without one"
     )
@@ -183,10 +183,10 @@ class AppLinkSchemeTest {
   @Test
   fun windowsRegistrationRepairsItsProgIdWhileAnotherProgramHoldsTheScheme() = withTempDir { dir ->
     val otherCommand = "\"${Files.createFile(dir.resolve("Other.exe"))}\" \"%1\""
-    val staleProgId = windowsProgIdValues("simplexchat", "C:\\Old\\SimpleX.exe").associate { (it.key to it.name) to it.value }
+    val staleProgId = windowsProgIdValues("zenvira", "C:\\Old\\Zenvira.exe").associate { (it.key to it.name) to it.value }
     val shell = FakeWindowsShell(user = (staleProgId + (appLinkCommand to otherCommand)).toMutableMap())
     registerWindowsSchemes(windowsExe, shell)
-    assertEquals(windowsProgIdValues("simplexchat", windowsExe), shell.writes.take(3), "the ProgId points at this exe again")
+    assertEquals(windowsProgIdValues("zenvira", windowsExe), shell.writes.take(3), "the ProgId points at this exe again")
   }
 
   @Test
@@ -198,9 +198,9 @@ class AppLinkSchemeTest {
 
   @Test
   fun windowsRegistrationContinuesPastARegistryError() {
-    val shell = FakeWindowsShell(failingWrites = setOf("Software\\Classes\\simplexchat"))
+    val shell = FakeWindowsShell(failingWrites = setOf("Software\\Classes\\zenvira"))
     registerWindowsSchemes(windowsExe, shell)
-    assertTrue(windowsSchemeValues("simplexchat", windowsExe).none { it in shell.writes }, "the app link scheme could not be written")
+    assertTrue(windowsSchemeValues("zenvira", windowsExe).none { it in shell.writes }, "the app link scheme could not be written")
     assertTrue(windowsSchemeValues("simplex", windowsExe).all { it in shell.writes }, "the connection link scheme is still written")
     assertTrue(windowsApplicationValues.all { it in shell.writes }, "the application is listed for the scheme that is ours")
   }
@@ -210,7 +210,7 @@ class AppLinkSchemeTest {
     val shell = FakeWindowsShell(failingReads = setOf(appLinkCommandKey, connectionCommandKey))
     registerWindowsSchemes(windowsExe, shell)
     assertEquals(
-      windowsProgIdValues("simplexchat", windowsExe) + windowsProgIdValues("simplex", windowsExe),
+      windowsProgIdValues("zenvira", windowsExe) + windowsProgIdValues("simplex", windowsExe),
       shell.writes,
       "an unreadable handler is left alone, and no application is listed without a scheme"
     )
@@ -220,40 +220,40 @@ class AppLinkSchemeTest {
   fun windowsRegistrationTakesNoSchemeWhoseMachineWideHandlerCannotBeRead() {
     val shell = FakeWindowsShell(failingMachineReads = setOf(appLinkCommandKey))
     registerWindowsSchemes(windowsExe, shell)
-    assertTrue(windowsSchemeValues("simplexchat", windowsExe).none { it in shell.writes }, "the app link scheme is left alone")
+    assertTrue(windowsSchemeValues("zenvira", windowsExe).none { it in shell.writes }, "the app link scheme is left alone")
     assertTrue(windowsSchemeValues("simplex", windowsExe).all { it in shell.writes }, "the readable scheme is taken")
   }
 
   @Test
   fun windowsRegistrationTakesNoSchemeWhoseProgIdCannotBeWritten() {
-    val shell = FakeWindowsShell(failingWrites = setOf("Software\\Classes\\SimpleX.simplexchat"))
+    val shell = FakeWindowsShell(failingWrites = setOf("Software\\Classes\\Zenvira.zenvira"))
     registerWindowsSchemes(windowsExe, shell)
-    assertTrue(windowsSchemeValues("simplexchat", windowsExe).none { it in shell.writes }, "URLAssociations must not name a missing ProgId")
+    assertTrue(windowsSchemeValues("zenvira", windowsExe).none { it in shell.writes }, "URLAssociations must not name a missing ProgId")
   }
 
   @Test
   fun windowsRegistrationKeepsAnotherInstalledCopysProgId() = withTempDir { dir ->
-    val otherCopy = Files.createFile(dir.resolve("SimpleX.exe")).toString()
-    val otherProgId = windowsProgIdValues("simplexchat", otherCopy).associate { (it.key to it.name) to it.value }
+    val otherCopy = Files.createFile(dir.resolve("Zenvira.exe")).toString()
+    val otherProgId = windowsProgIdValues("zenvira", otherCopy).associate { (it.key to it.name) to it.value }
     val shell = FakeWindowsShell(user = otherProgId.toMutableMap())
     registerWindowsSchemes(windowsExe, shell)
-    assertTrue(shell.writes.none { it.key.contains("simplexchat") }, "links picked for the other copy keep reaching it: neither its ProgId nor the scheme is taken")
+    assertTrue(shell.writes.none { it.key.contains("zenvira") }, "links picked for the other copy keep reaching it: neither its ProgId nor the scheme is taken")
   }
 
   @Test
   fun windowsRegistrationTreatsItsOwnProgramAsItsOwnHandler() = withTempDir { dir ->
-    val exe = Files.createFile(dir.resolve("SimpleX.exe")).toString()
+    val exe = Files.createFile(dir.resolve("Zenvira.exe")).toString()
     val otherExe = Files.createFile(dir.resolve("Other.exe")).toString()
     val shell = FakeWindowsShell(
       user = mutableMapOf(appLinkCommand to "\"$exe\" %1"),
       machine = mutableMapOf(appLinkCommand to "\"$otherExe\" \"%1\""),
     )
     registerWindowsSchemes(exe, shell)
-    assertTrue(windowsSchemeValues("simplexchat", exe).all { it in shell.writes }, "a command for this exe is updated, and the hidden machine-wide one is ignored")
+    assertTrue(windowsSchemeValues("zenvira", exe).all { it in shell.writes }, "a command for this exe is updated, and the hidden machine-wide one is ignored")
   }
 
   private fun fullRegistration(): List<RegistryValue> =
-    windowsProgIdValues("simplexchat", windowsExe) + windowsSchemeValues("simplexchat", windowsExe) +
+    windowsProgIdValues("zenvira", windowsExe) + windowsSchemeValues("zenvira", windowsExe) +
       windowsProgIdValues("simplex", windowsExe) + windowsSchemeValues("simplex", windowsExe) + windowsApplicationValues
 
   private fun registered(): MutableMap<Pair<String, String>, String> =
@@ -332,10 +332,10 @@ class AppLinkSchemeTest {
       """
       |[Desktop Entry]
       |Type=Application
-      |Name=SimpleX Chat
+      |Name=Zenvira
       |NoDisplay=true
       |Exec="/home/user/My Apps/simplex.AppImage" %u
-      |MimeType=x-scheme-handler/simplexchat;x-scheme-handler/simplex;
+      |MimeType=x-scheme-handler/zenvira;x-scheme-handler/simplex;
       |""".trimMargin(),
       appImageDesktopEntry("/home/user/My Apps/simplex.AppImage")
     )
@@ -349,7 +349,7 @@ class AppLinkSchemeTest {
   }
 
   private val linux = DesktopPlatform.LINUX_X86_64
-  private val linuxAppPath = "/opt/simplex/bin/simplex"
+  private val linuxAppPath = "/opt/zenvira/bin/zenvira"
 
   @Test
   fun unpackagedRunHasNoInstallation() {
@@ -360,7 +360,7 @@ class AppLinkSchemeTest {
 
   @Test
   fun packagedMacAndWindowsAreRecognised() {
-    assertEquals(DesktopInstallation.MacBundle, desktopInstallation(DesktopPlatform.MAC_AARCH64, "/Applications/SimpleX.app/Contents/MacOS/SimpleX", mapOf()))
+    assertEquals(DesktopInstallation.MacBundle, desktopInstallation(DesktopPlatform.MAC_AARCH64, "/Applications/Zenvira.app/Contents/MacOS/Zenvira", mapOf()))
     assertEquals(DesktopInstallation.WindowsExe(windowsExe), desktopInstallation(DesktopPlatform.WINDOWS_X86_64, windowsExe, mapOf()))
   }
 
@@ -476,7 +476,7 @@ class AppLinkSchemeTest {
   @Test
   fun missingAppImageIsRefused() {
     assumePosix()
-    assertFalse(onlyOwnerCanReplace(Path.of("/nonexistent-simplex-dir/SimpleX.AppImage"), "root"))
+    assertFalse(onlyOwnerCanReplace(Path.of("/nonexistent-simplex-dir/Zenvira.AppImage"), "root"))
   }
 
   // Built under the module's build directory, as the check walks up to the root and the system temp directory is open to everyone.
@@ -587,7 +587,7 @@ class AppLinkSchemeTest {
   @Test
   fun appImageRegistrationRewritesTheEntryOfAMovedAppImage() = withRegistration { appImage, applicationsDir ->
     applicationsDir.mkdirs()
-    File(applicationsDir, APPIMAGE_ENTRY_NAME).writeText(appImageDesktopEntry("/old/SimpleX.AppImage")!!)
+    File(applicationsDir, APPIMAGE_ENTRY_NAME).writeText(appImageDesktopEntry("/old/Zenvira.AppImage")!!)
     val xdg = FakeXdgMime(default = APPIMAGE_ENTRY_NAME)
     assertTrue(registerAppImageScheme(appImage, applicationsDir, listOf(), xdg::run))
     assertEquals(appImageDesktopEntry(appImage), File(applicationsDir, APPIMAGE_ENTRY_NAME).readText())
@@ -604,7 +604,7 @@ class AppLinkSchemeTest {
   @Test
   fun appImageRegistrationSucceedsWhenAnotherHandlerKeepsOnlyTheConnectionDefault() = withRegistration { appImage, applicationsDir ->
     val xdg = FakeXdgMime(default = "other.desktop", keptMimeTypes = setOf(CONNECTION_LINK_MIME_TYPE))
-    assertTrue(registerAppImageScheme(appImage, applicationsDir, listOf(), xdg::run), "only simplexchat: decides the badge page")
+    assertTrue(registerAppImageScheme(appImage, applicationsDir, listOf(), xdg::run), "only zenvira: decides the badge page")
     assertEquals(listOf(updateDatabase(applicationsDir)) + setBothDefaults, xdg.calls)
   }
 
@@ -643,11 +643,11 @@ class AppLinkSchemeTest {
 
   @Test
   fun linuxPackageCountsAsRegisteredOnlyWhenItsEntryIsTheDefault() {
-    assertTrue(linuxPackageRegistered(FakeXdgMime(default = "simplex-simplex.desktop")::run), "the deb's own entry")
+    assertTrue(linuxPackageRegistered(FakeXdgMime(default = "zenvira-zenvira.desktop")::run), "the deb's own entry")
     assertFalse(linuxPackageRegistered(FakeXdgMime(default = "other.desktop")::run), "another handler")
     assertFalse(linuxPackageRegistered(FakeXdgMime(default = null)::run), "no handler")
     assertFalse(
-      linuxPackageRegistered(FakeXdgMime(default = "other.desktop", connectionDefault = "simplex-simplex.desktop")::run),
+      linuxPackageRegistered(FakeXdgMime(default = "other.desktop", connectionDefault = "zenvira-zenvira.desktop")::run),
       "only the connection link handler"
     )
   }
