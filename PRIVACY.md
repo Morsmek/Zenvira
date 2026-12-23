@@ -3,22 +3,22 @@ layout: layouts/privacy.html
 permalink: /privacy/index.html
 ---
 
-# Zenvira Privacy Policy and Conditions of Use
+# 4D2D Privacy Policy and Conditions of Use
 
 **DRAFT.** This text describes what the software does. The parts in [square brackets] must be completed, and the whole document reviewed by a lawyer, before the app is offered to the public.
 
 ## Summary
 
 - Your profile, contacts, groups and delivered messages are stored only on your device. If you delete the app without a backup, they are lost.
-- Zenvira asks for no phone number, email or other identity, and gives you no user ID.
+- 4D2D asks for no phone number, email or other identity, and gives you no user ID.
 - Messages, files and calls are end-to-end encrypted. Servers hold undelivered messages and files in encrypted form for a limited time.
 - The app has no advertising, analytics or tracking code.
 
 ## Who we are
 
-Zenvira is published by [legal name, address, company number, contact email] ("we"). We operate the servers that are preset in the app.
+4D2D is published by [legal name, address, company number, contact email] ("we"). We operate the servers that are preset in the app.
 
-Zenvira is a modified version of SimpleX Chat, and is compatible with SimpleX network. It is not affiliated with or endorsed by SimpleX Chat Ltd.
+4D2D is a modified version of SimpleX Chat, and is compatible with SimpleX network. It is not affiliated with or endorsed by SimpleX Chat Ltd.
 
 ## Privacy policy
 
@@ -63,11 +63,11 @@ We disclose the data that is temporarily stored on our servers only when the law
 
 ### Badges
 
-Some contacts can have a supporter badge, issued by SimpleX Chat Ltd. The app verifies and shows it. Zenvira does not sell badges.
+Some contacts can have a supporter badge, issued by SimpleX Chat Ltd. The app verifies and shows it. 4D2D does not sell badges.
 
 ## Conditions of use
 
-**Age**. You must be at least 13 years old to use Zenvira, or older where the law of your country requires it.
+**Age**. You must be at least 13 years old to use 4D2D, or older where the law of your country requires it.
 
 **Legal use**. Do not use our servers to break the law, to send spam, to attack or overload them, or to collect information about other users. When we learn that a publicly shared link leads to illegal content on our servers, we can remove this link or file.
 
@@ -75,11 +75,11 @@ Some contacts can have a supporter badge, issued by SimpleX Chat Ltd. The app ve
 
 **Recipients**. The people you write to can keep what you send them. Deleting messages and disappearing messages depend on their devices, and cannot be guaranteed.
 
-**Emergency calls**. Zenvira cannot call emergency services.
+**Emergency calls**. 4D2D cannot call emergency services.
 
 **Availability**. The servers and the app can be interrupted, changed or discontinued.
 
-**Software license**. Zenvira is free software, licensed under the [GNU Affero General Public License, version 3](./LICENSE). Its source code is available from the app, in Settings - Help & support. Nothing in these conditions limits the rights that this license gives you.
+**Software license**. 4D2D is free software, licensed under the [GNU Affero General Public License, version 3](./LICENSE). Its source code is available from the app, in Settings - Help & support. Nothing in these conditions limits the rights that this license gives you.
 
 **Disclaimer**. To the extent permitted by law, the software and the servers are provided "as is", without warranties of any kind, and we are not liable for damages that arise from their use.
 
