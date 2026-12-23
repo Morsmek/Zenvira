@@ -712,7 +712,7 @@ val LightColorPaletteApp = AppColors(
 )
 
 val SimplexColorPalette = darkColors(
-  primary = Color(0xFF9DAEEA),  // If this value changes also need to update BRAND_COLOR in scripts/4d2d/rebrand-strings.py
+  primary = BrandBlue,  // If this value changes also need to update BRAND_COLOR in scripts/4d2d/rebrand-strings.py
   primaryVariant = Color(0xFF4A5D9E),
   secondary = HighOrLowlight,
   secondaryVariant = Color(0xFF303A5E),

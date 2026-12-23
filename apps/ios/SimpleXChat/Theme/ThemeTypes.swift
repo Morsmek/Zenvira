@@ -681,7 +681,7 @@ public let LightColorPaletteApp = AppColors(
 )
 
 public let SimplexColorPalette = Colors(
-    primary: Color(0xFF9DAEEA),
+    primary: BrandBlue,
     primaryVariant: Color(0xFF4A5D9E),
     secondary: HighOrLowlight,
     secondaryVariant: Color(0xFF303A5E),
