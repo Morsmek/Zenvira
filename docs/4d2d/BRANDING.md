@@ -9,6 +9,7 @@
 | Logo | `scripts/4d2d/logo.png`, the original artwork |
 | Icons, logos in the apps, splash, wallpapers, badges | `scripts/4d2d/generate-assets.py` |
 | Colors | `BrandNavy` and `BrandBlue` in `Color.kt` and `Color.swift`, `BrandSilver` in `Color.kt`, palettes in `Theme.kt` and `ThemeTypes.swift`, default wallpaper `SCHOOL` in `ChatWallpaper.kt` and `ChatWallpaperTypes.swift`, `AccentColor` in iOS assets, `BRAND_COLOR` in `rebrand-strings.py` |
+| Website | `4d2d/website`: edit the templates, then run `build.py`. Vercel serves `4d2d/website/public`, see `vercel.json` |
 | Preset servers | `4d2d/servers.conf`, see [SERVERS.md](./SERVERS.md) |
 
 ## Identifiers
