@@ -3,7 +3,7 @@ title: Privacy & security
 ---
 # Privacy and Security
 
-Zenvira default configuration aims to balance privacy, security and convenience. You may want to change the default options.
+4D2D default configuration aims to balance privacy, security and convenience. You may want to change the default options.
 
 This page lists the main features and options that affect privacy and security.
 
@@ -25,7 +25,7 @@ messages." See [How channels work](./channels.md#how-channels-work).
 
 ## Security code verification
 
-Zenvira always establishes connection via link passed via an independent
+4D2D always establishes connection via link passed via an independent
 channel, so servers cannot substitute the encryption keys. In some scenarios,
 the invitation links can be substituted in transit (MITM attack). To protect
 against such attacks, you should verify the security code with your contacts:

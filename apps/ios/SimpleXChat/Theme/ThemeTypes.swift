@@ -639,8 +639,8 @@ public struct ThemeModeOverride: Codable, Equatable, Hashable {
 }
 
 public let DarkColorPalette = Colors(
-    primary: ZenviraTealDark,
-    primaryVariant: ZenviraTealDark,
+    primary: BrandBlue,
+    primaryVariant: BrandBlue,
     secondary: HighOrLowlight,
     secondaryVariant: DarkGray,
     background: Color.black,
@@ -652,16 +652,16 @@ public let DarkColorPalette = Colors(
 )
 public let DarkColorPaletteApp = AppColors(
     title: .white,
-    primaryVariant2: Color(0xFF162B28),
-    sentMessage: Color(0xFF162B28),
-    sentQuote: Color(0xFF1B433D),
+    primaryVariant2: Color(0xFF1E2540),
+    sentMessage: Color(0xFF1E2540),
+    sentQuote: Color(0xFF2C3761),
     receivedMessage: Color(0xff262627),
     receivedQuote: Color(0xff373739)
 )
 
 public let LightColorPalette = Colors (
-    primary: ZenviraTeal,
-    primaryVariant: ZenviraTeal,
+    primary: BrandNavy,
+    primaryVariant: BrandNavy,
     secondary: HighOrLowlight,
     secondaryVariant: LightGray,
     background: Color.white,
@@ -673,20 +673,20 @@ public let LightColorPalette = Colors (
 )
 public let LightColorPaletteApp = AppColors(
     title: .black,
-    primaryVariant2: Color(0xFFE4F6F2),
-    sentMessage: Color(0xFFE4F6F2),
-    sentQuote: Color(0xFFCDEDE6),
+    primaryVariant2: Color(0xFFE7EAF4),
+    sentMessage: Color(0xFFE7EAF4),
+    sentQuote: Color(0xFFD4DAEB),
     receivedMessage: Color(0xfff5f5f6),
     receivedQuote: Color(0xffececee)
 )
 
 public let SimplexColorPalette = Colors(
-    primary: Color(0xFF5EEAD4),
-    primaryVariant: Color(0xFF0F8F82),
+    primary: Color(0xFF9DAEEA),
+    primaryVariant: Color(0xFF4A5D9E),
     secondary: HighOrLowlight,
-    secondaryVariant: Color(0xFF29484A),
-    background: Color(0xFF0B2226),
-    surface: Color(0xFF10302F),
+    secondaryVariant: Color(0xFF303A5E),
+    background: Color(0xFF141A33),
+    surface: Color(0xFF1B2344),
     error: Color.red,
     onBackground: Color.white,
     onSurface: Color.white,
@@ -694,16 +694,16 @@ public let SimplexColorPalette = Colors(
 )
 public let SimplexColorPaletteApp = AppColors(
     title: .white,
-    primaryVariant2: Color(0xFF14393A),
-    sentMessage: Color(0xFF14393A),
-    sentQuote: Color(0xFF1A4F4D),
-    receivedMessage: Color(0xff1D3336),
-    receivedQuote: Color(0xff2B4447)
+    primaryVariant2: Color(0xFF27325A),
+    sentMessage: Color(0xFF27325A),
+    sentQuote: Color(0xFF36447A),
+    receivedMessage: Color(0xff232A42),
+    receivedQuote: Color(0xff343C58)
 )
 
 public let BlackColorPalette = Colors(
-    primary: ZenviraTealDark,
-    primaryVariant: ZenviraTealDark,
+    primary: BrandBlue,
+    primaryVariant: BrandBlue,
     secondary: HighOrLowlight,
     secondaryVariant: DarkGray,
     background: Color(0xff070707),
@@ -715,9 +715,9 @@ public let BlackColorPalette = Colors(
 )
 public let BlackColorPaletteApp = AppColors(
     title: .white,
-    primaryVariant2: Color(0xff1F4540),
-    sentMessage: Color(0xFF162B28),
-    sentQuote: Color(0xFF1B433D),
+    primaryVariant2: Color(0xff2C3761),
+    sentMessage: Color(0xFF1E2540),
+    sentQuote: Color(0xFF2C3761),
     receivedMessage: Color(0xff1b1b1b),
     receivedQuote: Color(0xff29292b)
 )

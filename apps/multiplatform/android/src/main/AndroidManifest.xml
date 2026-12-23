@@ -74,14 +74,14 @@
 
         <data android:scheme="simplex" />
       </intent-filter>
-      <!-- open zenvira:/ app URI -->
+      <!-- open fourd2d:/ app URI -->
       <intent-filter>
         <action android:name="android.intent.action.VIEW" />
 
         <category android:name="android.intent.category.DEFAULT" />
         <category android:name="android.intent.category.BROWSABLE" />
 
-        <data android:scheme="zenvira" />
+        <data android:scheme="fourd2d" />
       </intent-filter>
       <intent-filter android:autoVerify="true">
         <action android:name="android.intent.action.VIEW" />
@@ -91,9 +91,9 @@
 
         <data android:scheme="http" />
         <data android:scheme="https" />
-        <!-- Hosts of own servers (zenvira/servers.conf). A verified host must serve /.well-known/assetlinks.json, see docs/zenvira/SIGNING.md -->
-        <data android:host="smp1.zenvira.example" />
-        <data android:host="smp2.zenvira.example" />
+        <!-- Hosts of own servers (4d2d/servers.conf). A verified host must serve /.well-known/assetlinks.json, see docs/4d2d/SIGNING.md -->
+        <data android:host="smp1.4d2d.example" />
+        <data android:host="smp2.4d2d.example" />
         <data android:path="/invitation" />
         <data android:path="/contact" />
         <data android:path="/a" />

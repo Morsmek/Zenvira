@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=4D2D
+Comment=Private and secure open-source messenger
+Exec=/opt/4d2d/bin/4d2d %u
+Icon=/opt/4d2d/lib/4d2d
+Categories=Network;Chat;
+MimeType=x-scheme-handler/fourd2d;x-scheme-handler/simplex;

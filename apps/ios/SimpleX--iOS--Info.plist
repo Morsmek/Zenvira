@@ -4,7 +4,7 @@
 <dict>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
-		<string>com.zenvira.app.receive</string>
+		<string>com.fourd2d.app.receive</string>
 	</array>
 	<key>CFBundleIcons</key>
 	<dict>
@@ -36,10 +36,10 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
-			<string>com.zenvira.app.deeplink</string>
+			<string>com.fourd2d.app.deeplink</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>zenvira</string>
+				<string>fourd2d</string>
 			</array>
 		</dict>
 	</array>

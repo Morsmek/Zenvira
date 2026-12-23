@@ -3581,7 +3581,7 @@ SubscribeError:
 ## OperatorTag
 
 **Enum type**:
-- "zenvira"
+- "fourd2d"
 - "simplex"
 - "flux"
 

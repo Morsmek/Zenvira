@@ -617,16 +617,16 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v') && matrix.should_run == true
         shell: bash
         run: |
-          path=$(echo ${{ github.workspace }}/apps/multiplatform/release/main/deb/zenvira_${{ matrix.arch }}.deb )
+          path=$(echo ${{ github.workspace }}/apps/multiplatform/release/main/deb/4d2d_${{ matrix.arch }}.deb )
           echo "package_path=$path" >> $GITHUB_OUTPUT
-          echo "package_hash=$(echo SHA2-256\(zenvira-desktop-ubuntu-${{ matrix.os_underscore }}-${{ matrix.arch }}.deb\)= $(openssl sha256 $path | cut -d' ' -f 2))" >> $GITHUB_OUTPUT
+          echo "package_hash=$(echo SHA2-256\(4d2d-desktop-ubuntu-${{ matrix.os_underscore }}-${{ matrix.arch }}.deb\)= $(openssl sha256 $path | cut -d' ' -f 2))" >> $GITHUB_OUTPUT
 
       - name: Upload Desktop
         uses: ./.github/actions/prepare-release
         if: startsWith(github.ref, 'refs/tags/v') && matrix.should_run == true
         with:
           bin_path: ${{ steps.linux_desktop_build.outputs.package_path }}
-          bin_name: zenvira-desktop-ubuntu-${{ matrix.os_underscore }}-${{ matrix.arch }}.deb
+          bin_name: 4d2d-desktop-ubuntu-${{ matrix.os_underscore }}-${{ matrix.arch }}.deb
           bin_hash: ${{ steps.linux_desktop_build.outputs.package_hash }}
           github_ref: ${{ github.ref }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -643,16 +643,16 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v') && matrix.os == '22.04' && matrix.should_run == true
         shell: bash
         run: |
-          path=$(echo ${{ github.workspace }}/apps/multiplatform/release/main/*envira*.AppImage)
+          path=$(echo ${{ github.workspace }}/apps/multiplatform/release/main/4D2D*.AppImage)
           echo "appimage_path=$path" >> $GITHUB_OUTPUT
-          echo "appimage_hash=$(echo SHA2-256\(zenvira-desktop-${{ matrix.arch }}.AppImage\)= $(openssl sha256 $path | cut -d' ' -f 2))" >> $GITHUB_OUTPUT
+          echo "appimage_hash=$(echo SHA2-256\(4d2d-desktop-${{ matrix.arch }}.AppImage\)= $(openssl sha256 $path | cut -d' ' -f 2))" >> $GITHUB_OUTPUT
 
       - name: Upload AppImage
         if: startsWith(github.ref, 'refs/tags/v') && matrix.os == '22.04' && matrix.should_run == true
         uses: ./.github/actions/prepare-release
         with:
           bin_path: ${{ steps.linux_appimage_build.outputs.appimage_path }}
-          bin_name: "zenvira-desktop-${{ matrix.arch }}.AppImage"
+          bin_name: "4d2d-desktop-${{ matrix.arch }}.AppImage"
           bin_hash: ${{ steps.linux_appimage_build.outputs.appimage_hash }}
           github_ref: ${{ github.ref }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -1032,7 +1032,7 @@ jobs:
             arch: aarch64
             ghc: ${{ needs.variables.outputs.GHC_VER }}
             cli_asset_name: simplex-chat-macos-aarch64
-            desktop_asset_name: zenvira-desktop-macos-aarch64.dmg
+            desktop_asset_name: 4d2d-desktop-macos-aarch64.dmg
             openssl_dir: "/opt/homebrew/opt"
             should_run: ${{ needs.maybe-release.outputs.haskell == 'true' }}
             vlc_checks: ${{ needs.maybe-release.outputs.vlc == 'true' && 'check' || '' }}
@@ -1040,7 +1040,7 @@ jobs:
             arch: x86_64
             ghc: ${{ needs.variables.outputs.GHC_VER }}
             cli_asset_name: simplex-chat-macos-x86-64
-            desktop_asset_name: zenvira-desktop-macos-x86_64.dmg
+            desktop_asset_name: 4d2d-desktop-macos-x86_64.dmg
             openssl_dir: "/usr/local/opt"
             should_run: ${{ needs.maybe-release.outputs.haskell == 'true' }}
             vlc_checks: ${{ needs.maybe-release.outputs.vlc == 'true' && 'check' || '' }}
@@ -1227,13 +1227,13 @@ jobs:
           APPLE_SIMPLEX_SIGNING_KEYCHAIN: ${{ secrets.APPLE_SIMPLEX_SIGNING_KEYCHAIN }}
           APPLE_SIMPLEX_NOTARIZATION_APPLE_ID: ${{ secrets.APPLE_SIMPLEX_NOTARIZATION_APPLE_ID }}
           APPLE_SIMPLEX_NOTARIZATION_PASSWORD: ${{ secrets.APPLE_SIMPLEX_NOTARIZATION_PASSWORD }}
-          # "Developer ID Application: <company> (<team ID>)", see docs/zenvira/SIGNING.md
+          # "Developer ID Application: <company> (<team ID>)", see docs/4d2d/SIGNING.md
           APPLE_SIGNING_IDENTITY: ${{ vars.APPLE_SIGNING_IDENTITY }}
           APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
         run: |
           export ASSETS_DIR='../../assets'
           scripts/ci/build-desktop-mac.sh
-          path=$(echo $PWD/apps/multiplatform/release/main/dmg/Zenvira-*.dmg)
+          path=$(echo $PWD/apps/multiplatform/release/main/dmg/4D2D-*.dmg)
           echo "package_path=$path" >> $GITHUB_OUTPUT
           echo "package_hash=$(echo SHA2-256\(${{ matrix.desktop_asset_name }}\)= $(openssl sha256 $path | cut -d' ' -f 2))" >> $GITHUB_OUTPUT
 
@@ -1293,7 +1293,7 @@ jobs:
           APPLE_SIMPLEX_SIGNING_KEYCHAIN: ${{ secrets.APPLE_SIMPLEX_SIGNING_KEYCHAIN }}
           APPLE_SIMPLEX_NOTARIZATION_APPLE_ID: ${{ secrets.APPLE_SIMPLEX_NOTARIZATION_APPLE_ID }}
           APPLE_SIMPLEX_NOTARIZATION_PASSWORD: ${{ secrets.APPLE_SIMPLEX_NOTARIZATION_PASSWORD }}
-          # "Developer ID Application: <company> (<team ID>)", see docs/zenvira/SIGNING.md
+          # "Developer ID Application: <company> (<team ID>)", see docs/4d2d/SIGNING.md
           APPLE_SIGNING_IDENTITY: ${{ vars.APPLE_SIGNING_IDENTITY }}
           APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
         run: |
@@ -1459,7 +1459,7 @@ jobs:
           - os: windows-latest
             ghc: ${{ needs.variables.outputs.GHC_VER }}
             cli_asset_name: simplex-chat-windows-x86-64
-            desktop_asset_name: zenvira-desktop-windows-x86_64.msi
+            desktop_asset_name: 4d2d-desktop-windows-x86_64.msi
             vlc_checks: ${{ needs.maybe-release.outputs.vlc == 'true' && 'check' || '' }}
     steps:
       - name: Checkout Code
@@ -1695,7 +1695,7 @@ jobs:
           cd apps/multiplatform
           ./gradlew -Psimplex.assets.dir=../../assets packageMsi
           rm -rf dist-newstyle/src/direct-sq* dist-newstyle/src/simplexmq* dist-newstyle/src/hs-jpeg-t* dist-newstyle/src/JuicyPixe*
-          path=$(echo $PWD/release/main/msi/*envira*.msi | sed 's#/\([a-z]\)#\1:#' | sed 's#/#\\#g')
+          path=$(echo $PWD/release/main/msi/4D2D*.msi | sed 's#/\([a-z]\)#\1:#' | sed 's#/#\\#g')
           echo "package_path=$path" >> $GITHUB_OUTPUT
           echo "package_hash=$(echo SHA2-256\(${{ matrix.desktop_asset_name }}\)= $(openssl sha256 $path | cut -d' ' -f 2))" >> $GITHUB_OUTPUT
 

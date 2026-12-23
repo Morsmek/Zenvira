@@ -668,8 +668,8 @@ val DEFAULT_END_MODAL_WIDTH = 388.dp
 val DEFAULT_MAX_IMAGE_WIDTH = 500.dp
 
 val DarkColorPalette = darkColors(
-  primary = ZenviraTealDark,  // If this value changes also need to update BRAND_COLOR in scripts/zenvira/rebrand-strings.py
-  primaryVariant = ZenviraTealDark,
+  primary = BrandBlue,  // If this value changes also need to update BRAND_COLOR in scripts/4d2d/rebrand-strings.py
+  primaryVariant = BrandBlue,
   secondary = HighOrLowlight,
   secondaryVariant = DarkGray,
 //  background = Color.Black,
@@ -681,17 +681,17 @@ val DarkColorPalette = darkColors(
 //  onError: Color = Color.Black,
 )
 val DarkColorPaletteApp = AppColors(
-  title = ZenviraTealDark,
-  primaryVariant2 = Color(0xFF162B28),
-  sentMessage = Color(0xFF162B28),
-  sentQuote = Color(0xFF1B433D),
+  title = BrandBlue,
+  primaryVariant2 = Color(0xFF1E2540),
+  sentMessage = Color(0xFF1E2540),
+  sentQuote = Color(0xFF2C3761),
   receivedMessage = Color(0xff262627),
   receivedQuote = Color(0xff373739),
 )
 
 val LightColorPalette = lightColors(
-  primary = ZenviraTeal,  // If this value changes also need to update BRAND_COLOR in scripts/zenvira/rebrand-strings.py
-  primaryVariant = ZenviraTeal,
+  primary = BrandNavy,  // If this value changes also need to update BRAND_COLOR in scripts/4d2d/rebrand-strings.py
+  primaryVariant = BrandNavy,
   secondary = HighOrLowlight,
   secondaryVariant = LightGray,
   error = Color.Red,
@@ -703,40 +703,40 @@ val LightColorPalette = lightColors(
 //  onSurface = Color.Black,
 )
 val LightColorPaletteApp = AppColors(
-  title = ZenviraTeal,
-  primaryVariant2 = Color(0xFFE4F6F2),
-  sentMessage = Color(0xFFE4F6F2),
-  sentQuote = Color(0xFFCDEDE6),
+  title = BrandNavy,
+  primaryVariant2 = Color(0xFFE7EAF4),
+  sentMessage = Color(0xFFE7EAF4),
+  sentQuote = Color(0xFFD4DAEB),
   receivedMessage = Color(0xfff5f5f6),
   receivedQuote = Color(0xffececee),
 )
 
 val SimplexColorPalette = darkColors(
-  primary = Color(0xFF5EEAD4),  // If this value changes also need to update BRAND_COLOR in scripts/zenvira/rebrand-strings.py
-  primaryVariant = Color(0xFF0F8F82),
+  primary = Color(0xFF9DAEEA),  // If this value changes also need to update BRAND_COLOR in scripts/4d2d/rebrand-strings.py
+  primaryVariant = Color(0xFF4A5D9E),
   secondary = HighOrLowlight,
-  secondaryVariant = Color(0xFF29484A),
-  background = Color(0xFF0B2226),
+  secondaryVariant = Color(0xFF303A5E),
+  background = Color(0xFF141A33),
   //  surface = Color.Black,
   //  background = Color(0xFF121212),
-  surface = Color(0xFF10302F),
+  surface = Color(0xFF1B2344),
   error = Color.Red,
 //  onBackground = Color(0xFFFFFBFA),
 //  onSurface = Color(0xFFFFFBFA),
   //  onError: Color = Color.Black,
 )
 val SimplexColorPaletteApp = AppColors(
-  title = Color(0xFF2CC5B0),
-  primaryVariant2 = Color(0xFF14393A),
-  sentMessage = Color(0xFF14393A),
-  sentQuote = Color(0xFF1A4F4D),
-  receivedMessage = Color(0xff1D3336),
-  receivedQuote = Color(0xff2B4447),
+  title = BrandSilver,
+  primaryVariant2 = Color(0xFF27325A),
+  sentMessage = Color(0xFF27325A),
+  sentQuote = Color(0xFF36447A),
+  receivedMessage = Color(0xff232A42),
+  receivedQuote = Color(0xff343C58),
 )
 
 val BlackColorPalette = darkColors(
-  primary = ZenviraTealDark,  // If this value changes also need to update BRAND_COLOR in scripts/zenvira/rebrand-strings.py
-  primaryVariant = ZenviraTealDark,
+  primary = BrandBlue,  // If this value changes also need to update BRAND_COLOR in scripts/4d2d/rebrand-strings.py
+  primaryVariant = BrandBlue,
   secondary = HighOrLowlight,
   secondaryVariant = DarkGray,
   background = Color(0xff070707),
@@ -749,10 +749,10 @@ val BlackColorPalette = darkColors(
   //  onError: Color = Color.Black,
 )
 val BlackColorPaletteApp = AppColors(
-  title = ZenviraTealDark,
-  primaryVariant2 = Color(0xff1F4540),
-  sentMessage = Color(0xFF162B28),
-  sentQuote = Color(0xFF1B433D),
+  title = BrandBlue,
+  primaryVariant2 = Color(0xff2C3761),
+  sentMessage = Color(0xFF1E2540),
+  sentQuote = Color(0xFF2C3761),
   receivedMessage = Color(0xff1b1b1b),
   receivedQuote = Color(0xff29292b),
 )

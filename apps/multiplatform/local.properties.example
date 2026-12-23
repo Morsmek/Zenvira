@@ -1,12 +1,12 @@
 compression.level=0
 enable_debuggable=true
 application_id.suffix=.debug
-app.name=Zenvira Debug
+app.name=4D2D Debug
 
 #simplex.assets.dir=path/to/assets
 
 #desktop.mac.signing.identity=Your Company
-#desktop.mac.signing.keychain=/path/to/zenvira.keychain
+#desktop.mac.signing.keychain=/path/to/4d2d.keychain
 #desktop.mac.notarization.apple_id=example@example.com
 #desktop.mac.notarization.password=12345678
 #desktop.mac.notarization.team_id=XXXXXXXXXX

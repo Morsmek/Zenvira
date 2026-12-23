@@ -1,9 +1,9 @@
 /* Bundle display name */
-"CFBundleDisplayName" = "Zenvira NSE";
+"CFBundleDisplayName" = "4D2D NSE";
 
 /* Bundle name */
-"CFBundleName" = "Zenvira NSE";
+"CFBundleName" = "4D2D NSE";
 
 /* Copyright (human-readable) */
-"NSHumanReadableCopyright" = "Copyright © 2022 Zenvira. Tutti i diritti riservati.";
+"NSHumanReadableCopyright" = "Copyright © 2026 4D2D contributors. Copyright © 2020-2026 SimpleX Chat Ltd.";
 

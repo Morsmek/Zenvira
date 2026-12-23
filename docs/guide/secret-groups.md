@@ -24,7 +24,7 @@ members](#adding-members) later.
 
 On the group page, in "Group preferences", group owners can choose whether to
 allow disappearing messages, direct messages, deleting for everyone, message
-reactions, voice messages, files and media, Zenvira links, and visible history
+reactions, voice messages, files and media, 4D2D links, and visible history
 for new members.
 
 ## Adding members

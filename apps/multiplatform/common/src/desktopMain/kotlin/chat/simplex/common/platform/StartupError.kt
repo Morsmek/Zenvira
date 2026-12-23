@@ -59,7 +59,7 @@ private fun showWindowsErrorWindow(title: String, trace: String) {
   val shellExecute = NativeLibrary.getInstance("shell32").getFunction("ShellExecuteW")
   val sendMessageW = user32native.getFunction("SendMessageW")
   val hInstance = Kernel32.INSTANCE.GetModuleHandle(null)
-  val className = "ZenviraStartupError"
+  val className = "FourD2DStartupError"
 
   // Paint static backgrounds white to match the window, and draw the two link statics in blue
   val whiteBrush = gdi32.getFunction("GetStockObject").invokePointer(arrayOf<Any?>(Integer.valueOf(WHITE_BRUSH)))

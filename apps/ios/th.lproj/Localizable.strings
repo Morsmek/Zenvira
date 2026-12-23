@@ -23,16 +23,16 @@
 "**e2e encrypted** video call" = "**encrypted จากต้นจนจบ** การสนทนาทางวิดีโอ";
 
 /* No comment provided by engineer. */
-"**More private**: check new messages every 20 minutes. Only device token is shared with our push server. It doesn't see how many contacts you have, or any message metadata." = "**เป็นส่วนตัวมากขึ้น**: ตรวจสอบข้อความใหม่ทุกๆ 20 นาที โทเค็นอุปกรณ์แชร์กับเซิร์ฟเวอร์ Zenvira แต่ไม่ระบุจำนวนผู้ติดต่อหรือข้อความที่คุณมี";
+"**More private**: check new messages every 20 minutes. Only device token is shared with our push server. It doesn't see how many contacts you have, or any message metadata." = "**เป็นส่วนตัวมากขึ้น**: ตรวจสอบข้อความใหม่ทุกๆ 20 นาที โทเค็นอุปกรณ์แชร์กับเซิร์ฟเวอร์ 4D2D แต่ไม่ระบุจำนวนผู้ติดต่อหรือข้อความที่คุณมี";
 
 /* No comment provided by engineer. */
-"**Most private**: do not use Zenvira push server. The app will check messages in background, when the system allows it, depending on how often you use the app." = "**ส่วนตัวที่สุด**: ไม่ใช้เซิร์ฟเวอร์การแจ้งเตือนของ Zenvira ตรวจสอบข้อความเป็นระยะในพื้นหลัง (ขึ้นอยู่กับความถี่ที่คุณใช้แอป)";
+"**Most private**: do not use 4D2D push server. The app will check messages in background, when the system allows it, depending on how often you use the app." = "**ส่วนตัวที่สุด**: ไม่ใช้เซิร์ฟเวอร์การแจ้งเตือนของ 4D2D ตรวจสอบข้อความเป็นระยะในพื้นหลัง (ขึ้นอยู่กับความถี่ที่คุณใช้แอป)";
 
 /* No comment provided by engineer. */
 "**Please note**: you will NOT be able to recover or change passphrase if you lose it." = "**โปรดทราบ**: คุณจะไม่สามารถกู้คืนหรือเปลี่ยนรหัสผ่านได้หากคุณทำรหัสผ่านหาย";
 
 /* No comment provided by engineer. */
-"**Recommended**: device token and end-to-end encrypted notifications are sent to Zenvira push server, but it does not see the message content, size or who it is from." = "**แนะนำ**: โทเค็นอุปกรณ์และการแจ้งเตือนจะถูกส่งไปยังเซิร์ฟเวอร์การแจ้งเตือนของ Zenvira แต่ไม่ใช่เนื้อหาข้อความ ขนาด หรือผู้ที่ส่ง";
+"**Recommended**: device token and end-to-end encrypted notifications are sent to 4D2D push server, but it does not see the message content, size or who it is from." = "**แนะนำ**: โทเค็นอุปกรณ์และการแจ้งเตือนจะถูกส่งไปยังเซิร์ฟเวอร์การแจ้งเตือนของ 4D2D แต่ไม่ใช่เนื้อหาข้อความ ขนาด หรือผู้ที่ส่ง";
 
 /* No comment provided by engineer. */
 "**Warning**: Instant push notifications require passphrase saved in Keychain." = "**คำเตือน**: การแจ้งเตือนแบบพุชทันทีจำเป็นต้องบันทึกรหัสผ่านไว้ใน Keychain";
@@ -149,7 +149,7 @@
 "`a + b`" = "\\`a + b`";
 
 /* email text */
-"<p>Hi!</p>\n<p><a href=\"%@\">Connect to me via Zenvira</a></p>" = "<p>สวัสดี!</p>\n<p><a href=\"%@\">เชื่อมต่อกับฉันผ่าน Zenvira</a></p>";
+"<p>Hi!</p>\n<p><a href=\"%@\">Connect to me via 4D2D</a></p>" = "<p>สวัสดี!</p>\n<p><a href=\"%@\">เชื่อมต่อกับฉันผ่าน 4D2D</a></p>";
 
 /* No comment provided by engineer. */
 "~strike~" = "\\~ตี~";
@@ -206,7 +206,7 @@ time interval */
 "Abort changing address?" = "ยกเลิกการเปลี่ยนที่อยู่?";
 
 /* No comment provided by engineer. */
-"About Zenvira" = "เกี่ยวกับ Zenvira";
+"About 4D2D" = "เกี่ยวกับ 4D2D";
 
 /* No comment provided by engineer. */
 "above, then choose:" = "ด้านบน จากนั้นเลือก:";
@@ -613,7 +613,7 @@ server test step */
 "Connect" = "เชื่อมต่อ";
 
 /* No comment provided by engineer. */
-"connect to Zenvira developers." = "เชื่อมต่อกับนักพัฒนา Zenvira";
+"connect to 4D2D developers." = "เชื่อมต่อกับนักพัฒนา 4D2D";
 
 /* new chat sheet title */
 "Connect via link" = "เชื่อมต่อผ่านลิงก์";
@@ -724,7 +724,7 @@ server test step */
 "Create queue" = "สร้างคิว";
 
 /* No comment provided by engineer. */
-"Create Zenvira address" = "สร้างที่อยู่ Zenvira";
+"Create 4D2D address" = "สร้างที่อยู่ 4D2D";
 
 /* No comment provided by engineer. */
 "Create your profile" = "สร้างโปรไฟล์ของคุณ";
@@ -943,10 +943,10 @@ alert button */
 "Device" = "อุปกรณ์";
 
 /* No comment provided by engineer. */
-"Device authentication is disabled. Turning off Zenvira Lock." = "การตรวจสอบสิทธิ์อุปกรณ์ถูกปิดใช้งาน กำลังปิด Zenvira Lock";
+"Device authentication is disabled. Turning off 4D2D Lock." = "การตรวจสอบสิทธิ์อุปกรณ์ถูกปิดใช้งาน กำลังปิด 4D2D Lock";
 
 /* No comment provided by engineer. */
-"Device authentication is not enabled. You can turn on Zenvira Lock via Settings, once you enable device authentication." = "การตรวจสอบอุปกรณ์ไม่ได้ถูกเปิดใช้งาน คุณสามารถเปิด Zenvira Lock ผ่านการตั้งค่าได้ เมื่อคุณเปิดใช้งานการตรวจสอบอุปกรณ์แล้ว";
+"Device authentication is not enabled. You can turn on 4D2D Lock via Settings, once you enable device authentication." = "การตรวจสอบอุปกรณ์ไม่ได้ถูกเปิดใช้งาน คุณสามารถเปิด 4D2D Lock ผ่านการตั้งค่าได้ เมื่อคุณเปิดใช้งานการตรวจสอบอุปกรณ์แล้ว";
 
 /* No comment provided by engineer. */
 "different migration in the app/database: %@ / %@" = "การโยกย้ายที่แตกต่างกันในแอป/ฐานข้อมูล: %@ / %@";
@@ -970,7 +970,7 @@ alert button */
 "Disable for all" = "ปิดการใช้งานสำหรับทุกคน";
 
 /* authentication reason */
-"Disable Zenvira Lock" = "ปิดการใช้งาน Zenvira Lock";
+"Disable 4D2D Lock" = "ปิดการใช้งาน 4D2D Lock";
 
 /* No comment provided by engineer. */
 "Disappearing message" = "ข้อความที่จะหายไปหลังเวลาที่กําหนด (disappearing message)";
@@ -997,7 +997,7 @@ alert button */
 "Do it later" = "ทำในภายหลัง";
 
 /* No comment provided by engineer. */
-"Do NOT use Zenvira for emergency calls." = "อย่าใช้ Zenvira สําหรับการโทรฉุกเฉิน";
+"Do NOT use 4D2D for emergency calls." = "อย่าใช้ 4D2D สําหรับการโทรฉุกเฉิน";
 
 /* No comment provided by engineer. */
 "Don't create address" = "อย่าสร้างที่อยู่";
@@ -1060,7 +1060,7 @@ alert button */
 "Enable self-destruct passcode" = "เปิดใช้งานรหัสผ่านแบบทําลายตัวเอง";
 
 /* authentication reason */
-"Enable Zenvira Lock" = "เปิดใช้งาน Zenvira Lock";
+"Enable 4D2D Lock" = "เปิดใช้งาน 4D2D Lock";
 
 /* No comment provided by engineer. */
 "Enable TCP keep-alive" = "เปิดใช้งาน TCP Keep-alive";
@@ -1487,7 +1487,7 @@ server test error */
 "hours" = "ชั่วโมง";
 
 /* No comment provided by engineer. */
-"How Zenvira works" = "วิธีการ Zenvira ทํางานอย่างไร";
+"How 4D2D works" = "วิธีการ 4D2D ทํางานอย่างไร";
 
 /* No comment provided by engineer. */
 "How to" = "วิธี";
@@ -1586,7 +1586,7 @@ server test error */
 "Initial role" = "บทบาทเริ่มต้น";
 
 /* No comment provided by engineer. */
-"Install Zenvira for terminal" = "ติดตั้ง Zenvira สำหรับเทอร์มินัล";
+"Install 4D2D for terminal" = "ติดตั้ง 4D2D สำหรับเทอร์มินัล";
 
 /* No comment provided by engineer. */
 "Instant" = "ทันที";
@@ -1721,7 +1721,7 @@ server test error */
 "left" = "ออกแล้ว";
 
 /* email subject */
-"Let's talk in Zenvira" = "มาคุยกันใน Zenvira";
+"Let's talk in 4D2D" = "มาคุยกันใน 4D2D";
 
 /* No comment provided by engineer. */
 "Light" = "สว่าง";
@@ -2592,40 +2592,40 @@ chat item action */
 "Show:" = "แสดง:";
 
 /* No comment provided by engineer. */
-"Zenvira address" = "ที่อยู่ Zenvira";
+"4D2D address" = "ที่อยู่ 4D2D";
 
 /* No comment provided by engineer. */
-"Zenvira Address" = "ที่อยู่ Zenvira";
+"4D2D Address" = "ที่อยู่ 4D2D";
 
 /* No comment provided by engineer. */
 "SimpleX Chat security was audited by Trail of Bits." = "ความปลอดภัยของ SimpleX Chat ได้รับการตรวจสอบโดย Trail of Bits";
 
 /* simplex link type */
-"Zenvira contact address" = "ที่อยู่ติดต่อ Zenvira";
+"4D2D contact address" = "ที่อยู่ติดต่อ 4D2D";
 
 /* notification */
-"Zenvira encrypted message or connection event" = "ข้อความ encrypt ของ Zenvira หรือเหตุการณ์การเชื่อมต่อ";
+"4D2D encrypted message or connection event" = "ข้อความ encrypt ของ 4D2D หรือเหตุการณ์การเชื่อมต่อ";
 
 /* simplex link type */
-"Zenvira group link" = "ลิงค์กลุ่ม Zenvira";
+"4D2D group link" = "ลิงค์กลุ่ม 4D2D";
 
 /* chat feature */
-"Zenvira links" = "ลิงก์ Zenvira";
+"4D2D links" = "ลิงก์ 4D2D";
 
 /* No comment provided by engineer. */
-"Zenvira Lock" = "ล็อค Zenvira";
+"4D2D Lock" = "ล็อค 4D2D";
 
 /* No comment provided by engineer. */
-"Zenvira Lock mode" = "โหมดล็อค Zenvira";
+"4D2D Lock mode" = "โหมดล็อค 4D2D";
 
 /* No comment provided by engineer. */
-"Zenvira Lock not enabled!" = "ไม่ได้เปิดใช้งาน Zenvira Lock!";
+"4D2D Lock not enabled!" = "ไม่ได้เปิดใช้งาน 4D2D Lock!";
 
 /* No comment provided by engineer. */
-"Zenvira Lock turned on" = "Zenvira Lock เปิดอยู่";
+"4D2D Lock turned on" = "4D2D Lock เปิดอยู่";
 
 /* simplex link type */
-"Zenvira one-time invitation" = "คำเชิญ Zenvira แบบครั้งเดียว";
+"4D2D one-time invitation" = "คำเชิญ 4D2D แบบครั้งเดียว";
 
 /* No comment provided by engineer. */
 "Skip" = "ข้าม";
@@ -2676,7 +2676,7 @@ chat item action */
 "Stop sharing address?" = "หยุดแชร์ที่อยู่ไหม?";
 
 /* authentication reason */
-"Stop Zenvira" = "หยุด Zenvira";
+"Stop 4D2D" = "หยุด 4D2D";
 
 /* No comment provided by engineer. */
 "strike" = "ตี";
@@ -2731,7 +2731,7 @@ server test failure */
 "Tests failed!" = "การทดสอบล้มเหลว!";
 
 /* No comment provided by engineer. */
-"Thank you for installing Zenvira!" = "ขอบคุณสำหรับการติดตั้ง Zenvira!";
+"Thank you for installing 4D2D!" = "ขอบคุณสำหรับการติดตั้ง 4D2D!";
 
 /* No comment provided by engineer. */
 "Thanks to the users – [contribute via Weblate](https://github.com/simplex-chat/simplex-chat/tree/stable#help-translating-simplex-chat)!" = "ขอบคุณผู้ใช้ – [มีส่วนร่วมผ่าน Weblate](https://github.com/simplex-chat/simplex-chat/tree/stable#help-translating-simplex-chat)!";
@@ -2818,10 +2818,10 @@ server test failure */
 "To protect timezone, image/voice files use UTC." = "ไฟล์ภาพ/เสียงใช้ UTC เพื่อป้องกันเขตเวลา";
 
 /* No comment provided by engineer. */
-"To protect your information, turn on Zenvira Lock.\nYou will be prompted to complete authentication before this feature is enabled." = "เพื่อปกป้องข้อมูลของคุณ ให้เปิด Zenvira Lock\nคุณจะได้รับแจ้งให้ยืนยันตัวตนให้เสร็จสมบูรณ์ก่อนที่จะเปิดใช้งานคุณลักษณะนี้";
+"To protect your information, turn on 4D2D Lock.\nYou will be prompted to complete authentication before this feature is enabled." = "เพื่อปกป้องข้อมูลของคุณ ให้เปิด 4D2D Lock\nคุณจะได้รับแจ้งให้ยืนยันตัวตนให้เสร็จสมบูรณ์ก่อนที่จะเปิดใช้งานคุณลักษณะนี้";
 
 /* No comment provided by engineer. */
-"To protect your privacy, Zenvira uses separate IDs for each of your contacts." = "เพื่อปกป้องความเป็นส่วนตัว แทนที่จะใช้ ID ผู้ใช้เหมือนที่แพลตฟอร์มอื่นๆใช้ Zenvira มีตัวระบุสำหรับคิวข้อความ โดยแยกจากกันสำหรับผู้ติดต่อแต่ละราย";
+"To protect your privacy, 4D2D uses separate IDs for each of your contacts." = "เพื่อปกป้องความเป็นส่วนตัว แทนที่จะใช้ ID ผู้ใช้เหมือนที่แพลตฟอร์มอื่นๆใช้ 4D2D มีตัวระบุสำหรับคิวข้อความ โดยแยกจากกันสำหรับผู้ติดต่อแต่ละราย";
 
 /* No comment provided by engineer. */
 "To record voice message please grant permission to use Microphone." = "ในการบันทึกข้อความเสียง โปรดให้สิทธิ์ในการใช้ไมโครโฟน";
@@ -2926,10 +2926,10 @@ server test failure */
 "Use server" = "ใช้เซิร์ฟเวอร์";
 
 /* No comment provided by engineer. */
-"Use Zenvira servers?" = "ใช้เซิร์ฟเวอร์ Zenvira ไหม?";
+"Use 4D2D servers?" = "ใช้เซิร์ฟเวอร์ 4D2D ไหม?";
 
 /* No comment provided by engineer. */
-"Using Zenvira servers." = "กำลังใช้เซิร์ฟเวอร์ Zenvira อยู่";
+"Using 4D2D servers." = "กำลังใช้เซิร์ฟเวอร์ 4D2D อยู่";
 
 /* No comment provided by engineer. */
 "Verify connection security" = "ตรวจสอบความปลอดภัยในการเชื่อมต่อ";
@@ -3097,7 +3097,7 @@ server test failure */
 "You can start chat via app Settings / Database or by restarting the app" = "คุณสามารถเริ่มแชทผ่านการตั้งค่าแอป / ฐานข้อมูล หรือโดยการรีสตาร์ทแอป";
 
 /* No comment provided by engineer. */
-"You can turn on Zenvira Lock via Settings." = "คุณสามารถเปิด Zenvira Lock ผ่านการตั้งค่า";
+"You can turn on 4D2D Lock via Settings." = "คุณสามารถเปิด 4D2D Lock ผ่านการตั้งค่า";
 
 /* No comment provided by engineer. */
 "You can use markdown to format messages:" = "คุณสามารถใช้มาร์กดาวน์เพื่อจัดรูปแบบข้อความ:";
@@ -3220,7 +3220,7 @@ server test failure */
 "Your profile is stored on your device and only shared with your contacts." = "โปรไฟล์นี้แชร์กับผู้ติดต่อของคุณเท่านั้น";
 
 /* No comment provided by engineer. */
-"Your profile is stored on your device and shared only with your contacts. Zenvira servers cannot see your profile." = "โปรไฟล์ของคุณจะถูกจัดเก็บไว้ในอุปกรณ์ของคุณและแชร์กับผู้ติดต่อของคุณเท่านั้น เซิร์ฟเวอร์ Zenvira ไม่สามารถดูโปรไฟล์ของคุณได้";
+"Your profile is stored on your device and shared only with your contacts. 4D2D servers cannot see your profile." = "โปรไฟล์ของคุณจะถูกจัดเก็บไว้ในอุปกรณ์ของคุณและแชร์กับผู้ติดต่อของคุณเท่านั้น เซิร์ฟเวอร์ 4D2D ไม่สามารถดูโปรไฟล์ของคุณได้";
 
 /* No comment provided by engineer. */
 "Your random profile" = "โปรไฟล์แบบสุ่มของคุณ";
@@ -3232,5 +3232,5 @@ server test failure */
 "Your settings" = "การตั้งค่าของคุณ";
 
 /* No comment provided by engineer. */
-"Your Zenvira address" = "ที่อยู่ Zenvira ของคุณ";
+"Your 4D2D address" = "ที่อยู่ 4D2D ของคุณ";
 

@@ -15,8 +15,8 @@ import SwiftUI
 //let Teal200 = Color(0xFF03DAC5)
 //let Gray = Color(0x22222222)
 //let Indigo = Color(0xFF9966FF)
-let ZenviraTeal = Color(15, 143, 130, a: 255)
-let ZenviraTealDark = Color(44, 197, 176, a: 255)
+let BrandNavy = Color(47, 62, 112, a: 255)
+let BrandBlue = Color(133, 152, 219, a: 255) // navy of the logo cannot be seen on dark backgrounds
 //let SimplexGreen = Color(77, 218, 103, a: 255)
 //let SecretColor = Color(0x40808080)
 let LightGray = Color(241, 242, 246, a: 255)

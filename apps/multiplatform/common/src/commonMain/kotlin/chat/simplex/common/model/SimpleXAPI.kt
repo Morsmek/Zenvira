@@ -236,7 +236,7 @@ class AppPreferences {
   val shouldImportAppSettings = mkBoolPreference(SHARED_PREFS_SHOULD_IMPORT_APP_SETTINGS, false)
 
   val currentTheme = mkStrPreference(SHARED_PREFS_CURRENT_THEME, DefaultTheme.SYSTEM_THEME_NAME)
-  val systemDarkTheme = mkStrPreference(SHARED_PREFS_SYSTEM_DARK_THEME, DefaultTheme.DARK.themeName)
+  val systemDarkTheme = mkStrPreference(SHARED_PREFS_SYSTEM_DARK_THEME, DefaultTheme.SIMPLEX.themeName)
   val currentThemeIds = mkMapPreference(SHARED_PREFS_CURRENT_THEME_IDs, mapOf(), encode = {
     json.encodeToString(MapSerializer(String.serializer(), String.serializer()), it)
   }, decode = {
@@ -4774,7 +4774,7 @@ enum class ServerProtocol {
 
 @Serializable
 enum class OperatorTag {
-  @SerialName("zenvira") Zenvira,
+  @SerialName("fourd2d") FourD2D,
   // operators in the upstream apps, that can be received from linked devices
   @SerialName("simplex") SimpleX,
   @SerialName("flux") Flux
@@ -4790,9 +4790,9 @@ data class ServerOperatorInfo(
   val largeLogoDarkMode: ImageResource
 )
 val operatorsInfo: Map<OperatorTag, ServerOperatorInfo> = mapOf(
-  OperatorTag.Zenvira to ServerOperatorInfo(
+  OperatorTag.FourD2D to ServerOperatorInfo(
     description = listOf(
-      "Zenvira operates the servers preset in the app. They hold only encrypted messages, until they are delivered.",
+      "4D2D operates the servers preset in the app. They hold only encrypted messages, until they are delivered.",
       "You can add your own servers, and use them together with or instead of preset servers."
     ),
     website = Brand.SOURCE_URL,
@@ -4890,10 +4890,10 @@ data class ServerOperator(
 
     val sampleData1 = ServerOperator(
       operatorId = 1,
-      operatorTag = OperatorTag.Zenvira,
-      tradeName = "Zenvira",
+      operatorTag = OperatorTag.FourD2D,
+      tradeName = "4D2D",
       legalName = null,
-      serverDomains = listOf("zenvira.example"),
+      serverDomains = listOf("4d2d.example"),
       conditionsAcceptance = ConditionsAcceptance.Accepted(acceptedAt = null, autoAccepted = false),
       enabled = true,
       smpRoles = ServerRoles(storage = true, proxy = true, names = true),

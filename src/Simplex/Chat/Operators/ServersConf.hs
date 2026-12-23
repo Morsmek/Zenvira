@@ -2,9 +2,9 @@
 {-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE OverloadedStrings #-}
 
--- | Parser of the file with preset servers (zenvira/servers.conf).
+-- | Parser of the file with preset servers (4d2d/servers.conf).
 --
--- It is a separate module because Simplex.Chat.Operators.Zenvira uses it in a TH splice, to fail compilation if the file is invalid.
+-- It is a separate module because Simplex.Chat.Operators.FourD2D uses it in a TH splice, to fail compilation if the file is invalid.
 module Simplex.Chat.Operators.ServersConf where
 
 import Data.Bifunctor (first)

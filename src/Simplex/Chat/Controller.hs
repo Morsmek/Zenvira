@@ -115,7 +115,7 @@ versionNumber :: String
 versionNumber = showVersion SC.version
 
 versionString :: String -> String
-versionString ver = "Zenvira v" <> ver
+versionString ver = "4D2D v" <> ver
 
 updateStr :: String
 updateStr = "Updates: https://github.com/Morsmek/Zenvira/releases"

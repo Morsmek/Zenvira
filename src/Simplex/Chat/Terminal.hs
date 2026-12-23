@@ -14,7 +14,7 @@ import Simplex.Chat.Controller
 import Simplex.Chat.Core
 import Simplex.Chat.Help (chatWelcome)
 import Simplex.Chat.Operators
-import Simplex.Chat.Operators.Zenvira (presetOperatorZenvira, zenviraNtfServers)
+import Simplex.Chat.Operators.FourD2D (presetOperatorFourD2D, fourD2DNtfServers)
 import Simplex.Chat.Options
 import Simplex.Chat.Terminal.Input
 import Simplex.Chat.Terminal.Output
@@ -36,15 +36,15 @@ terminalChatConfig =
   defaultChatConfig
     { presetServers =
         PresetServers
-          { operators = [presetOperatorZenvira],
-            ntf = zenviraNtfServers,
+          { operators = [presetOperatorFourD2D],
+            ntf = fourD2DNtfServers,
             netCfg =
               defaultNetworkConfig
                 { smpProxyMode = SPMUnknown,
                   smpProxyFallback = SPFAllowProtected
                 }
           },
-      deviceNameForRemote = "Zenvira CLI"
+      deviceNameForRemote = "4D2D CLI"
     }
 
 simplexChatTerminal :: WithTerminal t => ChatConfig -> ChatOpts -> t -> IO ()

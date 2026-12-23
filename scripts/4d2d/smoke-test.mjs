@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // End-to-end smoke test of the chat core with local SMP and XFTP servers, without internet access.
 //
-//   scripts/zenvira/smoke-test.mjs --cli <simplex-chat> --smp <smp-server> --xftp <xftp-server>
+//   scripts/4d2d/smoke-test.mjs --cli <simplex-chat> --smp <smp-server> --xftp <xftp-server>
 //     [--peer-cli <simplex-chat>]  the second client, e.g. built from upstream, to test compatibility
 //     [--no-call]                  skip the audio/video call that needs Playwright with Chromium
 //     [--keep]                     keep the databases and logs
@@ -39,7 +39,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..")
 const WWW = join(ROOT, "apps/multiplatform/common/src/commonMain/resources/assets/www")
 const FIXTURES = join(ROOT, "tests/fixtures")
 const TIMEOUT = 45_000
-const tmp = mkdtempSync(join(tmpdir(), "zenvira-smoke-"))
+const tmp = mkdtempSync(join(tmpdir(), "4d2d-smoke-"))
 const processes = new Set()
 const results = []
 

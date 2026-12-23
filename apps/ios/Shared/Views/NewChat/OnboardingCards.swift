@@ -23,17 +23,17 @@ struct OnboardingCardView: View {
     let action: () -> Void
 
     static let lightStops: [Gradient.Stop] = [
-        .init(color: oklch(0.9219, 0.0431, 200.0), location: 0.0),
-        .init(color: oklch(0.9298, 0.0471, 185.0), location: 0.5),
-        .init(color: oklch(0.9772, 0.0358, 170.0), location: 0.9),
-        .init(color: oklch(0.9886, 0.0272, 120.0), location: 1.0)
+        .init(color: oklch(0.8900, 0.0300, 272.0), location: 0.0),
+        .init(color: oklch(0.9200, 0.0180, 272.0), location: 0.5),
+        .init(color: oklch(0.9700, 0.0060, 272.0), location: 0.9),
+        .init(color: oklch(0.9850, 0.0030, 272.0), location: 1.0)
     ]
 
     static let darkStops: [Gradient.Stop] = [
-        .init(color: oklch(0.2378, 0.0350, 200.0), location: 0.4),
-        .init(color: oklch(0.4729, 0.0850, 190.0), location: 0.72),
-        .init(color: oklch(0.8524, 0.0960, 178.0), location: 0.9),
-        .init(color: oklch(0.9744, 0.0370, 120.0), location: 1.0)
+        .init(color: oklch(0.2300, 0.0480, 272.0), location: 0.4),
+        .init(color: oklch(0.4200, 0.0850, 272.0), location: 0.72),
+        .init(color: oklch(0.7600, 0.0450, 272.0), location: 0.9),
+        .init(color: oklch(0.9000, 0.0080, 272.0), location: 1.0)
     ]
 
     static let gradientAngle: Double = 80.0 * .pi / 180.0

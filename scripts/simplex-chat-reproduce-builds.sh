@@ -47,8 +47,8 @@ for os_pair in ${oses}; do
     os_url="$(printf '%s' "${os}" | tr '.' '_')"
 
     cli_name="simplex-chat-ubuntu-${os_url}-x86_64"
-    deb_name="zenvira-desktop-ubuntu-${os_url}-x86_64.deb"
-    appimage_name="zenvira-desktop-x86_64.AppImage"
+    deb_name="4d2d-desktop-ubuntu-${os_url}-x86_64.deb"
+    appimage_name="4d2d-desktop-x86_64.AppImage"
 
     # Build image
     docker build \
@@ -115,7 +115,7 @@ for os_pair in ${oses}; do
 
     # Copy deb
     docker cp \
-        "${container_name}":/project/apps/multiplatform/release/main/deb/zenvira_x86_64.deb \
+        "${container_name}":/project/apps/multiplatform/release/main/deb/4d2d_x86_64.deb \
         "${init_dir}/${TAG}-${repo_name}/from-source/${deb_name}"
 
     # Download prebuilt deb package
@@ -129,7 +129,7 @@ for os_pair in ${oses}; do
             # Appimage
             docker exec \
                 -t "${container_name}" \
-                sh -c "export ASSETS_DIR='../../assets'; ./scripts/desktop/make-appimage-linux.sh && mv ./apps/multiplatform/release/main/*envira*.AppImage ./apps/multiplatform/release/main/simplex.appimage"
+                sh -c "export ASSETS_DIR='../../assets'; ./scripts/desktop/make-appimage-linux.sh && mv ./apps/multiplatform/release/main/4D2D*.AppImage ./apps/multiplatform/release/main/simplex.appimage"
 
             # Copy appimage
             docker cp \

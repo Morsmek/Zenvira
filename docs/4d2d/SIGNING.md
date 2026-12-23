@@ -4,10 +4,10 @@ No signing key, certificate or push key is in the repository, and none must be a
 
 ## Android
 
-The application ID is `com.zenvira.app`. Create an upload key once and keep a backup: updates can only be signed with the same key.
+The application ID is `com.fourd2d.app`. Create an upload key once and keep a backup: updates can only be signed with the same key.
 
 ```sh
-keytool -genkeypair -v -keystore zenvira.jks -alias zenvira -keyalg RSA -keysize 4096 -validity 10000
+keytool -genkeypair -v -keystore 4d2d.jks -alias 4d2d -keyalg RSA -keysize 4096 -validity 10000
 ```
 
 Build with `./gradlew bundleGoogleRelease` for Google Play or `./gradlew assembleFossRelease` for other channels, then sign with `scripts/android/compress-and-sign-apk.sh`, or in Android Studio with Build > Generate Signed App Bundle / APK.
@@ -34,13 +34,13 @@ Google Play asks to declare the foreground service types `remoteMessaging`, `med
 You need a paid Apple Developer Program account.
 
 1. Copy `apps/ios/Local.xcconfig.example` to `apps/ios/Local.xcconfig` and set the team ID.
-2. Create the app group `group.com.zenvira.app` and these App IDs:
+2. Create the app group `group.com.fourd2d.app` and these App IDs:
 
    | App ID | Capabilities |
    |---|---|
-   | `com.zenvira.app` | App Groups, Push Notifications, Associated Domains, Multicast Networking *, User-Assigned Device Name * |
-   | `com.zenvira.app.NSE` | App Groups, Notification Service Extension Filtering * |
-   | `com.zenvira.app.SE` | App Groups |
+   | `com.fourd2d.app` | App Groups, Push Notifications, Associated Domains, Multicast Networking *, User-Assigned Device Name * |
+   | `com.fourd2d.app.NSE` | App Groups, Notification Service Extension Filtering * |
+   | `com.fourd2d.app.SE` | App Groups |
 
    Capabilities with * have to be [requested from Apple](https://developer.apple.com/contact/request/). Without the approval signing fails, so until then remove their keys from the entitlements files:
 
@@ -54,10 +54,10 @@ You need a paid Apple Developer Program account.
 
 ### Push notifications
 
-Instant notifications on iOS need your own notification server: Apple only accepts pushes for `com.zenvira.app` that are signed with a key of your team. Without the server the app still receives messages when it is open, and periodically in the background.
+Instant notifications on iOS need your own notification server: Apple only accepts pushes for `com.fourd2d.app` that are signed with a key of your team. Without the server the app still receives messages when it is open, and periodically in the background.
 
 1. In the Apple Developer account, create a key for Apple Push Notifications service (APNs). Keep the `.p8` file only on the notification server.
-2. Build the server from simplexmq at the commit in `cabal.project`, with `zenvira/deploy/ntf/zenvira-apns.patch`: it sets the bundle ID, and reads the team ID from the environment.
+2. Build the server from simplexmq at the commit in `cabal.project`, with `4d2d/deploy/ntf/4d2d-apns.patch`: it sets the bundle ID, and reads the team ID from the environment.
 3. Run it with:
 
    | Variable | Value |
@@ -66,7 +66,7 @@ Instant notifications on iOS need your own notification server: Apple only accep
    | `APNS_KEY_ID` | ID of the key |
    | `APNS_TEAM_ID` | ID of the team |
 
-4. Add its address to `zenvira/servers.conf`, as described in [SERVERS.md](./SERVERS.md), and build the core library again.
+4. Add its address to `4d2d/servers.conf`, as described in [SERVERS.md](./SERVERS.md), and build the core library again.
 
 The notification server and Apple learn that a device got a notification and when. They do not get the message text, or who it is from.
 
@@ -86,7 +86,7 @@ One-time links and addresses have the host of the message server that created th
      "relation": ["delegate_permission/common.handle_all_urls"],
      "target": {
        "namespace": "android_app",
-       "package_name": "com.zenvira.app",
+       "package_name": "com.fourd2d.app",
        "sha256_cert_fingerprints": ["AA:BB:..."]
      }
    }]
@@ -97,7 +97,7 @@ One-time links and addresses have the host of the message server that created th
    ```json
    {
      "applinks": {
-       "details": [{"appIDs": ["TEAMID.com.zenvira.app"], "components": [{"/": "/a/*"}, {"/": "/a"}, {"/": "/c/*"}, {"/": "/c"}, {"/": "/g/*"}, {"/": "/g"}, {"/": "/i/*"}, {"/": "/i"}]}]
+       "details": [{"appIDs": ["TEAMID.com.fourd2d.app"], "components": [{"/": "/a/*"}, {"/": "/a"}, {"/": "/c/*"}, {"/": "/c"}, {"/": "/g/*"}, {"/": "/g"}, {"/": "/i/*"}, {"/": "/i"}]}]
      }
    }
    ```

@@ -23,7 +23,7 @@ import Simplex.Chat.Controller (ChatConfig (..), PresetServers (..))
 import Simplex.Chat.Operators
 import Simplex.Chat.Operators.Presets
 import Simplex.Chat.Operators.ServersConf (parseServersConf)
-import Simplex.Chat.Operators.Zenvira
+import Simplex.Chat.Operators.FourD2D
 import Simplex.FileTransfer.Client.Presets (defaultXFTPServers)
 import Simplex.Messaging.Agent.Env.SQLite (ServerRoles (..))
 import Simplex.Messaging.Protocol (ProtoServerWithAuth (..), SProtocolType (..), UserProtocol)
@@ -33,7 +33,7 @@ randomServersTests :: Spec
 randomServersTests = describe "choosig random servers" $ do
   it "should choose 4 + 3 random SMP servers and keep the rest disabled" testRandomSMPServers
   it "should choose 3 + 3 random XFTP servers and keep the rest disabled" testRandomXFTPServers
-  it "should preset only Zenvira servers" testZenviraPresets
+  it "should preset only 4D2D servers" testFourD2DPresets
   it "should reject invalid servers.conf" testInvalidServersConf
 
 -- operators with more servers than are used, to test the choice of servers
@@ -62,15 +62,15 @@ testPresetServers =
              ]
     }
 
-testZenviraPresets :: IO ()
-testZenviraPresets = do
+testFourD2DPresets :: IO ()
+testFourD2DPresets = do
   let PresetServers {operators = op@PresetOperator {operator, smp, xftp} :| ops, ntf} = presetServers defaultChatConfig
-      ServerOperator {operatorTag, serverDomains} = operatorZenvira
+      ServerOperator {operatorTag, serverDomains} = operatorFourD2D
   length ops `shouldBe` 0
   (operatorTag' <$> operator) `shouldBe` Just operatorTag
-  length smp `shouldBe` length zenviraSMPServers
-  length xftp `shouldBe` length zenviraXFTPServers
-  length ntf `shouldBe` length zenviraNtfServers
+  length smp `shouldBe` length fourD2DSMPServers
+  length xftp `shouldBe` length fourD2DXFTPServers
+  length ntf `shouldBe` length fourD2DNtfServers
   length serverDomains `shouldSatisfy` (> 0)
   operatorServersToUse SPSMP op `shouldSatisfy` (> 0)
   operatorServersToUse SPXFTP op `shouldSatisfy` (> 0)

@@ -41,10 +41,10 @@
 "**e2e encrypted** video call" = "**e2e криптирано** видео разговор";
 
 /* No comment provided by engineer. */
-"**More private**: check new messages every 20 minutes. Only device token is shared with our push server. It doesn't see how many contacts you have, or any message metadata." = "**По поверително**: проверявайте новите съобщения на всеки 20 минути. Токенът на устройството се споделя със сървъра за чат Zenvira, но не и колко контакти или съобщения имате.";
+"**More private**: check new messages every 20 minutes. Only device token is shared with our push server. It doesn't see how many contacts you have, or any message metadata." = "**По поверително**: проверявайте новите съобщения на всеки 20 минути. Токенът на устройството се споделя със сървъра за чат 4D2D, но не и колко контакти или съобщения имате.";
 
 /* No comment provided by engineer. */
-"**Most private**: do not use Zenvira push server. The app will check messages in background, when the system allows it, depending on how often you use the app." = "**Най-поверително**: не използвайте сървъра за известия Zenvira, периодично проверявайте съобщенията във фонов режим (зависи от това колко често използвате приложението).";
+"**Most private**: do not use 4D2D push server. The app will check messages in background, when the system allows it, depending on how often you use the app." = "**Най-поверително**: не използвайте сървъра за известия 4D2D, периодично проверявайте съобщенията във фонов режим (зависи от това колко често използвате приложението).";
 
 /* No comment provided by engineer. */
 "**Please note**: using the same database on two devices will break the decryption of messages from your connections, as a security protection." = "**Моля, обърнете внимание**: използването на една и съща база данни на две устройства ще наруши декриптирането на съобщенията от вашите връзки като защита на сигурността.";
@@ -53,7 +53,7 @@
 "**Please note**: you will NOT be able to recover or change passphrase if you lose it." = "**Моля, обърнете внимание**: НЯМА да можете да възстановите или промените паролата, ако я загубите.";
 
 /* No comment provided by engineer. */
-"**Recommended**: device token and end-to-end encrypted notifications are sent to Zenvira push server, but it does not see the message content, size or who it is from." = "**Препоръчително**: токенът на устройството и известията се изпращат до сървъра за уведомяване на Zenvira, но не и съдържанието, размерът на съобщението или от кого е.";
+"**Recommended**: device token and end-to-end encrypted notifications are sent to 4D2D push server, but it does not see the message content, size or who it is from." = "**Препоръчително**: токенът на устройството и известията се изпращат до сървъра за уведомяване на 4D2D, но не и съдържанието, размерът на съобщението или от кого е.";
 
 /* No comment provided by engineer. */
 "**Scan / Paste link**: to connect via a link you received." = "**Сканирай / Постави линк**: за свързване чрез получения линк.";
@@ -251,7 +251,7 @@
 "`a + b`" = "\\`a + b`";
 
 /* email text */
-"<p>Hi!</p>\n<p><a href=\"%@\">Connect to me via Zenvira</a></p>" = "<p>Здравейте!</p>\n<p><a href=\"%@\">Свържете се с мен чрез Zenvira</a></p>";
+"<p>Hi!</p>\n<p><a href=\"%@\">Connect to me via 4D2D</a></p>" = "<p>Здравейте!</p>\n<p><a href=\"%@\">Свържете се с мен чрез 4D2D</a></p>";
 
 /* No comment provided by engineer. */
 "~strike~" = "\\~зачеркнат~";
@@ -326,7 +326,7 @@ time interval */
 "About operators" = "За операторите";
 
 /* No comment provided by engineer. */
-"About Zenvira" = "За Zenvira";
+"About 4D2D" = "За 4D2D";
 
 /* No comment provided by engineer. */
 "above, then choose:" = "по-горе, след това избери:";
@@ -567,7 +567,7 @@ swipe action */
 "Allow to send files and media." = "Позволи изпращане на файлове и медия.";
 
 /* No comment provided by engineer. */
-"Allow to send Zenvira links." = "Разрешаване на изпращане на Zenvira линкове.";
+"Allow to send 4D2D links." = "Разрешаване на изпращане на 4D2D линкове.";
 
 /* No comment provided by engineer. */
 "Allow to send voice messages." = "Позволи изпращане на гласови съобщения.";
@@ -1209,7 +1209,7 @@ server test step */
 "Connect to desktop" = "Свързване с настолно устройство";
 
 /* No comment provided by engineer. */
-"connect to Zenvira developers." = "свържете се с разработчиците на Zenvira.";
+"connect to 4D2D developers." = "свържете се с разработчиците на 4D2D.";
 
 /* No comment provided by engineer. */
 "Connect to your friends faster." = "Свържете се с приятелите си по-бързо.";
@@ -1218,7 +1218,7 @@ server test step */
 "Connect to yourself?\nThis is your own one-time link!" = "Свърване със себе си?\nТова е вашят еднократен линк за връзка!";
 
 /* new chat sheet title */
-"Connect to yourself?\nThis is your own Zenvira address!" = "Свърване със себе си?\nТова е вашият личен Zenvira адрес!";
+"Connect to yourself?\nThis is your own 4D2D address!" = "Свърване със себе си?\nТова е вашият личен 4D2D адрес!";
 
 /* new chat sheet title */
 "Connect via contact address" = "Свързване чрез адрес за контакт";
@@ -1401,7 +1401,7 @@ server test step */
 "Create queue" = "Създай опашка";
 
 /* No comment provided by engineer. */
-"Create Zenvira address" = "Създаване на адрес в Zenvira";
+"Create 4D2D address" = "Създаване на адрес в 4D2D";
 
 /* No comment provided by engineer. */
 "Create your profile" = "Създай своя профил";
@@ -1656,10 +1656,10 @@ alert button */
 "Device" = "Устройство";
 
 /* No comment provided by engineer. */
-"Device authentication is disabled. Turning off Zenvira Lock." = "Идентификацията на устройството е деактивирано. Изключване на Zenvira заключване.";
+"Device authentication is disabled. Turning off 4D2D Lock." = "Идентификацията на устройството е деактивирано. Изключване на 4D2D заключване.";
 
 /* No comment provided by engineer. */
-"Device authentication is not enabled. You can turn on Zenvira Lock via Settings, once you enable device authentication." = "Идентификацията на устройството не е активирана. Можете да включите Zenvira заключване през Настройки, след като активирате идентификацията на устройството.";
+"Device authentication is not enabled. You can turn on 4D2D Lock via Settings, once you enable device authentication." = "Идентификацията на устройството не е активирана. Можете да включите 4D2D заключване през Настройки, след като активирате идентификацията на устройството.";
 
 /* No comment provided by engineer. */
 "different migration in the app/database: %@ / %@" = "различна миграция в приложението/базата данни: %@ / %@";
@@ -1683,7 +1683,7 @@ alert button */
 "Disable for all" = "Деактивиране за всички";
 
 /* authentication reason */
-"Disable Zenvira Lock" = "Деактивирай Zenvira заключване";
+"Disable 4D2D Lock" = "Деактивирай 4D2D заключване";
 
 /* No comment provided by engineer. */
 "disabled" = "деактивирано";
@@ -1725,7 +1725,7 @@ alert button */
 "Do not send history to new members." = "Не изпращай история на нови членове.";
 
 /* No comment provided by engineer. */
-"Do NOT use Zenvira for emergency calls." = "НЕ използвайте Zenvira за спешни повиквания.";
+"Do NOT use 4D2D for emergency calls." = "НЕ използвайте 4D2D за спешни повиквания.";
 
 /* No comment provided by engineer. */
 "Don't create address" = "Не създавай адрес";
@@ -1807,7 +1807,7 @@ chat item action */
 "Enable self-destruct passcode" = "Активирай kод за достъп за самоунищожение";
 
 /* authentication reason */
-"Enable Zenvira Lock" = "Активирай Zenvira заключване";
+"Enable 4D2D Lock" = "Активирай 4D2D заключване";
 
 /* No comment provided by engineer. */
 "Enable TCP keep-alive" = "Активирай TCP keep-alive";
@@ -2342,7 +2342,7 @@ server test error */
 "hours" = "часове";
 
 /* No comment provided by engineer. */
-"How Zenvira works" = "Как работи Zenvira";
+"How 4D2D works" = "Как работи 4D2D";
 
 /* No comment provided by engineer. */
 "How to" = "Информация";
@@ -2468,7 +2468,7 @@ server test error */
 "Initial role" = "Първоначална роля";
 
 /* No comment provided by engineer. */
-"Install Zenvira for terminal" = "Инсталирайте Zenvira за терминал";
+"Install 4D2D for terminal" = "Инсталирайте 4D2D за терминал";
 
 /* No comment provided by engineer. */
 "Instant" = "Мигновено";
@@ -2639,7 +2639,7 @@ server test error */
 "left" = "напусна";
 
 /* email subject */
-"Let's talk in Zenvira" = "Нека да поговорим в Zenvira";
+"Let's talk in 4D2D" = "Нека да поговорим в 4D2D";
 
 /* No comment provided by engineer. */
 "Light" = "Светла";
@@ -2735,7 +2735,7 @@ server test error */
 "Members can send files and media." = "Членовете на групата могат да изпращат файлове и медия.";
 
 /* No comment provided by engineer. */
-"Members can send Zenvira links." = "Членовете на групата могат да изпращат Zenvira линкове.";
+"Members can send 4D2D links." = "Членовете на групата могат да изпращат 4D2D линкове.";
 
 /* No comment provided by engineer. */
 "Members can send voice messages." = "Членовете на групата могат да изпращат гласови съобщения.";
@@ -3245,7 +3245,7 @@ alert button */
 "Prohibit sending files and media." = "Забрани изпращането на файлове и медия.";
 
 /* No comment provided by engineer. */
-"Prohibit sending Zenvira links." = "Забранете изпращането на Zenvira линкове.";
+"Prohibit sending 4D2D links." = "Забранете изпращането на 4D2D линкове.";
 
 /* No comment provided by engineer. */
 "Prohibit sending voice messages." = "Забрани изпращането на гласови съобщения.";
@@ -3552,7 +3552,7 @@ chat item action */
 "Search bar accepts invitation links." = "Лентата за търсене приема линк за връзка.";
 
 /* No comment provided by engineer. */
-"Search or paste Zenvira link" = "Търсене или поставяне на Zenvira линк";
+"Search or paste 4D2D link" = "Търсене или поставяне на 4D2D линк";
 
 /* network option */
 "sec" = "сек.";
@@ -3754,49 +3754,49 @@ chat item action */
 "Show:" = "Покажи:";
 
 /* No comment provided by engineer. */
-"Zenvira address" = "Zenvira адрес";
+"4D2D address" = "4D2D адрес";
 
 /* No comment provided by engineer. */
-"Zenvira Address" = "Zenvira Адрес";
+"4D2D Address" = "4D2D Адрес";
 
 /* alert title */
-"Zenvira address settings" = "Автоматично приемане на настройки";
+"4D2D address settings" = "Автоматично приемане на настройки";
 
 /* No comment provided by engineer. */
 "SimpleX Chat security was audited by Trail of Bits." = "Сигурността на SimpleX Chat беше одитирана от Trail of Bits.";
 
 /* simplex link type */
-"Zenvira contact address" = "Zenvira адрес за контакт";
+"4D2D contact address" = "4D2D адрес за контакт";
 
 /* notification */
-"Zenvira encrypted message or connection event" = "Zenvira криптирано съобщение или събитие за връзка";
+"4D2D encrypted message or connection event" = "4D2D криптирано съобщение или събитие за връзка";
 
 /* simplex link type */
-"Zenvira group link" = "Zenvira групов линк";
+"4D2D group link" = "4D2D групов линк";
 
 /* chat feature */
-"Zenvira links" = "Zenvira линкове";
+"4D2D links" = "4D2D линкове";
 
 /* No comment provided by engineer. */
-"Zenvira links are prohibited." = "Zenvira линкове са забранени в тази група.";
+"4D2D links are prohibited." = "4D2D линкове са забранени в тази група.";
 
 /* No comment provided by engineer. */
-"Zenvira links not allowed" = "Zenvira линковете не са разрешени";
+"4D2D links not allowed" = "4D2D линковете не са разрешени";
 
 /* No comment provided by engineer. */
-"Zenvira Lock" = "Zenvira заключване";
+"4D2D Lock" = "4D2D заключване";
 
 /* No comment provided by engineer. */
-"Zenvira Lock mode" = "Режим на Zenvira заключване";
+"4D2D Lock mode" = "Режим на 4D2D заключване";
 
 /* No comment provided by engineer. */
-"Zenvira Lock not enabled!" = "Zenvira заключване не е активирано!";
+"4D2D Lock not enabled!" = "4D2D заключване не е активирано!";
 
 /* No comment provided by engineer. */
-"Zenvira Lock turned on" = "Zenvira заключване е включено";
+"4D2D Lock turned on" = "4D2D заключване е включено";
 
 /* simplex link type */
-"Zenvira one-time invitation" = "Еднократна покана за Zenvira";
+"4D2D one-time invitation" = "Еднократна покана за 4D2D";
 
 /* No comment provided by engineer. */
 "Simplified incognito mode" = "Опростен режим инкогнито";
@@ -3865,7 +3865,7 @@ chat item action */
 "Stop sharing address?" = "Спри споделянето на адреса?";
 
 /* authentication reason */
-"Stop Zenvira" = "Спри Zenvira";
+"Stop 4D2D" = "Спри 4D2D";
 
 /* No comment provided by engineer. */
 "Stopping chat" = "Спиране на чата";
@@ -3932,7 +3932,7 @@ server test failure */
 "Tests failed!" = "Тестовете са неуспешни!";
 
 /* No comment provided by engineer. */
-"Thank you for installing Zenvira!" = "Благодарим Ви, че инсталирахте Zenvira!";
+"Thank you for installing 4D2D!" = "Благодарим Ви, че инсталирахте 4D2D!";
 
 /* No comment provided by engineer. */
 "Thanks to the users – [contribute via Weblate](https://github.com/simplex-chat/simplex-chat/tree/stable#help-translating-simplex-chat)!" = "Благодарение на потребителите – [допринесете през Weblate](https://github.com/simplex-chat/simplex-chat/tree/stable#help-translating-simplex-chat)!";
@@ -3947,7 +3947,7 @@ server test failure */
 "The attempt to change database passphrase was not completed." = "Опитът за промяна на паролата на базата данни не беше завършен.";
 
 /* No comment provided by engineer. */
-"The code you scanned is not a Zenvira link QR code." = "QR кодът, който сканирахте, не е Zenvira линк за връзка.";
+"The code you scanned is not a 4D2D link QR code." = "QR кодът, който сканирахте, не е 4D2D линк за връзка.";
 
 /* No comment provided by engineer. */
 "The connection you accepted will be cancelled!" = "Връзката, която приехте, ще бъде отказана!";
@@ -3989,7 +3989,7 @@ server test failure */
 "The servers for new connections of your current chat profile **%@**." = "Сървърите за нови връзки на текущия ви чат профил **%@**.";
 
 /* No comment provided by engineer. */
-"The text you pasted is not a Zenvira link." = "Текстът, който поставихте, не е Zenvira линк за връзка.";
+"The text you pasted is not a 4D2D link." = "Текстът, който поставихте, не е 4D2D линк за връзка.";
 
 /* No comment provided by engineer. */
 "These settings are for your current profile **%@**." = "Тези настройки са за текущия ви профил **%@**.";
@@ -4046,10 +4046,10 @@ server test failure */
 "To protect timezone, image/voice files use UTC." = "За да не се разкрива часовата зона, файловете с изображения/глас използват UTC.";
 
 /* No comment provided by engineer. */
-"To protect your information, turn on Zenvira Lock.\nYou will be prompted to complete authentication before this feature is enabled." = "За да защитите информацията си, включете Zenvira заключване.\nЩе бъдете подканени да извършите идентификация, преди тази функция да бъде активирана.";
+"To protect your information, turn on 4D2D Lock.\nYou will be prompted to complete authentication before this feature is enabled." = "За да защитите информацията си, включете 4D2D заключване.\nЩе бъдете подканени да извършите идентификация, преди тази функция да бъде активирана.";
 
 /* No comment provided by engineer. */
-"To protect your privacy, Zenvira uses separate IDs for each of your contacts." = "За да се защити поверителността, вместо потребителски идентификатори, използвани от всички други платформи, Zenvira има идентификатори за опашки от съобщения, отделни за всеки от вашите контакти.";
+"To protect your privacy, 4D2D uses separate IDs for each of your contacts." = "За да се защити поверителността, вместо потребителски идентификатори, използвани от всички други платформи, 4D2D има идентификатори за опашки от съобщения, отделни за всеки от вашите контакти.";
 
 /* No comment provided by engineer. */
 "To record voice message please grant permission to use Microphone." = "За да запишете гласово съобщение, моля, дайте разрешение за използване на микрофон.";
@@ -4211,13 +4211,13 @@ server test failure */
 "Use server" = "Използвай сървър";
 
 /* No comment provided by engineer. */
-"Use Zenvira servers?" = "Използвай сървърите на Zenvira?";
+"Use 4D2D servers?" = "Използвай сървърите на 4D2D?";
 
 /* No comment provided by engineer. */
 "Use the app while in the call." = "Използвайте приложението по време на разговора.";
 
 /* No comment provided by engineer. */
-"Using Zenvira servers." = "Използват се сървърите на Zenvira.";
+"Using 4D2D servers." = "Използват се сървърите на 4D2D.";
 
 /* No comment provided by engineer. */
 "v%@" = "v%@";
@@ -4454,7 +4454,7 @@ server test failure */
 "You can hide or mute a user profile - swipe it to the right." = "Можете да скриете или заглушите известията за потребителски профил - плъзнете надясно.";
 
 /* No comment provided by engineer. */
-"You can make it visible to your Zenvira contacts via Settings." = "Можете да го направите видим за вашите контакти в Zenvira чрез Настройки.";
+"You can make it visible to your 4D2D contacts via Settings." = "Можете да го направите видим за вашите контакти в 4D2D чрез Настройки.";
 
 /* notification body */
 "You can now chat with %@" = "Вече можете да изпращате съобщения до %@";
@@ -4472,7 +4472,7 @@ server test failure */
 "You can start chat via app Settings / Database or by restarting the app" = "Можете да започнете чат през Настройки на приложението / База данни или като рестартирате приложението";
 
 /* No comment provided by engineer. */
-"You can turn on Zenvira Lock via Settings." = "Можете да включите Zenvira заключване през Настройки.";
+"You can turn on 4D2D Lock via Settings." = "Можете да включите 4D2D заключване през Настройки.";
 
 /* No comment provided by engineer. */
 "You can use markdown to format messages:" = "Можете да използвате markdown за форматиране на съобщенията:";
@@ -4616,7 +4616,7 @@ server test failure */
 "Your profile is stored on your device and only shared with your contacts." = "Профилът се споделя само с вашите контакти.";
 
 /* No comment provided by engineer. */
-"Your profile is stored on your device and shared only with your contacts. Zenvira servers cannot see your profile." = "Вашият профил се съхранява на вашето устройство и се споделя само с вашите контакти. Zenvira сървърите не могат да видят вашия профил.";
+"Your profile is stored on your device and shared only with your contacts. 4D2D servers cannot see your profile." = "Вашият профил се съхранява на вашето устройство и се споделя само с вашите контакти. 4D2D сървърите не могат да видят вашия профил.";
 
 /* No comment provided by engineer. */
 "Your random profile" = "Вашият автоматично генериран профил";
@@ -4628,5 +4628,5 @@ server test failure */
 "Your settings" = "Вашите настройки";
 
 /* No comment provided by engineer. */
-"Your Zenvira address" = "Вашият адрес в Zenvira";
+"Your 4D2D address" = "Вашият адрес в 4D2D";
 

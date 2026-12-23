@@ -54,7 +54,7 @@ See [Encryption Primitives Used](https://github.com/simplex-chat/simplexmq/blob/
 
 #### Linux and MacOS
 
-Download the binary for your system from [Zenvira releases](https://github.com/Morsmek/Zenvira/releases), if there are any, or build it from source as described below, and make it executable. The binary keeps the name `simplex-chat`.
+Download the binary for your system from [4D2D releases](https://github.com/Morsmek/Zenvira/releases), if there are any, or build it from source as described below, and make it executable. The binary keeps the name `simplex-chat`.
 
 ```sh
 chmod +x <binary>

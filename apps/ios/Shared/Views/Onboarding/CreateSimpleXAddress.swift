@@ -24,7 +24,7 @@ struct CreateSimpleXAddress: View {
             ScrollView {
                 ZStack {
                     VStack(alignment: .leading) {
-                        Text("Zenvira Address")
+                        Text("4D2D Address")
                             .font(.largeTitle)
                             .bold()
                             .frame(maxWidth: .infinity)
@@ -93,9 +93,9 @@ struct CreateSimpleXAddress: View {
                     }
                 }
             } label: {
-                Text("Create Zenvira address").font(.title)
+                Text("Create 4D2D address").font(.title)
             }
-            Text("You can make it visible to your Zenvira contacts via Settings.")
+            Text("You can make it visible to your 4D2D contacts via Settings.")
                 .multilineTextAlignment(.center)
                 .font(.footnote)
                 .padding(.horizontal, 32)
@@ -189,7 +189,7 @@ struct SendAddressMailView: View {
         MailView(
             isShowing: self.$showMailView,
             result: $mailViewResult,
-            subject: NSLocalizedString("Let's talk in Zenvira", comment: "email subject"),
+            subject: NSLocalizedString("Let's talk in 4D2D", comment: "email subject"),
             messageBody: messageBody
         )
     }

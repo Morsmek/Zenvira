@@ -111,17 +111,17 @@ internal fun gradientPoints(aspectRatio: Float, scale: Float): GradientEndpoints
 }
 
 internal val lightStops = arrayOf(
-  0.0f to oklch(0.9219f, 0.0431f, 200.0f),
-  0.5f to oklch(0.9298f, 0.0471f, 185.0f),
-  0.9f to oklch(0.9772f, 0.0358f, 170.0f),
-  1.0f to oklch(0.9886f, 0.0272f, 120.0f)
+  0.0f to oklch(0.8900f, 0.0300f, 272.0f),
+  0.5f to oklch(0.9200f, 0.0180f, 272.0f),
+  0.9f to oklch(0.9700f, 0.0060f, 272.0f),
+  1.0f to oklch(0.9850f, 0.0030f, 272.0f)
 )
 
 internal val darkStops = arrayOf(
-  0.4f to oklch(0.2378f, 0.0350f, 200.0f),
-  0.72f to oklch(0.4729f, 0.0850f, 190.0f),
-  0.9f to oklch(0.8524f, 0.0960f, 178.0f),
-  1.0f to oklch(0.9744f, 0.0370f, 120.0f)
+  0.4f to oklch(0.2300f, 0.0480f, 272.0f),
+  0.72f to oklch(0.4200f, 0.0850f, 272.0f),
+  0.9f to oklch(0.7600f, 0.0450f, 272.0f),
+  1.0f to oklch(0.9000f, 0.0080f, 272.0f)
 )
 
 private fun Modifier.maxHeightByWidthRatio(ratio: Float) = layout { measurable, constraints ->

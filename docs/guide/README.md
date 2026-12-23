@@ -1,7 +1,7 @@
 ---
 title: Quick start
 ---
-# Zenvira User Guide
+# 4D2D User Guide
 
 The first messaging network that has no user identifiers of any kind.
 
@@ -26,14 +26,14 @@ The first messaging network that has no user identifiers of any kind.
 
 ### Create your first chat profile
 
-After installing Zenvira, see [releases](https://github.com/Morsmek/Zenvira/releases):
+After installing 4D2D, see [releases](https://github.com/Morsmek/Zenvira/releases):
 
 - Open the app and tap "Get started". On desktop, click "Create your profile".
 - Create a new profile by inputting your profile name.
 - Tap on "Create profile".
 
 This profile is stored on your device and shared only with your contacts.
-Zenvira servers cannot see it.
+4D2D servers cannot see it.
 
 On desktop, the app then asks you to set a database passphrase or to use a
 random one, see [Database passphrase](./managing-data.md#database-passphrase).
@@ -60,13 +60,13 @@ Please report problems in [GitHub issues](https://github.com/Morsmek/Zenvira/iss
 
 ### Join some user groups
 
-You can find groups and channels in [Zenvira
+You can find groups and channels in [4D2D
 Directory](https://simplex.chat/directory/), and some other user-managed groups
 via online search.
 
 To join a group via a link:
 
-- Get a link to a Zenvira user group, which you can get from your existing Zenvira conversations or by finding it online.
+- Get a link to a 4D2D user group, which you can get from your existing 4D2D conversations or by finding it online.
 - Tap on a button in the lower right-hand of the screen.
 - Tap on "Scan / Paste link" (iOS), "Paste link / Scan" (Android) or "Paste
   link" (desktop), and paste the link, or scan its QR code on iOS and Android.
@@ -74,7 +74,7 @@ To join a group via a link:
 
 ### Connect to friends
 
-- Tell your friends to install Zenvira, or any other app of the SimpleX network, such as SimpleX Chat
+- Tell your friends to install 4D2D, or any other app of the SimpleX network, such as SimpleX Chat
 - Create a one-time link for each of your friends by tapping the pencil button
   (in the bottom right corner, or in the top right corner on iOS when the
   toolbar is at the top).
@@ -90,7 +90,7 @@ To join a group via a link:
 - They can either scan QR code (iOS and Android) or paste the link, then tap
   "Open new chat" and "Connect", see [Connect via a link or a
   name](./making-connections.md#connect-via-a-link-or-a-name). If they opened
-  the link in the browser, they need to tap "Open Zenvira app" button on the
+  the link in the browser, they need to tap "Open 4D2D app" button on the
   page.
 
 Watch the [video](https://youtu.be/2iIibhaoMhI) that shows how it works.
@@ -100,7 +100,7 @@ You can also create a [long-term contact address](./app-settings.md#your-simplex
 ### Explore the app
 
 Tap your profile image in the chat list toolbar to open the menu with your chat
-profiles, your Zenvira address, chat preferences and the app settings.
+profiles, your 4D2D address, chat preferences and the app settings.
 
 Most app settings are shared for all profiles, but some settings are specific to chat profile.
 

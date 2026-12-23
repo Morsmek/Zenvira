@@ -9,7 +9,7 @@ final class SnapshotTests: XCTestCase {
     private var fixedQRCode: UIImage?
 
     override func setUp() async throws {
-        fixedQRCode = await generateImage(previewQRLink, tintColor: UIColor(red: 0.023, green: 0.176, blue: 0.337, alpha: 1), errorLevel: "M")
+        fixedQRCode = await generateImage(previewQRLink, tintColor: UIColor(red: 0.122, green: 0.161, blue: 0.302, alpha: 1), errorLevel: "M")
     }
 
     @MainActor
@@ -1007,7 +1007,7 @@ private final class SnapshotFixtures {
         bob = Self.member(3, "bob", .member)
         carol = Self.member(4, "carol", .member, image: imageBase64(UIColor(red: 0.55, green: 0.35, blue: 0.75, alpha: 1), CGSize(width: 64, height: 64)))
         team = Self.group(1, "team", channel: false)
-        news = Self.group(2, "Zenvira news", channel: true)
+        news = Self.group(2, "4D2D news", channel: true)
         var c = Contact.sampleData
         c.profile = LocalProfile(profileId: 2, displayName: "bob", fullName: "", localAlias: "")
         c.localDisplayName = "bob"
@@ -1116,7 +1116,7 @@ private final class SnapshotFixtures {
     }
 
     func media() -> some View {
-        let link = MsgContent.link(text: "https://simplex.chat", preview: LinkPreview(uri: "https://simplex.chat", title: "Zenvira: private and secure messenger without any user IDs", image: landscape))
+        let link = MsgContent.link(text: "https://simplex.chat", preview: LinkPreview(uri: "https://simplex.chat", title: "4D2D: private and secure messenger without any user IDs", image: landscape))
         return VStack(spacing: 0) {
             chatRows(direct, [
                 msg(.directRcv, "https://simplex.chat", -20, content: link)

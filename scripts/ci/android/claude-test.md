@@ -1,6 +1,6 @@
-# Test: onboarding, the chat list and sending images in the Zenvira Android app
+# Test: onboarding, the chat list and sending images in the 4D2D Android app
 
-You are testing the Zenvira Android app, which runs in an Android emulator on this machine. Drive it only with the `ui` helper, through Bash, one command per call: `ui <command> [args]`. Anything else is refused; don't look for ways around that, and if something blocks the test, report it. The commands are listed at the end.
+You are testing the 4D2D Android app, which runs in an Android emulator on this machine. Drive it only with the `ui` helper, through Bash, one command per call: `ui <command> [args]`. Anything else is refused; don't look for ways around that, and if something blocks the test, report it. The commands are listed at the end.
 
 Your working directory is where your output goes. `ui shot <name>` saves `screens/NN-<name>.png` and prints the text on screen, one element per line after its centre `x,y` in screen pixels. Read the PNG to see the screen (1080×2400). The text comes from the app's accessibility tree, so it is spelled exactly, but it can list an element that another screen covers: when the text and the picture disagree, trust the picture. "Above" means a smaller y. `ui tree` also lists text fields and buttons that have no text.
 
@@ -28,7 +28,7 @@ Your working directory is where your output goes. `ui shot <name>` saves `screen
 2. Run `ui relaunch`: it restarts the app and waits for the chat list. Take a shot.
 3. Check, noting the evidence (screenshot names, positions):
    - "seeded notes" is listed;
-   - the search field "Search or paste Zenvira link" is in the bottom half of the screen (y over 1200), and "Add list" is just above it;
+   - the search field "Search or paste 4D2D link" is in the bottom half of the screen (y over 1200), and "Add list" is just above it;
    - nothing is cut off, overlapping or garbled.
 
 **Between the layouts:** run `ui layout top`: it restarts the app with the toolbar at the top.

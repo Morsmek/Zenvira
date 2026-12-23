@@ -6,7 +6,7 @@
 # folder of the output dir (snapshots.sh).
 # With "images" it then turns off the encryption of local files, creates a group and sends tests/fixtures/test.jpg and
 # logo-large-rgba.png picked in the photo library, and checks the pixel sizes of the sent files.
-# Usage: scripts/ci/ios-sim/smoke-test.sh <path to Zenvira.app> <output dir> [images]
+# Usage: scripts/ci/ios-sim/smoke-test.sh <path to 4D2D.app> <output dir> [images]
 # Each step saves a screenshot and an accessibility tree to the output dir and prints the tree to the log.
 # Later steps of the job get SIM_UDID and UI_OUT, with the simulator still running.
 
@@ -15,7 +15,7 @@ set -euo pipefail
 app=$1
 export UI_OUT=$2
 cases=${3:-}
-bundle_id=com.zenvira.app
+bundle_id=com.fourd2d.app
 ui=$(dirname "$0")/ui
 fixtures=$(cd "$(dirname "$0")/../../../tests/fixtures" && pwd)
 test_card_x=66
@@ -38,7 +38,7 @@ xcrun simctl boot "$SIM_UDID"
 xcrun simctl bootstatus "$SIM_UDID" -b
 open -a Simulator --args -CurrentDeviceUDID "$SIM_UDID"
 
-xcrun simctl spawn "$SIM_UDID" log stream --level debug --style compact --predicate 'process == "Zenvira"' > "$UI_OUT/app.log" 2>&1 &
+xcrun simctl spawn "$SIM_UDID" log stream --level debug --style compact --predicate 'process == "4D2D"' > "$UI_OUT/app.log" 2>&1 &
 log_pid=$!
 
 finish() {
@@ -51,7 +51,7 @@ finish() {
   echo "::group::app log, last 300 lines"
   tail -n 300 "$UI_OUT/app.log"
   echo "::endgroup::"
-  find ~/Library/Logs/DiagnosticReports -name "Zenvira*" -newer "$app" 2>/dev/null | while read -r report; do
+  find ~/Library/Logs/DiagnosticReports -name "4D2D*" -newer "$app" 2>/dev/null | while read -r report; do
     echo "::group::crash report $report"
     head -n 200 "$report"
     echo "::endgroup::"
@@ -105,7 +105,7 @@ tap_element() {
 }
 
 sent_files() {
-  find "$(xcrun simctl get_app_container "$SIM_UDID" "$bundle_id" group.com.zenvira.app)" "$(xcrun simctl get_app_container "$SIM_UDID" "$bundle_id" data)" -name "IMG_*.$1" 2> /dev/null | wc -l
+  find "$(xcrun simctl get_app_container "$SIM_UDID" "$bundle_id" group.com.fourd2d.app)" "$(xcrun simctl get_app_container "$SIM_UDID" "$bundle_id" data)" -name "IMG_*.$1" 2> /dev/null | wc -l
 }
 
 sent_file() {
@@ -118,13 +118,13 @@ sent_file() {
 
 sent_size() {
   local file
-  file=$(find "$(xcrun simctl get_app_container "$SIM_UDID" "$bundle_id" group.com.zenvira.app)" "$(xcrun simctl get_app_container "$SIM_UDID" "$bundle_id" data)" -name "IMG_*.$1" -exec ls -t {} + 2> /dev/null | sed -n 1p)
+  file=$(find "$(xcrun simctl get_app_container "$SIM_UDID" "$bundle_id" group.com.fourd2d.app)" "$(xcrun simctl get_app_container "$SIM_UDID" "$bundle_id" data)" -name "IMG_*.$1" -exec ls -t {} + 2> /dev/null | sed -n 1p)
   sips -g pixelWidth -g pixelHeight "$file" | awk '/pixelWidth/ {w = $2} /pixelHeight/ {h = $2} END {print w "x" h}'
 }
 
 disable_file_encryption() {
   xcrun simctl terminate "$SIM_UDID" "$bundle_id" 2> /dev/null || true
-  xcrun simctl spawn "$SIM_UDID" defaults write "$(xcrun simctl get_app_container "$SIM_UDID" "$bundle_id" group.com.zenvira.app)/Library/Preferences/group.com.zenvira.app" privacyEncryptLocalFiles -bool false
+  xcrun simctl spawn "$SIM_UDID" defaults write "$(xcrun simctl get_app_container "$SIM_UDID" "$bundle_id" group.com.fourd2d.app)/Library/Preferences/group.com.fourd2d.app" privacyEncryptLocalFiles -bool false
   "$ui" relaunch
 }
 

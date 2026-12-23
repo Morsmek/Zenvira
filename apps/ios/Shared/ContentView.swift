@@ -114,7 +114,7 @@ struct ContentView: View {
             }
         }
         .alert(isPresented: $alertManager.presentAlert) { alertManager.alertView! }
-        .confirmationDialog("Zenvira Lock mode", isPresented: $showChooseLAMode, titleVisibility: .visible) {
+        .confirmationDialog("4D2D Lock mode", isPresented: $showChooseLAMode, titleVisibility: .visible) {
             Button("System authentication") { initialEnableLA() }
             Button("Passcode entry") { showSetPasscode = true }
         }
@@ -405,8 +405,8 @@ struct ContentView: View {
 
     func laNoticeAlert() -> Alert {
         Alert(
-            title: Text("Zenvira Lock"),
-            message: Text("To protect your information, turn on Zenvira Lock.\nYou will be prompted to complete authentication before this feature is enabled."),
+            title: Text("4D2D Lock"),
+            message: Text("To protect your information, turn on 4D2D Lock.\nYou will be prompted to complete authentication before this feature is enabled."),
             primaryButton: .default(Text("Turn on")) { showChooseLAMode = true },
             secondaryButton: .cancel()
          )
@@ -414,7 +414,7 @@ struct ContentView: View {
 
     private func initialEnableLA () {
         privacyLocalAuthModeDefault.set(.system)
-        authenticate(reason: NSLocalizedString("Enable Zenvira Lock", comment: "authentication reason")) { laResult in
+        authenticate(reason: NSLocalizedString("Enable 4D2D Lock", comment: "authentication reason")) { laResult in
             switch laResult {
             case .success:
                 chatModel.contentViewAccessAuthenticated = true
@@ -504,7 +504,7 @@ struct ContentView: View {
 }
 
 // the app's own scheme, for every link that is not a connection link, which stays on simplex:
-private let appLinkScheme = "zenvira"
+private let appLinkScheme = "fourd2d"
 private let badgeLinkPath = "/badge/code/"
 
 func isAppLink(_ url: URL) -> Bool {

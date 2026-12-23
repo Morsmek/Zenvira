@@ -1,6 +1,6 @@
 package chat.simplex.app
 
-internal const val BADGE_LINK_PREFIX = "zenvira:/badge/code/"
+internal const val BADGE_LINK_PREFIX = "fourd2d:/badge/code/"
 internal const val BADGE_LINK = "${BADGE_LINK_PREFIX}SB0000000000000000000"
 internal const val OTHER_BADGE_LINK = "${BADGE_LINK_PREFIX}SB1111111111111111111"
 

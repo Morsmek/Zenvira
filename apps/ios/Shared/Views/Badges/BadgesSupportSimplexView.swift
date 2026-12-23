@@ -116,7 +116,7 @@ struct BadgesSupportSimplexView: View {
             Button { whyBuiltActive = true } label: {
                 HStack(spacing: 4) {
                     Image(systemName: "info.circle")
-                    Text("Why Zenvira is built.").fontWeight(.medium)
+                    Text("Why 4D2D is built.").fontWeight(.medium)
                 }
                 .font(.body)
             }

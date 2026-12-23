@@ -1,20 +1,22 @@
-# Zenvira
+# 4D2D
+
+<img src="scripts/4d2d/logo.png" alt="4D2D logo" width="480">
 
 A private messenger for Android, iOS, Linux, macOS and Windows: no phone number, no email, no user ID. Messages, files and calls are end-to-end encrypted, and you choose the servers.
 
-Zenvira is a modified version of [SimpleX Chat](https://github.com/simplex-chat/simplex-chat), and compatible with SimpleX network. It is not affiliated with or endorsed by SimpleX Chat Ltd.
+4D2D is a modified version of [SimpleX Chat](https://github.com/simplex-chat/simplex-chat), and compatible with SimpleX network. It is not affiliated with or endorsed by SimpleX Chat Ltd.
 
-**Status: in development.** The app is not ready to be distributed: its preset servers, signing identities and legal details are placeholders. `scripts/zenvira/check-release.sh` lists what is missing.
+**Status: in development.** The app is not ready to be distributed: its preset servers, signing identities and legal details are placeholders. `scripts/4d2d/check-release.sh` lists what is missing.
 
 ## Documentation
 
 | Subject | Document |
 |---|---|
-| What was changed from upstream, and how to merge its new versions | [docs/zenvira/UPSTREAM.md](docs/zenvira/UPSTREAM.md) |
-| Name, colors, icons, app IDs | [docs/zenvira/BRANDING.md](docs/zenvira/BRANDING.md) |
-| Running message, file, notification and call servers | [docs/zenvira/SERVERS.md](docs/zenvira/SERVERS.md) |
-| Signing the apps, iOS push notifications, verified links | [docs/zenvira/SIGNING.md](docs/zenvira/SIGNING.md) |
-| What was tested, and the test plan for devices | [docs/zenvira/VALIDATION.md](docs/zenvira/VALIDATION.md) |
+| What was changed from upstream, and how to merge its new versions | [docs/4d2d/UPSTREAM.md](docs/4d2d/UPSTREAM.md) |
+| Name, colors, icons, app IDs | [docs/4d2d/BRANDING.md](docs/4d2d/BRANDING.md) |
+| Running message, file, notification and call servers | [docs/4d2d/SERVERS.md](docs/4d2d/SERVERS.md) |
+| Signing the apps, iOS push notifications, verified links | [docs/4d2d/SIGNING.md](docs/4d2d/SIGNING.md) |
+| What was tested, and the test plan for devices | [docs/4d2d/VALIDATION.md](docs/4d2d/VALIDATION.md) |
 | Using the app | [docs/guide](docs/guide/README.md) |
 
 ## Building
@@ -28,7 +30,7 @@ Directories, modules, Haskell packages and Kotlin packages keep their upstream n
 
 ## License and credits
 
-Copyright © 2020-2026 SimpleX Chat Ltd and contributors. Changes: copyright © 2026 Zenvira contributors.
+Copyright © 2020-2026 SimpleX Chat Ltd and contributors. Changes: copyright © 2026 4D2D contributors.
 
 This program is free software, licensed under the [GNU AGPL v3](LICENSE). Whoever receives the app, or uses a modified server over a network, has the right to its complete source code, so this repository must be accessible to them.
 

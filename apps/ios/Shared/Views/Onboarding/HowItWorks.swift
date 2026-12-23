@@ -17,14 +17,14 @@ struct OldHowItWorks: View {
 
     var body: some View {
         VStack(alignment: .leading) {
-            Text("How Zenvira works")
+            Text("How 4D2D works")
                 .font(.largeTitle)
                 .bold()
                 .padding(.vertical)
             ScrollView {
                 VStack(alignment: .leading) {
                     Group {
-                        Text("To protect your privacy, Zenvira uses separate IDs for each of your contacts.")
+                        Text("To protect your privacy, 4D2D uses separate IDs for each of your contacts.")
                         Text("Only client devices store user profiles, contacts, groups, and messages.")
                         Text("All messages and files are sent **end-to-end encrypted**, with post-quantum security in direct messages.")
                         if !onboarding {
@@ -77,13 +77,13 @@ struct WhySimpleX: View {
                         .bold()
                         .foregroundColor(titleColor)
                         .padding(.top)
-                    Text("Most messengers begin by asking who you are: a phone number, an email, access to your address book. Zenvira doesn't ask.")
+                    Text("Most messengers begin by asking who you are: a phone number, an email, access to your address book. 4D2D doesn't ask.")
                     Text("Your profile is created on your device and stays there. It is only shared with the people you connect to.")
                     Text("You connect by sharing a one-time link or a QR code. There is no directory to be found in, and nobody can contact you unless you let them.")
                     Text("Messages, files and calls are end-to-end encrypted. Servers pass on encrypted messages, and delete them once they are delivered.")
                     Text("There is no user ID, not even a random one. Each conversation uses its own pair of addresses, so that servers can't tell which conversations belong to the same person.")
                     Text("You choose the servers. Use the preset ones, or run your own, and still talk to everyone else.")
-                    Text("Zenvira is free software, built on the open-source SimpleX Chat and its protocols. Anybody can read the code, check how it works, and build it.")
+                    Text("4D2D is free software, built on the open-source SimpleX Chat and its protocols. Anybody can read the code, check how it works, and build it.")
                     Text("Your conversations are yours.")
                 }
             }

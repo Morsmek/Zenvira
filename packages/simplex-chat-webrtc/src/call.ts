@@ -353,9 +353,9 @@ const processCommand = (function () {
   }
 
   const defaultIceServers: RTCIceServer[] = [
-    {urls: ["stuns:turn.zenvira.example:443"]},
-    {urls: ["stun:turn.zenvira.example:443"]},
-    {urls: ["turns:turn.zenvira.example:443?transport=tcp"], username: "zenvira", credential: "REPLACE_TURN_CREDENTIAL"},
+    {urls: ["stuns:turn.4d2d.example:443"]},
+    {urls: ["stun:turn.4d2d.example:443"]},
+    {urls: ["turns:turn.4d2d.example:443?transport=tcp"], username: "fourd2d", credential: "REPLACE_TURN_CREDENTIAL"},
   ]
 
   function getCallConfig(encodedInsertableStreams: boolean, iceServers?: RTCIceServer[], relay?: boolean): CallConfig {

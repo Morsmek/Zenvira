@@ -50,7 +50,7 @@ public enum PresetWallpaper: CaseIterable {
         case .flowers: wallpaperBackgrounds(light: "#ffE2FFE4")
         case .hearts: wallpaperBackgrounds(light: "#ffFDECEC")
         case .kids: wallpaperBackgrounds(light: "#ffdbfdfb")
-        case .school: wallpaperBackgrounds(light: "#ffE7F5FF")
+        case .school: wallpaperBackgrounds(light: "#ffEFF1F6")
         case .travel: wallpaperBackgrounds(light: "#fff9eeff")
         }
     }
@@ -82,10 +82,10 @@ public enum PresetWallpaper: CaseIterable {
             DefaultTheme.BLACK: "#ff16404B".colorFromReadableHex()
         ]
         case .school: [
-            DefaultTheme.LIGHT: "#ffCEEBFF".colorFromReadableHex(),
-            DefaultTheme.DARK: "#ff0F293B".colorFromReadableHex(),
-            DefaultTheme.SIMPLEX: "#ff112f43".colorFromReadableHex(),
-            DefaultTheme.BLACK: "#ff0F293B".colorFromReadableHex()
+            DefaultTheme.LIGHT: "#ffD9DDE8".colorFromReadableHex(),
+            DefaultTheme.DARK: "#ff1D2338".colorFromReadableHex(),
+            DefaultTheme.SIMPLEX: "#ff212A4B".colorFromReadableHex(),
+            DefaultTheme.BLACK: "#ff1D2338".colorFromReadableHex()
         ]
         case .travel: [
             DefaultTheme.LIGHT: "#ffeedbfe".colorFromReadableHex(),
@@ -204,26 +204,26 @@ public enum PresetWallpaper: CaseIterable {
         ]
         case .school: [
             DefaultTheme.LIGHT: ThemeColors.from(
-                sentMessage: "#ffeef9ff",
-                sentQuote: "#ffD6EDFA",
-                receivedMessage: "#ffF3F5F9",
-                receivedQuote: "#ffe4e8ee"
+                sentMessage: "#ffE7EAF4",
+                sentQuote: "#ffD4DAEB",
+                receivedMessage: "#ffF4F5F7",
+                receivedQuote: "#ffE5E7EB"
             ),
             DefaultTheme.DARK: ThemeColors.from(
-                sentMessage: "#ff172833",
-                sentQuote: "#ff1C3E4F",
+                sentMessage: "#ff1E2540",
+                sentQuote: "#ff2C3761",
                 receivedMessage: "#ff26282c",
                 receivedQuote: "#ff393c40"
             ),
             DefaultTheme.SIMPLEX: ThemeColors.from(
-                sentMessage: "#ff1A3C5D",
-                sentQuote: "#ff235b80",
+                sentMessage: "#ff27325A",
+                sentQuote: "#ff36447A",
                 receivedMessage: "#ff26282c",
                 receivedQuote: "#ff393c40"
             ),
             DefaultTheme.BLACK: ThemeColors.from(
-                sentMessage: "#ff1A3C5D",
-                sentQuote: "#ff235b80",
+                sentMessage: "#ff27325A",
+                sentQuote: "#ff36447A",
                 receivedMessage: "#ff1d1e22",
                 receivedQuote: "#ff292b2f"
             )
@@ -274,7 +274,7 @@ func wallpaperBackgrounds(light: String) -> [DefaultTheme : Color] {
     [
         DefaultTheme.LIGHT: light.colorFromReadableHex(),
         DefaultTheme.DARK: "#ff121212".colorFromReadableHex(),
-        DefaultTheme.SIMPLEX: "#ff111528".colorFromReadableHex(),
+        DefaultTheme.SIMPLEX: "#ff141A33".colorFromReadableHex(),
         DefaultTheme.BLACK: "#ff070707".colorFromReadableHex()
     ]
 }

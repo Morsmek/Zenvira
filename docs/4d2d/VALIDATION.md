@@ -5,17 +5,17 @@
 | What | Command |
 |---|---|
 | Core test suite | `cabal test simplex-chat-test --ghc-options=-O0`, needs `sqlite3` |
-| Profiles, invitation, messages, offline delivery, files, voice messages, calls | `scripts/zenvira/smoke-test.mjs`, see [Smoke test](#smoke-test) |
+| Profiles, invitation, messages, offline delivery, files, voice messages, calls | `scripts/4d2d/smoke-test.mjs`, see [Smoke test](#smoke-test) |
 | Calls that lose the connection | `packages/simplex-chat-webrtc`: `npm test` with `SIMPLEX_CHAT`, `SMP_SERVER` and `CHROME` set to the executables |
 | Android and desktop UI code | `./gradlew :common:desktopTest`, see [CI](../../scripts/ci/README.md#kotlin) |
-| Placeholders that are left | `scripts/zenvira/check-release.sh` |
+| Placeholders that are left | `scripts/4d2d/check-release.sh` |
 
 ### Smoke test
 
 It starts a message server and a file server on this computer, and two apps' cores that talk only via them. It needs Node.js 22, and Playwright with Chromium for the calls, which use the call page of the Android and desktop apps with a test camera and microphone.
 
 ```sh
-scripts/zenvira/smoke-test.mjs --cli <simplex-chat> --smp <smp-server> --xftp <xftp-server>
+scripts/4d2d/smoke-test.mjs --cli <simplex-chat> --smp <smp-server> --xftp <xftp-server>
 ```
 
 With `--peer-cli` the second core can be another version, e.g. upstream's, to test that they are compatible.
@@ -30,7 +30,7 @@ Run it before each release, with the servers in place and signed release builds.
 
 | # | Test | Expected |
 |---|---|---|
-| 1 | Install next to SimpleX Chat | both apps open, each with its own profiles; icon, name and splash screen are Zenvira's |
+| 1 | Install next to SimpleX Chat | both apps open, each with its own profiles; icon, name and splash screen are 4D2D's |
 | 2 | Create a profile | only a name is asked, no phone number or email |
 | 3 | A shows a one-time QR code, B scans it | connected on both within seconds |
 | 4 | Compare security codes in the contact info | the same on both |
@@ -44,7 +44,7 @@ Run it before each release, with the servers in place and signed release builds.
 | 12 | Call a locked phone | it rings, and can be answered from the lock screen |
 | 13 | Call with both on mobile data | connected via the TURN server |
 | 14 | During a call switch from Wi-Fi to mobile data | the call continues after a short interruption |
-| 15 | Open a one-time link in the browser of a phone | Zenvira opens, see [verified links](./SIGNING.md#verified-links) |
+| 15 | Open a one-time link in the browser of a phone | 4D2D opens, see [verified links](./SIGNING.md#verified-links) |
 | 16 | Connect to a user of SimpleX Chat, repeat 5, 10, 11 | works |
-| 17 | Settings, Help & support, About Zenvira | version, license, source code link and credits |
+| 17 | Settings, Help & support, About 4D2D | version, license, source code link and credits |
 | 18 | Link a phone to the desktop app | chats of the phone in the desktop app |

@@ -30,18 +30,18 @@ rm -rf $release_app_dir/AppDir 2>/dev/null
 mkdir -p $release_app_dir/AppDir/usr
 
 cd $release_app_dir/AppDir
-cp -r ../*envira*/{bin,lib} usr
-cp usr/lib/zenvira.png .
+cp -r ../4d2d/{bin,lib} usr
+cp usr/lib/4d2d.png .
 
 # For https://github.com/TheAssassin/AppImageLauncher to be able to show the icon
 mkdir -p usr/share/{icons,metainfo,applications}
-cp usr/lib/zenvira.png usr/share/icons
+cp usr/lib/4d2d.png usr/share/icons
 
-ln -s usr/bin/*envira* AppRun
-cp $multiplatform_dir/desktop/src/jvmMain/resources/distribute/*envira*.desktop com.zenvira.app.desktop
-sed -i 's|^Exec=[^ ]*|Exec=zenvira|' *envira*.desktop
-sed -i 's|Icon=.*|Icon=zenvira|g' *envira*.desktop
-cp *envira*.desktop usr/share/applications/
+ln -s usr/bin/4d2d AppRun
+cp $multiplatform_dir/desktop/src/jvmMain/resources/distribute/4D2D.desktop com.fourd2d.app.desktop
+sed -i 's|^Exec=[^ ]*|Exec=4d2d|' com.fourd2d.app.desktop
+sed -i 's|Icon=.*|Icon=4d2d|g' com.fourd2d.app.desktop
+cp com.fourd2d.app.desktop usr/share/applications/
 cp $multiplatform_dir/desktop/src/jvmMain/resources/distribute/*.appdata.xml usr/share/metainfo
 
 if [ ! -f ../appimagetool-${ARCH}.AppImage ]; then
@@ -59,13 +59,13 @@ export SOURCE_DATE_EPOCH=1704067200
 
 # Delete redundant jar file and modify cfg
 rm -f ./usr/lib/app/*skiko-awt-runtime-linux*
-sed -i -e '/skiko-awt-runtime-linux/d' ./usr/lib/app/zenvira.cfg
+sed -i -e '/skiko-awt-runtime-linux/d' ./usr/lib/app/4d2d.cfg
 
 # Set all files to fixed time
 find . -exec touch -d "@$SOURCE_DATE_EPOCH" {} +
 
 ../appimagetool-${ARCH}.AppImage --verbose --no-appstream --runtime-file ../runtime-${ARCH} .
-mv *envira*.AppImage ../../
+mv 4D2D*.AppImage ../../
 
 # Just a safeguard
-strip-nondeterminism ../../*envira*.AppImage
+strip-nondeterminism ../../4D2D*.AppImage

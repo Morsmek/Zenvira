@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>com.zenvira.app</id>
-  <launchable type="desktop-id">com.zenvira.app.desktop</launchable>
+  <id>com.fourd2d.app</id>
+  <launchable type="desktop-id">com.fourd2d.app.desktop</launchable>
   <metadata_license>FSFAP</metadata_license>
   <project_license>AGPL-3.0</project_license>
-  <name>Zenvira</name>
+  <name>4D2D</name>
   <summary>Private and secure open-source messenger</summary>
   <description>
     <p>End-to-end encrypted messages, files, audio and video calls, without phone numbers, emails or user IDs.</p>
     <p>You connect with people via a one-time link, a QR code or an address that you can delete at any time.</p>
-    <p>Zenvira is an independent modified version of SimpleX Chat, compatible with SimpleX network. It is not affiliated with SimpleX Chat Ltd.</p>
+    <p>4D2D is an independent modified version of SimpleX Chat, compatible with SimpleX network. It is not affiliated with SimpleX Chat Ltd.</p>
   </description>
   <url type="homepage">https://github.com/Morsmek/Zenvira</url>
   <url type="bugtracker">https://github.com/Morsmek/Zenvira/issues</url>

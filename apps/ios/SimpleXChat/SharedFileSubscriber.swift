@@ -55,11 +55,11 @@ public class SharedFileSubscriber<Message: Codable>: NSObject, NSFilePresenter {
     }
 }
 
-let appMessagesSharedFile = getGroupContainerDirectory().appendingPathComponent("com.zenvira.app.messages", isDirectory: false)
+let appMessagesSharedFile = getGroupContainerDirectory().appendingPathComponent("com.fourd2d.app.messages", isDirectory: false)
 
-let nseMessagesSharedFile = getGroupContainerDirectory().appendingPathComponent("com.zenvira.app.NSE.messages", isDirectory: false)
+let nseMessagesSharedFile = getGroupContainerDirectory().appendingPathComponent("com.fourd2d.app.NSE.messages", isDirectory: false)
 
-let seMessagesSharedFile = getGroupContainerDirectory().appendingPathComponent("com.zenvira.app.SE.messages", isDirectory: false)
+let seMessagesSharedFile = getGroupContainerDirectory().appendingPathComponent("com.fourd2d.app.SE.messages", isDirectory: false)
 
 public struct ProcessMessage<Message: Codable>: Codable {
     var createdAt: Date = Date.now

@@ -34,7 +34,7 @@ import Simplex.Chat.Controller
 import Simplex.Chat.Library.Commands
 import Simplex.Chat.Operators
 import Simplex.Chat.Operators.Presets (allPresetServers)
-import Simplex.Chat.Operators.Zenvira (presetOperatorZenvira, zenviraDomains, zenviraNtfServers)
+import Simplex.Chat.Operators.FourD2D (presetOperatorFourD2D, fourD2DDomains, fourD2DNtfServers)
 import Simplex.Chat.Options
 import Simplex.Chat.Options.DB
 import Simplex.Chat.Protocol
@@ -71,7 +71,7 @@ defaultChatConfig =
       chatVRange = supportedChatVRange,
       callVRange = supportedCallVRange,
       badgePublicKeys = M.mapKeys fromIntegral entitlementIssuerKeys,
-      badgeServiceAddress = Nothing, -- supporter badges are sold by the upstream project, they are not offered in Zenvira
+      badgeServiceAddress = Nothing, -- supporter badges are sold by the upstream project, they are not offered in 4D2D
       badgeCurrentTime = getCurrentTime,
       badgeRetryInterval = RetryInterval {initialInterval = 30_000000, increaseAfter = 0, maxInterval = 3600_000000},
       badgeConsecutiveRetries = 3,
@@ -82,18 +82,18 @@ defaultChatConfig =
       -- non-operator servers can be passed via options
       presetServers =
         PresetServers
-          { operators = [presetOperatorZenvira],
-            ntf = zenviraNtfServers,
+          { operators = [presetOperatorFourD2D],
+            ntf = fourD2DNtfServers,
             netCfg = defaultNetworkConfig
           },
       -- please note: if these servers are changed, this option needs to be split to two,
       -- to have a different set of servers on the receiving end and on the sending end.
       -- To preserve backward compatibility receiving end should update before the sending.
       --
-      -- Zenvira servers must NOT be added here: links on these servers are shortened without their key hashes,
-      -- so other apps on the network, that do not have Zenvira servers preset, would not be able to use them.
+      -- 4D2D servers must NOT be added here: links on these servers are shortened without their key hashes,
+      -- so other apps on the network, that do not have 4D2D servers preset, would not be able to use them.
       shortLinkPresetServers = allPresetServers,
-      presetDomains = zenviraDomains,
+      presetDomains = fourD2DDomains,
       tbqSize = 1024,
       maxChats = 5000,
       fileChunkSize = 15780, -- do not change

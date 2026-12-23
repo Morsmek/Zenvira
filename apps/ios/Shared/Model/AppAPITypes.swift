@@ -1770,7 +1770,7 @@ struct DBEncryptionConfig: Codable {
 }
 
 enum OperatorTag: String, Codable {
-    case zenvira = "zenvira"
+    case fourd2d = "fourd2d"
     case simplex = "simplex"
     case flux = "flux"
 }
@@ -1786,7 +1786,7 @@ struct ServerOperatorInfo {
 }
 
 let operatorsInfo: Dictionary<OperatorTag, ServerOperatorInfo> = [
-    .zenvira: ServerOperatorInfo(
+    .fourd2d: ServerOperatorInfo(
         description: [
             "The servers pass on encrypted messages and files, without user profile IDs of any kind."
         ],
@@ -1907,10 +1907,10 @@ struct ServerOperator: Identifiable, Equatable, Codable {
 
     static var sampleData1 = ServerOperator(
         operatorId: 1,
-        operatorTag: .zenvira,
-        tradeName: "Zenvira",
+        operatorTag: .fourd2d,
+        tradeName: "4D2D",
         legalName: nil,
-        serverDomains: ["zenvira.example"],
+        serverDomains: ["4d2d.example"],
         conditionsAcceptance: .accepted(acceptedAt: nil, autoAccepted: false),
         enabled: true,
         smpRoles: ServerRoles(storage: true, proxy: true, names: true),

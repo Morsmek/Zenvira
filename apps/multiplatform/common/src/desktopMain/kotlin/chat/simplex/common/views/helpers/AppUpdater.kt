@@ -237,7 +237,7 @@ fun checkForUpdate() {
                 }) {
                   Text(
                     generalGetString(MR.strings.app_check_for_updates_button_download).format(
-                      if (asset.name.length > 34) "…" + asset.name.substringAfter("zenvira-desktop-") else asset.name,
+                      if (asset.name.length > 34) "…" + asset.name.substringAfter("4d2d-desktop-") else asset.name,
                       formatBytes(asset.size)), Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = MaterialTheme.colors.primary
                   )
                 }
@@ -397,7 +397,7 @@ private fun chooseGitHubReleaseAssets(release: GitHubRelease): List<GitHubAsset>
     val arch = if (desktopPlatform == DesktopPlatform.LINUX_AARCH64) "aarch64" else "x86_64"
     release.assets.filter { asset ->
       val name = asset.name.lowercase()
-      name.startsWith("zenvira-desktop-") && name.endsWith("$arch.deb")
+      name.startsWith("4d2d-desktop-") && name.endsWith("$arch.deb")
     }
   } else {
     release.assets.filter { it.name == desktopPlatform.githubAssetName }
@@ -448,7 +448,7 @@ private suspend fun installAppUpdate(file: File) = withContext(Dispatchers.IO) {
     }
     desktopPlatform.isWindows() -> {
       // Launch the installer, then exit so our files are no longer locked. While the app runs it
-      // holds Zenvira.exe/JRE/DLLs open, which forces the MSI to defer replacement to a reboot and
+      // holds 4D2D.exe/JRE/DLLs open, which forces the MSI to defer replacement to a reboot and
       // corrupts the upgrade (the app then fails to launch). Array form passes the path as a single
       // argument so a space in the temp path does not break the command.
       Runtime.getRuntime().exec(arrayOf("msiexec", "/i", file.absolutePath))
@@ -456,14 +456,14 @@ private suspend fun installAppUpdate(file: File) = withContext(Dispatchers.IO) {
     }
     desktopPlatform.isMac() -> {
       // Default mount point if no other DMGs were mounted before
-      var volume = "/Volumes/Zenvira"
+      var volume = "/Volumes/4D2D"
       try {
         val process = Runtime.getRuntime().exec("hdiutil mount ${file.absolutePath}").onExit().join()
         val startedInstallation = process.exitValue() == 0
         val lines = process.inputReader().use { it.readLines() }
         // This is needed for situations when mount point has non-default path. 
-        // For example, when a user already had mounted Zenvira.dmg before and default mount point is not available.
-        // Mac will make volume like /Volumes/Zenvira 1
+        // For example, when a user already had mounted 4D2D.dmg before and default mount point is not available.
+        // Mac will make volume like /Volumes/4D2D 1
         val lastLine = lines.lastOrNull()?.substringAfterLast('\t')
         if (!startedInstallation || lastLine == null || !lastLine.lowercase().contains("/volumes/")) {
           Log.e(TAG, "Error starting installation: ${process.inputReader().use { it.readLines().joinToString("\n") }}${process.errorStream.use { String(it.readAllBytes()) }}")
@@ -472,8 +472,8 @@ private suspend fun installAppUpdate(file: File) = withContext(Dispatchers.IO) {
           return@withContext
         }
         volume = lastLine
-        File("/Applications/Zenvira.app").renameTo(File("/Applications/Zenvira-old.app"))
-        val process2 = Runtime.getRuntime().exec(arrayOf("cp", "-R", "${volume}/Zenvira.app", "/Applications")).onExit().join()
+        File("/Applications/4D2D.app").renameTo(File("/Applications/4D2D-old.app"))
+        val process2 = Runtime.getRuntime().exec(arrayOf("cp", "-R", "${volume}/4D2D.app", "/Applications")).onExit().join()
         val copiedSuccessfully = process2.exitValue() == 0
         if (!copiedSuccessfully) {
           Log.e(TAG, "Error copying the app: ${process2.inputReader().use { it.readLines().joinToString("\n") }}${process2.errorStream.use { String(it.readAllBytes()) }}")
@@ -490,10 +490,10 @@ private suspend fun installAppUpdate(file: File) = withContext(Dispatchers.IO) {
         try {
           Runtime.getRuntime().exec(arrayOf("hdiutil", "unmount", volume)).onExit().join()
         } finally {
-          if (!File("/Applications/Zenvira.app").exists()) {
-            File("/Applications/Zenvira-old.app").renameTo(File("/Applications/Zenvira.app"))
+          if (!File("/Applications/4D2D.app").exists()) {
+            File("/Applications/4D2D-old.app").renameTo(File("/Applications/4D2D.app"))
           } else {
-            Runtime.getRuntime().exec("rm -rf /Applications/Zenvira-old.app").onExit().join()
+            Runtime.getRuntime().exec("rm -rf /Applications/4D2D-old.app").onExit().join()
           }
         }
       }

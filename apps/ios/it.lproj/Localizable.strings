@@ -53,10 +53,10 @@
 "**e2e encrypted** video call" = "Videochiamata **crittografata e2e**";
 
 /* No comment provided by engineer. */
-"**More private**: check new messages every 20 minutes. Only device token is shared with our push server. It doesn't see how many contacts you have, or any message metadata." = "**Più privato**: controlla messaggi nuovi ogni 20 minuti. Viene condiviso il token del dispositivo con il server di Zenvira, ma non quanti contatti o messaggi hai.";
+"**More private**: check new messages every 20 minutes. Only device token is shared with our push server. It doesn't see how many contacts you have, or any message metadata." = "**Più privato**: controlla messaggi nuovi ogni 20 minuti. Viene condiviso il token del dispositivo con il server di 4D2D, ma non quanti contatti o messaggi hai.";
 
 /* No comment provided by engineer. */
-"**Most private**: do not use Zenvira push server. The app will check messages in background, when the system allows it, depending on how often you use the app." = "**Il più privato**: non usare il server di notifica di Zenvira, controlla i messaggi periodicamente in secondo piano (dipende da quanto spesso usi l'app).";
+"**Most private**: do not use 4D2D push server. The app will check messages in background, when the system allows it, depending on how often you use the app." = "**Il più privato**: non usare il server di notifica di 4D2D, controlla i messaggi periodicamente in secondo piano (dipende da quanto spesso usi l'app).";
 
 /* No comment provided by engineer. */
 "**Please note**: using the same database on two devices will break the decryption of messages from your connections, as a security protection." = "**Nota bene**: usare lo stesso database su due dispositivi bloccherà la decifrazione dei messaggi dalle tue connessioni, come misura di sicurezza.";
@@ -65,7 +65,7 @@
 "**Please note**: you will NOT be able to recover or change passphrase if you lose it." = "**Nota bene**: NON potrai recuperare o cambiare la password se la perdi.";
 
 /* No comment provided by engineer. */
-"**Recommended**: device token and end-to-end encrypted notifications are sent to Zenvira push server, but it does not see the message content, size or who it is from." = "**Consigliato**: vengono inviati il token del dispositivo e le notifiche al server di notifica di Zenvira, ma non il contenuto del messaggio,la sua dimensione o il suo mittente.";
+"**Recommended**: device token and end-to-end encrypted notifications are sent to 4D2D push server, but it does not see the message content, size or who it is from." = "**Consigliato**: vengono inviati il token del dispositivo e le notifiche al server di notifica di 4D2D, ma non il contenuto del messaggio,la sua dimensione o il suo mittente.";
 
 /* No comment provided by engineer. */
 "**Scan / Paste link**: to connect via a link you received." = "**Scansiona / Incolla link**: per connetterti tramite un link che hai ricevuto.";
@@ -349,7 +349,7 @@ channel relay bar */
 "`a + b`" = "\\`a + b`";
 
 /* email text */
-"<p>Hi!</p>\n<p><a href=\"%@\">Connect to me via Zenvira</a></p>" = "<p>Ciao!</p>\n<p><a href=\"%@\">Connettiti a me via Zenvira</a></p>";
+"<p>Hi!</p>\n<p><a href=\"%@\">Connect to me via 4D2D</a></p>" = "<p>Ciao!</p>\n<p><a href=\"%@\">Connettiti a me via 4D2D</a></p>";
 
 /* No comment provided by engineer. */
 "~strike~" = "\\~barrato~";
@@ -442,7 +442,7 @@ time interval */
 "About operators" = "Info sugli operatori";
 
 /* No comment provided by engineer. */
-"About Zenvira" = "Riguardo Zenvira";
+"About 4D2D" = "Riguardo 4D2D";
 
 /* No comment provided by engineer. */
 "above, then choose:" = "sopra, quindi scegli:";
@@ -521,7 +521,7 @@ swipe action */
 "Add" = "Aggiungi";
 
 /* No comment provided by engineer. */
-"Add address to your profile, so that your Zenvira contacts can share it with other people. Profile update will be sent to your Zenvira contacts." = "Aggiungi l'indirizzo al tuo profilo, in modo che i tuoi contatti di Zenvira possano condividerlo con altre persone. L'aggiornamento del profilo verrà inviato ai tuoi contatti di Zenvira.";
+"Add address to your profile, so that your 4D2D contacts can share it with other people. Profile update will be sent to your 4D2D contacts." = "Aggiungi l'indirizzo al tuo profilo, in modo che i tuoi contatti di 4D2D possano condividerlo con altre persone. L'aggiornamento del profilo verrà inviato ai tuoi contatti di 4D2D.";
 
 /* No comment provided by engineer. */
 "Add badge" = "Aggiungi distintivo";
@@ -761,7 +761,7 @@ swipe action */
 "Allow to send files and media." = "Consenti l'invio di file e contenuti multimediali.";
 
 /* No comment provided by engineer. */
-"Allow to send Zenvira links." = "Consenti di inviare link di Zenvira.";
+"Allow to send 4D2D links." = "Consenti di inviare link di 4D2D.";
 
 /* No comment provided by engineer. */
 "Allow to send voice messages." = "Permetti l'invio di messaggi vocali.";
@@ -1626,7 +1626,7 @@ server test step */
 "Connect to desktop" = "Connetti al desktop";
 
 /* No comment provided by engineer. */
-"connect to Zenvira developers." = "connettiti agli sviluppatori di Zenvira.";
+"connect to 4D2D developers." = "connettiti agli sviluppatori di 4D2D.";
 
 /* No comment provided by engineer. */
 "Connect to your friends faster." = "Connettiti più velocemente ai tuoi amici.";
@@ -1635,7 +1635,7 @@ server test step */
 "Connect to yourself?\nThis is your own one-time link!" = "Connettersi a te stesso?\nQuesto è il tuo link una tantum!";
 
 /* new chat sheet title */
-"Connect to yourself?\nThis is your own Zenvira address!" = "Connettersi a te stesso?\nQuesto è il tuo indirizzo Zenvira!";
+"Connect to yourself?\nThis is your own 4D2D address!" = "Connettersi a te stesso?\nQuesto è il tuo indirizzo 4D2D!";
 
 /* new chat sheet title */
 "Connect via contact address" = "Connettere via indirizzo del contatto";
@@ -1815,7 +1815,7 @@ server test step */
 "contact should accept…" = "il contatto deve accettare…";
 
 /* No comment provided by engineer. */
-"Contact Zenvira team" = "Contatta il team di Zenvira";
+"Contact 4D2D team" = "Contatta il team di 4D2D";
 
 /* No comment provided by engineer. */
 "Contact will be deleted - this cannot be undone!" = "Il contatto verrà eliminato - non è reversibile!";
@@ -1908,7 +1908,7 @@ server test step */
 "Create queue" = "Crea coda";
 
 /* No comment provided by engineer. */
-"Create Zenvira address" = "Crea indirizzo Zenvira";
+"Create 4D2D address" = "Crea indirizzo 4D2D";
 
 /* No comment provided by engineer. */
 "Create web preview." = "Crea un'anteprima web.";
@@ -2307,10 +2307,10 @@ alert button */
 "Device" = "Dispositivo";
 
 /* No comment provided by engineer. */
-"Device authentication is disabled. Turning off Zenvira Lock." = "L'autenticazione del dispositivo è disabilitata. Disattivazione di Zenvira Lock.";
+"Device authentication is disabled. Turning off 4D2D Lock." = "L'autenticazione del dispositivo è disabilitata. Disattivazione di 4D2D Lock.";
 
 /* No comment provided by engineer. */
-"Device authentication is not enabled. You can turn on Zenvira Lock via Settings, once you enable device authentication." = "L'autenticazione del dispositivo non è abilitata. Puoi attivare Zenvira Lock tramite le impostazioni, dopo aver abilitato l'autenticazione del dispositivo.";
+"Device authentication is not enabled. You can turn on 4D2D Lock via Settings, once you enable device authentication." = "L'autenticazione del dispositivo non è abilitata. Puoi attivare 4D2D Lock tramite le impostazioni, dopo aver abilitato l'autenticazione del dispositivo.";
 
 /* No comment provided by engineer. */
 "different migration in the app/database: %@ / %@" = "migrazione diversa nell'app/nel database: %@ / %@";
@@ -2349,7 +2349,7 @@ alert button */
 "Disable for all" = "Disattiva per tutti";
 
 /* authentication reason */
-"Disable Zenvira Lock" = "Disattiva Zenvira Lock";
+"Disable 4D2D Lock" = "Disattiva 4D2D Lock";
 
 /* No comment provided by engineer. */
 "disabled" = "disattivato";
@@ -2412,7 +2412,7 @@ alert button */
 "Do NOT use private routing." = "NON usare l'instradamento privato.";
 
 /* No comment provided by engineer. */
-"Do NOT use Zenvira for emergency calls." = "NON usare Zenvira per chiamate di emergenza.";
+"Do NOT use 4D2D for emergency calls." = "NON usare 4D2D per chiamate di emergenza.";
 
 /* No comment provided by engineer. */
 "Documents:" = "Documenti:";
@@ -2557,7 +2557,7 @@ chat item action */
 "Enable self-destruct passcode" = "Attiva il codice di autodistruzione";
 
 /* authentication reason */
-"Enable Zenvira Lock" = "Attiva Zenvira Lock";
+"Enable 4D2D Lock" = "Attiva 4D2D Lock";
 
 /* No comment provided by engineer. */
 "Enable TCP keep-alive" = "Attiva il keep-alive TCP";
@@ -3496,7 +3496,7 @@ servers warning */
 "How long?" = "Per quanto?";
 
 /* No comment provided by engineer. */
-"How Zenvira works" = "Come funziona Zenvira";
+"How 4D2D works" = "Come funziona 4D2D";
 
 /* No comment provided by engineer. */
 "How to" = "Come si fa";
@@ -3646,7 +3646,7 @@ servers warning */
 "Initial role" = "Ruolo iniziale";
 
 /* No comment provided by engineer. */
-"Install Zenvira for terminal" = "Installa Zenvira per terminale";
+"Install 4D2D for terminal" = "Installa 4D2D per terminale";
 
 /* No comment provided by engineer. */
 "Instant" = "Istantaneamente";
@@ -3931,7 +3931,7 @@ servers warning */
 "Less traffic on mobile networks." = "Meno traffico sulle reti mobili.";
 
 /* No comment provided by engineer. */
-"Let people connect to you via name registered with your Zenvira address." = "Consenti alle persone di collegarsi tramite il nome registrato con il tuo indirizzo Zenvira.";
+"Let people connect to you via name registered with your 4D2D address." = "Consenti alle persone di collegarsi tramite il nome registrato con il tuo indirizzo 4D2D.";
 
 /* No comment provided by engineer. */
 "Let people join via name registered with this channel link." = "Consenti alle persone di entrare attraverso il nome registrato con questo link del canale.";
@@ -3940,7 +3940,7 @@ servers warning */
 "Let someone connect to you" = "Lascia che qualcuno si connetta a te";
 
 /* email subject */
-"Let's talk in Zenvira" = "Parliamo in Zenvira";
+"Let's talk in 4D2D" = "Parliamo in 4D2D";
 
 /* No comment provided by engineer. */
 "Light" = "Chiaro";
@@ -4108,7 +4108,7 @@ servers warning */
 "Members can send files and media." = "I membri del gruppo possono inviare file e contenuti multimediali.";
 
 /* No comment provided by engineer. */
-"Members can send Zenvira links." = "I membri del gruppo possono inviare link di Zenvira.";
+"Members can send 4D2D links." = "I membri del gruppo possono inviare link di 4D2D.";
 
 /* No comment provided by engineer. */
 "Members can send voice messages." = "I membri del gruppo possono inviare messaggi vocali.";
@@ -5135,7 +5135,7 @@ alert button */
 
 /* alert message
 alert title */
-"Profile update will be sent to your Zenvira contacts." = "L'aggiornamento del profilo verrà inviato ai tuoi contatti di Zenvira.";
+"Profile update will be sent to your 4D2D contacts." = "L'aggiornamento del profilo verrà inviato ai tuoi contatti di 4D2D.";
 
 /* No comment provided by engineer. */
 "Prohibit audio/video calls." = "Proibisci le chiamate audio/video.";
@@ -5168,7 +5168,7 @@ alert title */
 "Prohibit sending files and media." = "Proibisci l'invio di file e contenuti multimediali.";
 
 /* No comment provided by engineer. */
-"Prohibit sending Zenvira links." = "Vieta l'invio di link di Zenvira.";
+"Prohibit sending 4D2D links." = "Vieta l'invio di link di 4D2D.";
 
 /* No comment provided by engineer. */
 "Prohibit sending voice messages." = "Proibisci l'invio di messaggi vocali.";
@@ -5844,7 +5844,7 @@ chat item action */
 "Search links" = "Cerca link";
 
 /* No comment provided by engineer. */
-"Search or paste Zenvira link" = "Cerca o incolla un link Zenvira";
+"Search or paste 4D2D link" = "Cerca o incolla un link 4D2D";
 
 /* No comment provided by engineer. */
 "Search videos" = "Cerca video";
@@ -5961,7 +5961,7 @@ chat item action */
 "Send request without message" = "Invia richiesta senza messaggio";
 
 /* No comment provided by engineer. */
-"Send the link via any messenger - it's secure. Ask to paste into Zenvira." = "Invia il link tramite qualsiasi messenger, è sicuro. Chiedi di incollarlo in Zenvira.";
+"Send the link via any messenger - it's secure. Ask to paste into 4D2D." = "Invia il link tramite qualsiasi messenger, è sicuro. Chiedi di incollarlo in 4D2D.";
 
 /* No comment provided by engineer. */
 "Send them from gallery or custom keyboards." = "Inviali dalla galleria o dalle tastiere personalizzate.";
@@ -6181,7 +6181,7 @@ chat item action */
 "Share address publicly" = "Condividi indirizzo pubblicamente";
 
 /* alert title */
-"Share address with Zenvira contacts?" = "Condividere l'indirizzo con i contatti di Zenvira?";
+"Share address with 4D2D contacts?" = "Condividere l'indirizzo con i contatti di 4D2D?";
 
 /* No comment provided by engineer. */
 "Share channel" = "Condividi canale";
@@ -6205,19 +6205,19 @@ chat item action */
 "Share relay address" = "Condividi l'indirizzo del relay";
 
 /* No comment provided by engineer. */
-"Share Zenvira address on social media." = "Condividi l'indirizzo Zenvira sui social media.";
+"Share 4D2D address on social media." = "Condividi l'indirizzo 4D2D sui social media.";
 
 /* No comment provided by engineer. */
 "Share this 1-time invite link" = "Condividi questo link di invito una tantum";
 
 /* No comment provided by engineer. */
-"Share to Zenvira" = "Condividi in Zenvira";
+"Share to 4D2D" = "Condividi in 4D2D";
 
 /* No comment provided by engineer. */
 "Share via chat" = "Condividi via chat";
 
 /* No comment provided by engineer. */
-"Share with Zenvira contacts" = "Condividi con i contatti di Zenvira";
+"Share with 4D2D contacts" = "Condividi con i contatti di 4D2D";
 
 /* No comment provided by engineer. */
 "Share your address" = "Condividi il tuo indirizzo";
@@ -6229,7 +6229,7 @@ chat item action */
 "Short link" = "Link breve";
 
 /* No comment provided by engineer. */
-"Short Zenvira address" = "Indirizzo breve di Zenvira";
+"Short 4D2D address" = "Indirizzo breve di 4D2D";
 
 /* No comment provided by engineer. */
 "Show → on messages sent via private routing." = "Mostra → nei messaggi inviati via instradamento privato.";
@@ -6287,25 +6287,25 @@ copied message info */
 "Signing proves you authored this message and can't be denied later." = "La firma dimostra che hai scritto questo messaggio e non può essere negato più tardi.";
 
 /* No comment provided by engineer. */
-"Zenvira" = "Zenvira";
+"4D2D" = "4D2D";
 
 /* No comment provided by engineer. */
-"Zenvira address" = "Indirizzo Zenvira";
+"4D2D address" = "Indirizzo 4D2D";
 
 /* No comment provided by engineer. */
-"Zenvira Address" = "Indirizzo Zenvira";
+"4D2D Address" = "Indirizzo 4D2D";
 
 /* No comment provided by engineer. */
-"Zenvira address and 1-time links are safe to share via any messenger." = "L'indirizzo Zenvira e i link una tantum sono sicuri da condividere tramite qualsiasi messenger.";
+"4D2D address and 1-time links are safe to share via any messenger." = "L'indirizzo 4D2D e i link una tantum sono sicuri da condividere tramite qualsiasi messenger.";
 
 /* No comment provided by engineer. */
-"Zenvira address or 1-time link?" = "Indirizzo Zenvira o link una tantum?";
+"4D2D address or 1-time link?" = "Indirizzo 4D2D o link una tantum?";
 
 /* alert title */
-"Zenvira address settings" = "Accetta automaticamente le impostazioni";
+"4D2D address settings" = "Accetta automaticamente le impostazioni";
 
 /* simplex link type */
-"Zenvira channel link" = "Link del canale Zenvira";
+"4D2D channel link" = "Link del canale 4D2D";
 
 /* No comment provided by engineer. */
 "SimpleX Chat and Flux made an agreement to include Flux-operated servers into the app." = "SimpleX Chat e Flux hanno concluso un accordo per includere server gestiti da Flux nell'app.";
@@ -6314,34 +6314,34 @@ copied message info */
 "SimpleX Chat security was audited by Trail of Bits." = "La sicurezza di SimpleX Chat è stata verificata da Trail of Bits.";
 
 /* simplex link type */
-"Zenvira contact address" = "Indirizzo di contatto Zenvira";
+"4D2D contact address" = "Indirizzo di contatto 4D2D";
 
 /* notification */
-"Zenvira encrypted message or connection event" = "Messaggio crittografato di Zenvira o evento di connessione";
+"4D2D encrypted message or connection event" = "Messaggio crittografato di 4D2D o evento di connessione";
 
 /* simplex link type */
-"Zenvira group link" = "Link gruppo Zenvira";
+"4D2D group link" = "Link gruppo 4D2D";
 
 /* chat feature */
-"Zenvira links" = "Link di Zenvira";
+"4D2D links" = "Link di 4D2D";
 
 /* No comment provided by engineer. */
-"Zenvira links are prohibited." = "I link di Zenvira sono vietati in questo gruppo.";
+"4D2D links are prohibited." = "I link di 4D2D sono vietati in questo gruppo.";
 
 /* No comment provided by engineer. */
-"Zenvira links not allowed" = "Link di Zenvira non consentiti";
+"4D2D links not allowed" = "Link di 4D2D non consentiti";
 
 /* No comment provided by engineer. */
-"Zenvira Lock" = "Zenvira Lock";
+"4D2D Lock" = "4D2D Lock";
 
 /* No comment provided by engineer. */
-"Zenvira Lock mode" = "Modalità di Zenvira Lock";
+"4D2D Lock mode" = "Modalità di 4D2D Lock";
 
 /* No comment provided by engineer. */
-"Zenvira Lock not enabled!" = "Zenvira Lock non attivato!";
+"4D2D Lock not enabled!" = "4D2D Lock non attivato!";
 
 /* No comment provided by engineer. */
-"Zenvira Lock turned on" = "Zenvira Lock attivato";
+"4D2D Lock turned on" = "4D2D Lock attivato";
 
 /* No comment provided by engineer. */
 "SimpleX name" = "Nome SimpleX";
@@ -6353,7 +6353,7 @@ copied message info */
 "SimpleX name not verified" = "Nome SimpleX non verificato";
 
 /* simplex link type */
-"Zenvira one-time invitation" = "Invito Zenvira una tantum";
+"4D2D one-time invitation" = "Invito 4D2D una tantum";
 
 /* No comment provided by engineer. */
 "SimpleX protocols reviewed by Trail of Bits." = "Protocolli di SimpleX esaminati da Trail of Bits.";
@@ -6365,7 +6365,7 @@ copied message info */
 "SimpleX public names (BETA)" = "Nomi pubblici SimpleX (BETA)";
 
 /* simplex link type */
-"Zenvira relay address" = "Indirizzo del relay Zenvira";
+"4D2D relay address" = "Indirizzo del relay 4D2D";
 
 /* No comment provided by engineer. */
 "Simplified incognito mode" = "Modalità incognito semplificata";
@@ -6477,7 +6477,7 @@ report reason */
 "Stop sharing address?" = "Smettere di condividere l'indirizzo?";
 
 /* authentication reason */
-"Stop Zenvira" = "Ferma Zenvira";
+"Stop 4D2D" = "Ferma 4D2D";
 
 /* No comment provided by engineer. */
 "Stopping chat" = "Arresto della chat";
@@ -6543,7 +6543,7 @@ report reason */
 "Subscribers can send files and media." = "Gli iscritti al canale possono inviare file e contenuti multimediali.";
 
 /* No comment provided by engineer. */
-"Subscribers can send Zenvira links." = "Gli iscritti al canale possono inviare link di Zenvira.";
+"Subscribers can send 4D2D links." = "Gli iscritti al canale possono inviare link di 4D2D.";
 
 /* No comment provided by engineer. */
 "Subscribers can send voice messages." = "Gli iscritti al canale possono inviare messaggi vocali.";
@@ -6695,7 +6695,7 @@ server test failure */
 "Tests failed!" = "Test falliti!";
 
 /* No comment provided by engineer. */
-"Thank you for installing Zenvira!" = "Grazie per aver installato Zenvira!";
+"Thank you for installing 4D2D!" = "Grazie per aver installato 4D2D!";
 
 /* No comment provided by engineer. */
 "Thanks to the users – [contribute via Weblate](https://github.com/simplex-chat/simplex-chat/tree/stable#help-translating-simplex-chat)!" = "Grazie agli utenti – [contribuite via Weblate](https://github.com/simplex-chat/simplex-chat/tree/stable#help-translating-simplex-chat)!";
@@ -6764,7 +6764,7 @@ server test failure */
 "The code you scanned is not a badge code." = "Il codice che hai scansionato non è un codice di distintivo.";
 
 /* No comment provided by engineer. */
-"The code you scanned is not a Zenvira link QR code." = "Il codice che hai scansionato non è un codice QR di link Zenvira.";
+"The code you scanned is not a 4D2D link QR code." = "Il codice che hai scansionato non è un codice QR di link 4D2D.";
 
 /* conn error description */
 "The connection reached the limit of undelivered messages" = "La connessione ha raggiunto il limite di messaggi non consegnati";
@@ -6863,7 +6863,7 @@ server test failure */
 "The store did not confirm this purchase." = "Lo store non ha confermato questo acquisto.";
 
 /* No comment provided by engineer. */
-"The text you pasted is not a Zenvira link." = "Il testo che hai incollato non è un link Zenvira.";
+"The text you pasted is not a 4D2D link." = "Il testo che hai incollato non è un link 4D2D.";
 
 /* No comment provided by engineer. */
 "The uploaded database archive will be permanently removed from the servers." = "L'archivio del database caricato verrà rimosso definitivamente dai server.";
@@ -7014,13 +7014,13 @@ alert subtitle */
 "To protect timezone, image/voice files use UTC." = "Per proteggere il fuso orario, i file immagine/vocali usano UTC.";
 
 /* No comment provided by engineer. */
-"To protect your information, turn on Zenvira Lock.\nYou will be prompted to complete authentication before this feature is enabled." = "Per proteggere le tue informazioni, attiva Zenvira Lock.\nTi verrà chiesto di completare l'autenticazione prima di attivare questa funzionalità.";
+"To protect your information, turn on 4D2D Lock.\nYou will be prompted to complete authentication before this feature is enabled." = "Per proteggere le tue informazioni, attiva 4D2D Lock.\nTi verrà chiesto di completare l'autenticazione prima di attivare questa funzionalità.";
 
 /* No comment provided by engineer. */
 "To protect your IP address, private routing uses your SMP servers to deliver messages." = "Per proteggere il tuo indirizzo IP, l'instradamento privato usa i tuoi server SMP per consegnare i messaggi.";
 
 /* No comment provided by engineer. */
-"To protect your privacy, Zenvira uses separate IDs for each of your contacts." = "Per proteggere la privacy, invece degli ID utente utilizzati da tutte le altre piattaforme, Zenvira ha identificatori per le code di messaggi, separati per ciascuno dei tuoi contatti.";
+"To protect your privacy, 4D2D uses separate IDs for each of your contacts." = "Per proteggere la privacy, invece degli ID utente utilizzati da tutte le altre piattaforme, 4D2D ha identificatori per le code di messaggi, separati per ciascuno dei tuoi contatti.";
 
 /* No comment provided by engineer. */
 "To prove to a contact or a server that you have a badge, the app generates a new proof that reveals only the badge type and the expiry date, rounded to a week." = "Per dimostrare a un contatto o a un server che hai un distintivo, l'app genera una nuova prova che rivela solo il tipo di distintivo e la data di scadenza, arrotondata alla settimana.";
@@ -7336,7 +7336,7 @@ alert title */
 "Use servers" = "Usa i server";
 
 /* No comment provided by engineer. */
-"Use Zenvira servers?" = "Usare i server di Zenvira?";
+"Use 4D2D servers?" = "Usare i server di 4D2D?";
 
 /* No comment provided by engineer. */
 "Use SOCKS proxy" = "Usa proxy SOCKS";
@@ -7369,7 +7369,7 @@ alert title */
 "Username" = "Nome utente";
 
 /* No comment provided by engineer. */
-"Using Zenvira servers." = "Utilizzo dei server Zenvira.";
+"Using 4D2D servers." = "Utilizzo dei server 4D2D.";
 
 /* No comment provided by engineer. */
 "v%@" = "v%@";
@@ -7570,7 +7570,7 @@ alert title */
 "When you share an incognito profile with somebody, this profile will be used for the groups they invite you to." = "Quando condividi un profilo in incognito con qualcuno, questo profilo verrà utilizzato per i gruppi a cui ti invitano.";
 
 /* No comment provided by engineer. */
-"Why Zenvira is built." = "Perché costruiamo Zenvira.";
+"Why 4D2D is built." = "Perché costruiamo 4D2D.";
 
 /* No comment provided by engineer. */
 "WiFi" = "WiFi";
@@ -7726,7 +7726,7 @@ alert title */
 "You can hide or mute a user profile - swipe it to the right." = "Puoi nascondere o silenziare un profilo utente - scorrilo verso destra.";
 
 /* No comment provided by engineer. */
-"You can make it visible to your Zenvira contacts via Settings." = "Puoi renderlo visibile ai tuoi contatti Zenvira nelle impostazioni.";
+"You can make it visible to your 4D2D contacts via Settings." = "Puoi renderlo visibile ai tuoi contatti 4D2D nelle impostazioni.";
 
 /* notification body */
 "You can now chat with %@" = "Ora puoi inviare messaggi a %@";
@@ -7759,7 +7759,7 @@ alert title */
 "You can support SimpleX later in Settings." = "Puoi sostenere SimpleX in seguito nelle Impostazioni.";
 
 /* No comment provided by engineer. */
-"You can turn on Zenvira Lock via Settings." = "Puoi attivare Zenvira Lock tramite le impostazioni.";
+"You can turn on 4D2D Lock via Settings." = "Puoi attivare 4D2D Lock tramite le impostazioni.";
 
 /* No comment provided by engineer. */
 "You can use markdown to format messages:" = "Puoi usare il markdown per formattare i messaggi:";
@@ -8005,7 +8005,7 @@ alert title */
 "Your profile is stored on your device and only shared with your contacts." = "Il profilo è condiviso solo con i tuoi contatti.";
 
 /* No comment provided by engineer. */
-"Your profile is stored on your device and shared only with your contacts. Zenvira servers cannot see your profile." = "Il tuo profilo è memorizzato sul tuo dispositivo e condiviso solo con i tuoi contatti. I server di Zenvira non possono vedere il tuo profilo.";
+"Your profile is stored on your device and shared only with your contacts. 4D2D servers cannot see your profile." = "Il tuo profilo è memorizzato sul tuo dispositivo e condiviso solo con i tuoi contatti. I server di 4D2D non possono vedere il tuo profilo.";
 
 /* alert message */
 "Your profile was changed. If you save it, the updated profile will be sent to all your contacts." = "Il tuo profilo è stato cambiato. Se lo salvi, il profilo aggiornato verrà inviato a tutti i tuoi contatti.";
@@ -8032,7 +8032,7 @@ alert title */
 "Your settings" = "Le tue impostazioni";
 
 /* No comment provided by engineer. */
-"Your Zenvira address" = "Il tuo indirizzo Zenvira";
+"Your 4D2D address" = "Il tuo indirizzo 4D2D";
 
 /* No comment provided by engineer. */
 "Your SimpleX name" = "Il tuo nome SimpleX";

@@ -80,7 +80,7 @@ struct SimpleXInfo: View {
                 Button {
                     showWhyBuilt = true
                 } label: {
-                    Label("Why Zenvira is built.", systemImage: "info.circle")
+                    Label("Why 4D2D is built.", systemImage: "info.circle")
                         .font(.headline)
                 }
             }

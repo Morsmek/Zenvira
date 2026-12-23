@@ -1424,7 +1424,7 @@ public enum GroupFeature: String, Decodable, Feature, Hashable {
         case .reactions: return NSLocalizedString("Message reactions", comment: "chat feature")
         case .voice: return NSLocalizedString("Voice messages", comment: "chat feature")
         case .files: return NSLocalizedString("Files and media", comment: "chat feature")
-        case .simplexLinks: return NSLocalizedString("Zenvira links", comment: "chat feature")
+        case .simplexLinks: return NSLocalizedString("4D2D links", comment: "chat feature")
         case .reports: return isChannel
             ? NSLocalizedString("Subscriber reports", comment: "chat feature")
             : NSLocalizedString("Member reports", comment: "chat feature")
@@ -1512,8 +1512,8 @@ public enum GroupFeature: String, Decodable, Feature, Hashable {
                 }
             case .simplexLinks:
                 switch enabled {
-                case .on: return "Allow to send Zenvira links."
-                case .off: return "Prohibit sending Zenvira links."
+                case .on: return "Allow to send 4D2D links."
+                case .off: return "Prohibit sending 4D2D links."
                 }
             case .reports:
                 switch enabled {
@@ -1591,9 +1591,9 @@ public enum GroupFeature: String, Decodable, Feature, Hashable {
             case .simplexLinks:
                 switch enabled {
                 case .on: return isChannel
-                    ? "Subscribers can send Zenvira links."
-                    : "Members can send Zenvira links."
-                case .off: return "Zenvira links are prohibited."
+                    ? "Subscribers can send 4D2D links."
+                    : "Members can send 4D2D links."
+                case .off: return "4D2D links are prohibited."
                 }
             case .reports:
                 switch enabled {
@@ -6018,11 +6018,11 @@ public enum SimplexLinkType: String, Decodable, Hashable {
 
     public var description: String {
         switch self {
-        case .contact: return NSLocalizedString("Zenvira contact address", comment: "simplex link type")
-        case .invitation: return NSLocalizedString("Zenvira one-time invitation", comment: "simplex link type")
-        case .group: return NSLocalizedString("Zenvira group link", comment: "simplex link type")
-        case .channel: return NSLocalizedString("Zenvira channel link", comment: "simplex link type")
-        case .relay: return NSLocalizedString("Zenvira relay address", comment: "simplex link type")
+        case .contact: return NSLocalizedString("4D2D contact address", comment: "simplex link type")
+        case .invitation: return NSLocalizedString("4D2D one-time invitation", comment: "simplex link type")
+        case .group: return NSLocalizedString("4D2D group link", comment: "simplex link type")
+        case .channel: return NSLocalizedString("4D2D channel link", comment: "simplex link type")
+        case .relay: return NSLocalizedString("4D2D relay address", comment: "simplex link type")
         }
     }
 }

@@ -53,10 +53,10 @@
 "**e2e encrypted** video call" = "**végpontok között titkosított** videóhívás";
 
 /* No comment provided by engineer. */
-"**More private**: check new messages every 20 minutes. Only device token is shared with our push server. It doesn't see how many contacts you have, or any message metadata." = "**Privátabb**: 20 percenként ellenőrzi az új üzeneteket. Az eszköztoken meg lesz osztva a Zenvira kiszolgálóval, de az nem, hogy hány partnere vagy üzenete van.";
+"**More private**: check new messages every 20 minutes. Only device token is shared with our push server. It doesn't see how many contacts you have, or any message metadata." = "**Privátabb**: 20 percenként ellenőrzi az új üzeneteket. Az eszköztoken meg lesz osztva a 4D2D kiszolgálóval, de az nem, hogy hány partnere vagy üzenete van.";
 
 /* No comment provided by engineer. */
-"**Most private**: do not use Zenvira push server. The app will check messages in background, when the system allows it, depending on how often you use the app." = "**A legprivátabb**: Az alkalmazás nem használja a Zenvira push-kiszolgálóját. Az alkalmazás a háttérben ellenőrzi az üzeneteket, amikor a rendszer ezt lehetővé teszi, attól függően, hogy Ön milyen gyakran használja az alkalmazást.";
+"**Most private**: do not use 4D2D push server. The app will check messages in background, when the system allows it, depending on how often you use the app." = "**A legprivátabb**: Az alkalmazás nem használja a 4D2D push-kiszolgálóját. Az alkalmazás a háttérben ellenőrzi az üzeneteket, amikor a rendszer ezt lehetővé teszi, attól függően, hogy Ön milyen gyakran használja az alkalmazást.";
 
 /* No comment provided by engineer. */
 "**Please note**: using the same database on two devices will break the decryption of messages from your connections, as a security protection." = "**Megjegyzés**: ha két eszközön is ugyanazt az adatbázist használja, akkor biztonsági védelemként megszakítja a partnereitől érkező üzenetek visszafejtését.";
@@ -65,7 +65,7 @@
 "**Please note**: you will NOT be able to recover or change passphrase if you lose it." = "**Megjegyzés**: NEM fogja tudni helyreállítani vagy módosítani a jelmondatot abban az esetben, ha elveszíti.";
 
 /* No comment provided by engineer. */
-"**Recommended**: device token and end-to-end encrypted notifications are sent to Zenvira push server, but it does not see the message content, size or who it is from." = "**Megjegyzés**: az eszköztoken és az értesítések el lesznek küldve a Zenvira értesítési kiszolgálóra, kivéve az üzenet tartalma, mérete vagy az, hogy kitől származik.";
+"**Recommended**: device token and end-to-end encrypted notifications are sent to 4D2D push server, but it does not see the message content, size or who it is from." = "**Megjegyzés**: az eszköztoken és az értesítések el lesznek küldve a 4D2D értesítési kiszolgálóra, kivéve az üzenet tartalma, mérete vagy az, hogy kitől származik.";
 
 /* No comment provided by engineer. */
 "**Scan / Paste link**: to connect via a link you received." = "**Hivatkozás beolvasása / beillesztése**: egy kapott hivatkozáson keresztüli kapcsolódáshoz.";
@@ -349,7 +349,7 @@ channel relay bar */
 "`a + b`" = "a + b";
 
 /* email text */
-"<p>Hi!</p>\n<p><a href=\"%@\">Connect to me via Zenvira</a></p>" = "<p>Üdvözlöm!</p>\n<p><a href=\"%@\">Csatlakozzon hozzám a Zenviraen keresztül</a></p>";
+"<p>Hi!</p>\n<p><a href=\"%@\">Connect to me via 4D2D</a></p>" = "<p>Üdvözlöm!</p>\n<p><a href=\"%@\">Csatlakozzon hozzám a 4D2Den keresztül</a></p>";
 
 /* No comment provided by engineer. */
 "~strike~" = "\\~áthúzott~";
@@ -442,7 +442,7 @@ time interval */
 "About operators" = "Az üzemeltetőkről";
 
 /* No comment provided by engineer. */
-"About Zenvira" = "A Zenvira névjegye";
+"About 4D2D" = "A 4D2D névjegye";
 
 /* No comment provided by engineer. */
 "above, then choose:" = "gombra fent, majd válassza ki:";
@@ -521,7 +521,7 @@ swipe action */
 "Add" = "Hozzáadás";
 
 /* No comment provided by engineer. */
-"Add address to your profile, so that your Zenvira contacts can share it with other people. Profile update will be sent to your Zenvira contacts." = "Cím hozzáadása a profilhoz, hogy a Zenvira partnerei megoszthassák másokkal. A profilfrissítés el lesz küldve a Zenvira partnerei számára.";
+"Add address to your profile, so that your 4D2D contacts can share it with other people. Profile update will be sent to your 4D2D contacts." = "Cím hozzáadása a profilhoz, hogy a 4D2D partnerei megoszthassák másokkal. A profilfrissítés el lesz küldve a 4D2D partnerei számára.";
 
 /* No comment provided by engineer. */
 "Add badge" = "Kitűző hozzáadása";
@@ -761,7 +761,7 @@ swipe action */
 "Allow to send files and media." = "A fájlok és a médiatartalmak küldése engedélyezve van.";
 
 /* No comment provided by engineer. */
-"Allow to send Zenvira links." = "A Zenvira-hivatkozások küldése engedélyezve van.";
+"Allow to send 4D2D links." = "A 4D2D-hivatkozások küldése engedélyezve van.";
 
 /* No comment provided by engineer. */
 "Allow to send voice messages." = "A hangüzenetek küldése engedélyezve van.";
@@ -1626,7 +1626,7 @@ server test step */
 "Connect to desktop" = "Társítás számítógéppel";
 
 /* No comment provided by engineer. */
-"connect to Zenvira developers." = "kapcsolódás a Zenvira fejlesztőkhöz.";
+"connect to 4D2D developers." = "kapcsolódás a 4D2D fejlesztőkhöz.";
 
 /* No comment provided by engineer. */
 "Connect to your friends faster." = "Kapcsolódjon gyorsabban a partnereihez.";
@@ -1635,7 +1635,7 @@ server test step */
 "Connect to yourself?\nThis is your own one-time link!" = "Kapcsolódik saját magához?\nEz a saját egyszer használható meghívója!";
 
 /* new chat sheet title */
-"Connect to yourself?\nThis is your own Zenvira address!" = "Kapcsolódik saját magához?\nEz a saját Zenvira-címe!";
+"Connect to yourself?\nThis is your own 4D2D address!" = "Kapcsolódik saját magához?\nEz a saját 4D2D-címe!";
 
 /* new chat sheet title */
 "Connect via contact address" = "Kapcsolódás a kapcsolattartási címen keresztül";
@@ -1815,7 +1815,7 @@ server test step */
 "contact should accept…" = "a partnernek el kell fogadnia…";
 
 /* No comment provided by engineer. */
-"Contact Zenvira team" = "Lépjen kapcsolatba a Zenvira csapatával";
+"Contact 4D2D team" = "Lépjen kapcsolatba a 4D2D csapatával";
 
 /* No comment provided by engineer. */
 "Contact will be deleted - this cannot be undone!" = "A partner törölve lesz – ez a művelet nem vonható vissza!";
@@ -1908,7 +1908,7 @@ server test step */
 "Create queue" = "Várólista létrehozása";
 
 /* No comment provided by engineer. */
-"Create Zenvira address" = "Zenvira-cím létrehozása";
+"Create 4D2D address" = "4D2D-cím létrehozása";
 
 /* No comment provided by engineer. */
 "Create web preview." = "Előnézet készítése a weboldalakhoz.";
@@ -2307,10 +2307,10 @@ alert button */
 "Device" = "Eszköz";
 
 /* No comment provided by engineer. */
-"Device authentication is disabled. Turning off Zenvira Lock." = "Az eszközön nincs beállítva a képernyőzár. A Zenvira-zár ki van kapcsolva.";
+"Device authentication is disabled. Turning off 4D2D Lock." = "Az eszközön nincs beállítva a képernyőzár. A 4D2D-zár ki van kapcsolva.";
 
 /* No comment provided by engineer. */
-"Device authentication is not enabled. You can turn on Zenvira Lock via Settings, once you enable device authentication." = "Az eszközön nincs beállítva a képernyőzár. A Zenvira-zár az „Adatvédelem és biztonság” menüben kapcsolható be, miután beállította a képernyőzárat az eszközén.";
+"Device authentication is not enabled. You can turn on 4D2D Lock via Settings, once you enable device authentication." = "Az eszközön nincs beállítva a képernyőzár. A 4D2D-zár az „Adatvédelem és biztonság” menüben kapcsolható be, miután beállította a képernyőzárat az eszközén.";
 
 /* No comment provided by engineer. */
 "different migration in the app/database: %@ / %@" = "különböző átköltöztetés az alkalmazásban/adatbázisban: %@ / %@";
@@ -2349,7 +2349,7 @@ alert button */
 "Disable for all" = "Letiltás";
 
 /* authentication reason */
-"Disable Zenvira Lock" = "Zenvira-zár kikapcsolása";
+"Disable 4D2D Lock" = "4D2D-zár kikapcsolása";
 
 /* No comment provided by engineer. */
 "disabled" = "letiltva";
@@ -2412,7 +2412,7 @@ alert button */
 "Do NOT use private routing." = "Privát útválasztás használatának elkerülése.";
 
 /* No comment provided by engineer. */
-"Do NOT use Zenvira for emergency calls." = "NE használja a Zenviraet segélyhívásokhoz.";
+"Do NOT use 4D2D for emergency calls." = "NE használja a 4D2Det segélyhívásokhoz.";
 
 /* No comment provided by engineer. */
 "Documents:" = "Dokumentumok:";
@@ -2557,7 +2557,7 @@ chat item action */
 "Enable self-destruct passcode" = "Önmegsemmisítő jelkód engedélyezése";
 
 /* authentication reason */
-"Enable Zenvira Lock" = "Zenvira-zár bekapcsolása";
+"Enable 4D2D Lock" = "4D2D-zár bekapcsolása";
 
 /* No comment provided by engineer. */
 "Enable TCP keep-alive" = "TCP életben tartása";
@@ -3496,7 +3496,7 @@ servers warning */
 "How long?" = "Mennyi ideig?";
 
 /* No comment provided by engineer. */
-"How Zenvira works" = "Hogyan működik a Zenvira";
+"How 4D2D works" = "Hogyan működik a 4D2D";
 
 /* No comment provided by engineer. */
 "How to" = "Útmutató";
@@ -3646,7 +3646,7 @@ servers warning */
 "Initial role" = "Kezdeti szerepkör";
 
 /* No comment provided by engineer. */
-"Install Zenvira for terminal" = "Zenvira telepítése a terminálhoz";
+"Install 4D2D for terminal" = "4D2D telepítése a terminálhoz";
 
 /* No comment provided by engineer. */
 "Instant" = "Azonnali";
@@ -3931,7 +3931,7 @@ servers warning */
 "Less traffic on mobile networks." = "Kevesebb adatforgalom a mobilhálózatokon.";
 
 /* No comment provided by engineer. */
-"Let people connect to you via name registered with your Zenvira address." = "Tegye lehetővé mások számára a kapcsolódást a saját Zenvira-címével regisztrált néven keresztül.";
+"Let people connect to you via name registered with your 4D2D address." = "Tegye lehetővé mások számára a kapcsolódást a saját 4D2D-címével regisztrált néven keresztül.";
 
 /* No comment provided by engineer. */
 "Let people join via name registered with this channel link." = "Tegye lehetővé mások számára a csatlakozást az ezzel a csatornahivatkozással regisztrált néven keresztül.";
@@ -3940,7 +3940,7 @@ servers warning */
 "Let someone connect to you" = "Legyen elérhető mások számára";
 
 /* email subject */
-"Let's talk in Zenvira" = "Beszélgessünk a Zenviraben";
+"Let's talk in 4D2D" = "Beszélgessünk a 4D2Dben";
 
 /* No comment provided by engineer. */
 "Light" = "Világos";
@@ -4108,7 +4108,7 @@ servers warning */
 "Members can send files and media." = "A tagok küldhetnek fájlokat és médiatartalmakat.";
 
 /* No comment provided by engineer. */
-"Members can send Zenvira links." = "A tagok küldhetnek Zenvira-hivatkozásokat.";
+"Members can send 4D2D links." = "A tagok küldhetnek 4D2D-hivatkozásokat.";
 
 /* No comment provided by engineer. */
 "Members can send voice messages." = "A tagok küldhetnek hangüzeneteket.";
@@ -5135,7 +5135,7 @@ alert button */
 
 /* alert message
 alert title */
-"Profile update will be sent to your Zenvira contacts." = "A profilfrissítés el lesz küldve a Zenvira partnerei számára.";
+"Profile update will be sent to your 4D2D contacts." = "A profilfrissítés el lesz küldve a 4D2D partnerei számára.";
 
 /* No comment provided by engineer. */
 "Prohibit audio/video calls." = "A hívások kezdeményezése le van tiltva.";
@@ -5168,7 +5168,7 @@ alert title */
 "Prohibit sending files and media." = "A fájlok és a médiatartalmak küldése le van tiltva.";
 
 /* No comment provided by engineer. */
-"Prohibit sending Zenvira links." = "A Zenvira-hivatkozások küldése le van tiltva.";
+"Prohibit sending 4D2D links." = "A 4D2D-hivatkozások küldése le van tiltva.";
 
 /* No comment provided by engineer. */
 "Prohibit sending voice messages." = "A hangüzenetek küldése le van tiltva.";
@@ -5844,7 +5844,7 @@ chat item action */
 "Search links" = "Hivatkozások keresése";
 
 /* No comment provided by engineer. */
-"Search or paste Zenvira link" = "Keressen vagy adjon meg egy Zenvira-hivatkozást";
+"Search or paste 4D2D link" = "Keressen vagy adjon meg egy 4D2D-hivatkozást";
 
 /* No comment provided by engineer. */
 "Search videos" = "Videók keresése";
@@ -5961,7 +5961,7 @@ chat item action */
 "Send request without message" = "Kérés küldése üzenet nélkül";
 
 /* No comment provided by engineer. */
-"Send the link via any messenger - it's secure. Ask to paste into Zenvira." = "Küldje el a hivatkozást bármilyen üzenetváltó alkalmazáson keresztül – ez egy biztonságos módszer – és kérje meg a partnerét, hogy illessze be a Zenvira alkalmazásba.";
+"Send the link via any messenger - it's secure. Ask to paste into 4D2D." = "Küldje el a hivatkozást bármilyen üzenetváltó alkalmazáson keresztül – ez egy biztonságos módszer – és kérje meg a partnerét, hogy illessze be a 4D2D alkalmazásba.";
 
 /* No comment provided by engineer. */
 "Send them from gallery or custom keyboards." = "Küldje el őket a galériából vagy az egyéni billentyűzetekről.";
@@ -6181,7 +6181,7 @@ chat item action */
 "Share address publicly" = "Cím nyilvános megosztása";
 
 /* alert title */
-"Share address with Zenvira contacts?" = "Megosztja a címet a Zenvira partnereivel?";
+"Share address with 4D2D contacts?" = "Megosztja a címet a 4D2D partnereivel?";
 
 /* No comment provided by engineer. */
 "Share channel" = "Csatorna megosztása";
@@ -6205,19 +6205,19 @@ chat item action */
 "Share relay address" = "Átjátszó címének megosztása";
 
 /* No comment provided by engineer. */
-"Share Zenvira address on social media." = "Zenvira-cím megosztása a közösségi médiában.";
+"Share 4D2D address on social media." = "4D2D-cím megosztása a közösségi médiában.";
 
 /* No comment provided by engineer. */
 "Share this 1-time invite link" = "Ennek az egyszer használható meghívónak a megosztása";
 
 /* No comment provided by engineer. */
-"Share to Zenvira" = "Megosztás a Zenviraben";
+"Share to 4D2D" = "Megosztás a 4D2Dben";
 
 /* No comment provided by engineer. */
 "Share via chat" = "Megosztás egy csevegésen keresztül";
 
 /* No comment provided by engineer. */
-"Share with Zenvira contacts" = "Megosztás a Zenvira partnerekkel";
+"Share with 4D2D contacts" = "Megosztás a 4D2D partnerekkel";
 
 /* No comment provided by engineer. */
 "Share your address" = "Saját cím megosztása";
@@ -6229,7 +6229,7 @@ chat item action */
 "Short link" = "Rövid hivatkozás";
 
 /* No comment provided by engineer. */
-"Short Zenvira address" = "Rövid Zenvira-cím";
+"Short 4D2D address" = "Rövid 4D2D-cím";
 
 /* No comment provided by engineer. */
 "Show → on messages sent via private routing." = "Egy „→” jel megjelenítése a privát útválasztáson keresztül küldött üzeneteknél.";
@@ -6287,25 +6287,25 @@ copied message info */
 "Signing proves you authored this message and can't be denied later." = "Az aláírás igazolja, hogy Ön írta ezt az üzenetet, és azt később már nem lehet letagadni.";
 
 /* No comment provided by engineer. */
-"Zenvira" = "Zenvira";
+"4D2D" = "4D2D";
 
 /* No comment provided by engineer. */
-"Zenvira address" = "Zenvira-cím";
+"4D2D address" = "4D2D-cím";
 
 /* No comment provided by engineer. */
-"Zenvira Address" = "Zenvira-cím";
+"4D2D Address" = "4D2D-cím";
 
 /* No comment provided by engineer. */
-"Zenvira address and 1-time links are safe to share via any messenger." = "A Zenvira-cím és az egyszer használható meghívó biztonságosan megosztható bármilyen üzenetváltó alkalmazáson keresztül.";
+"4D2D address and 1-time links are safe to share via any messenger." = "A 4D2D-cím és az egyszer használható meghívó biztonságosan megosztható bármilyen üzenetváltó alkalmazáson keresztül.";
 
 /* No comment provided by engineer. */
-"Zenvira address or 1-time link?" = "Zenvira-cím vagy egyszer használható meghívó?";
+"4D2D address or 1-time link?" = "4D2D-cím vagy egyszer használható meghívó?";
 
 /* alert title */
-"Zenvira address settings" = "Zenvira-címbeállítások";
+"4D2D address settings" = "4D2D-címbeállítások";
 
 /* simplex link type */
-"Zenvira channel link" = "Zenvira-csatornahivatkozás";
+"4D2D channel link" = "4D2D-csatornahivatkozás";
 
 /* No comment provided by engineer. */
 "SimpleX Chat and Flux made an agreement to include Flux-operated servers into the app." = "A SimpleX Chat és a Flux megállapodást kötött arról, hogy a Flux által üzemeltetett kiszolgálókat beépítik az alkalmazásba.";
@@ -6314,34 +6314,34 @@ copied message info */
 "SimpleX Chat security was audited by Trail of Bits." = "A SimpleX Chat biztonsága a Trail of Bits által lett auditálva.";
 
 /* simplex link type */
-"Zenvira contact address" = "Zenvira kapcsolattartási cím";
+"4D2D contact address" = "4D2D kapcsolattartási cím";
 
 /* notification */
-"Zenvira encrypted message or connection event" = "Zenvira titkosított üzenet vagy kapcsolati esemény";
+"4D2D encrypted message or connection event" = "4D2D titkosított üzenet vagy kapcsolati esemény";
 
 /* simplex link type */
-"Zenvira group link" = "Zenvira-csoporthivatkozás";
+"4D2D group link" = "4D2D-csoporthivatkozás";
 
 /* chat feature */
-"Zenvira links" = "Zenvira-hivatkozások";
+"4D2D links" = "4D2D-hivatkozások";
 
 /* No comment provided by engineer. */
-"Zenvira links are prohibited." = "A Zenvira-hivatkozások küldése le van tiltva.";
+"4D2D links are prohibited." = "A 4D2D-hivatkozások küldése le van tiltva.";
 
 /* No comment provided by engineer. */
-"Zenvira links not allowed" = "A Zenvira-hivatkozások küldése le van tiltva";
+"4D2D links not allowed" = "A 4D2D-hivatkozások küldése le van tiltva";
 
 /* No comment provided by engineer. */
-"Zenvira Lock" = "Zenvira-zár";
+"4D2D Lock" = "4D2D-zár";
 
 /* No comment provided by engineer. */
-"Zenvira Lock mode" = "Zárolási mód";
+"4D2D Lock mode" = "Zárolási mód";
 
 /* No comment provided by engineer. */
-"Zenvira Lock not enabled!" = "A Zenvira-zár nincs bekapcsolva!";
+"4D2D Lock not enabled!" = "A 4D2D-zár nincs bekapcsolva!";
 
 /* No comment provided by engineer. */
-"Zenvira Lock turned on" = "Zenvira-zár bekapcsolva";
+"4D2D Lock turned on" = "4D2D-zár bekapcsolva";
 
 /* No comment provided by engineer. */
 "SimpleX name" = "SimpleX-név";
@@ -6353,7 +6353,7 @@ copied message info */
 "SimpleX name not verified" = "Nincs ellenőrizve a SimpleX-név";
 
 /* simplex link type */
-"Zenvira one-time invitation" = "Egyszer használható Zenvira meghívó";
+"4D2D one-time invitation" = "Egyszer használható 4D2D meghívó";
 
 /* No comment provided by engineer. */
 "SimpleX protocols reviewed by Trail of Bits." = "A SimpleX protokollokat a Trail of Bits auditálta.";
@@ -6365,7 +6365,7 @@ copied message info */
 "SimpleX public names (BETA)" = "Nyilvános SimpleX-nevek (béta)";
 
 /* simplex link type */
-"Zenvira relay address" = "Zenvira-átjátszó címe";
+"4D2D relay address" = "4D2D-átjátszó címe";
 
 /* No comment provided by engineer. */
 "Simplified incognito mode" = "Egyszerűsített inkognitómód";
@@ -6477,7 +6477,7 @@ report reason */
 "Stop sharing address?" = "Megállítja a címmegosztást?";
 
 /* authentication reason */
-"Stop Zenvira" = "Zenvira megállítása";
+"Stop 4D2D" = "4D2D megállítása";
 
 /* No comment provided by engineer. */
 "Stopping chat" = "Csevegés megállítása folyamatban";
@@ -6543,7 +6543,7 @@ report reason */
 "Subscribers can send files and media." = "A feliratkozók küldhetnek fájlokat és médiatartalmakat.";
 
 /* No comment provided by engineer. */
-"Subscribers can send Zenvira links." = "A feliratkozók küldhetnek Zenvira-hivatkozásokat.";
+"Subscribers can send 4D2D links." = "A feliratkozók küldhetnek 4D2D-hivatkozásokat.";
 
 /* No comment provided by engineer. */
 "Subscribers can send voice messages." = "A feliratkozók küldhetnek hangüzeneteket.";
@@ -6695,7 +6695,7 @@ server test failure */
 "Tests failed!" = "Sikertelen tesztek!";
 
 /* No comment provided by engineer. */
-"Thank you for installing Zenvira!" = "Köszönjük, hogy telepítette a Zenviraet!";
+"Thank you for installing 4D2D!" = "Köszönjük, hogy telepítette a 4D2Det!";
 
 /* No comment provided by engineer. */
 "Thanks to the users – [contribute via Weblate](https://github.com/simplex-chat/simplex-chat/tree/stable#help-translating-simplex-chat)!" = "Köszönet a felhasználóknak [a Weblate-en való közreműködésért](https://github.com/simplex-chat/simplex-chat/tree/stable#help-translating-simplex-chat)!";
@@ -6764,7 +6764,7 @@ server test failure */
 "The code you scanned is not a badge code." = "A beolvasott kód nem egy kitűző kódja.";
 
 /* No comment provided by engineer. */
-"The code you scanned is not a Zenvira link QR code." = "A beolvasott QR-kód nem egy Zenvira-hivatkozás.";
+"The code you scanned is not a 4D2D link QR code." = "A beolvasott QR-kód nem egy 4D2D-hivatkozás.";
 
 /* conn error description */
 "The connection reached the limit of undelivered messages" = "A kapcsolat elérte a kézbesítetlen üzenetek korlátját";
@@ -6863,7 +6863,7 @@ server test failure */
 "The store did not confirm this purchase." = "Az áruház nem erősítette meg ezt a vásárlást.";
 
 /* No comment provided by engineer. */
-"The text you pasted is not a Zenvira link." = "A beillesztett szöveg nem egy Zenvira-hivatkozás.";
+"The text you pasted is not a 4D2D link." = "A beillesztett szöveg nem egy 4D2D-hivatkozás.";
 
 /* No comment provided by engineer. */
 "The uploaded database archive will be permanently removed from the servers." = "A feltöltött adatbázis-archívum véglegesen el lesz távolítva a kiszolgálókról.";
@@ -7014,13 +7014,13 @@ alert subtitle */
 "To protect timezone, image/voice files use UTC." = "Az időzóna védelmének érdekében a kép-/hangfájlok UTC-t használnak.";
 
 /* No comment provided by engineer. */
-"To protect your information, turn on Zenvira Lock.\nYou will be prompted to complete authentication before this feature is enabled." = "A biztonsága érdekében kapcsolja be a Zenvira-zár funkciót.\nA funkció bekapcsolása előtt a rendszer felszólítja a képernyőzár beállítására az eszközén.";
+"To protect your information, turn on 4D2D Lock.\nYou will be prompted to complete authentication before this feature is enabled." = "A biztonsága érdekében kapcsolja be a 4D2D-zár funkciót.\nA funkció bekapcsolása előtt a rendszer felszólítja a képernyőzár beállítására az eszközén.";
 
 /* No comment provided by engineer. */
 "To protect your IP address, private routing uses your SMP servers to deliver messages." = "Az IP-cím védelmének érdekében a privát útválasztás az SMP-kiszolgálókat használja az üzenetek kézbesítéséhez.";
 
 /* No comment provided by engineer. */
-"To protect your privacy, Zenvira uses separate IDs for each of your contacts." = "Adatainak védelme érdekében a Zenvira külön azonosítókat használ minden egyes kapcsolatához.";
+"To protect your privacy, 4D2D uses separate IDs for each of your contacts." = "Adatainak védelme érdekében a 4D2D külön azonosítókat használ minden egyes kapcsolatához.";
 
 /* No comment provided by engineer. */
 "To prove to a contact or a server that you have a badge, the app generates a new proof that reveals only the badge type and the expiry date, rounded to a week." = "Ahhoz, hogy egy partnernek vagy egy kiszolgálónak bizonyítsa, hogy van kitűzője, az alkalmazás egy új bizonyítékot hoz létre, amely csak a kitűző típusát és a hétre kerekített lejárati dátumot fedi fel.";
@@ -7336,7 +7336,7 @@ alert title */
 "Use servers" = "Kiszolgálók használata";
 
 /* No comment provided by engineer. */
-"Use Zenvira servers?" = "Zenvira kiszolgálók használata?";
+"Use 4D2D servers?" = "4D2D kiszolgálók használata?";
 
 /* No comment provided by engineer. */
 "Use SOCKS proxy" = "SOCKS proxy használata";
@@ -7369,7 +7369,7 @@ alert title */
 "Username" = "Felhasználónév";
 
 /* No comment provided by engineer. */
-"Using Zenvira servers." = "Zenvira kiszolgálók használatban.";
+"Using 4D2D servers." = "4D2D kiszolgálók használatban.";
 
 /* No comment provided by engineer. */
 "v%@" = "v%@";
@@ -7570,7 +7570,7 @@ alert title */
 "When you share an incognito profile with somebody, this profile will be used for the groups they invite you to." = "Ha egy inkognitóprofilt oszt meg valamelyik partnerével, a rendszer ezt az inkognitóprofilt fogja használni azokban a csoportokban, ahová az adott partnere meghívja Önt.";
 
 /* No comment provided by engineer. */
-"Why Zenvira is built." = "Miért jött létre a Zenvira.";
+"Why 4D2D is built." = "Miért jött létre a 4D2D.";
 
 /* No comment provided by engineer. */
 "WiFi" = "Wi-Fi";
@@ -7726,7 +7726,7 @@ alert title */
 "You can hide or mute a user profile - swipe it to the right." = "Elrejtheti vagy lenémíthatja a felhasználó -profiljait – csúsztassa jobbra a profilt.";
 
 /* No comment provided by engineer. */
-"You can make it visible to your Zenvira contacts via Settings." = "Láthatóvá teheti a Zenvirabeli partnerei számára a beállításokban.";
+"You can make it visible to your 4D2D contacts via Settings." = "Láthatóvá teheti a 4D2Dbeli partnerei számára a beállításokban.";
 
 /* notification body */
 "You can now chat with %@" = "Mostantól küldhet üzeneteket %@ számára";
@@ -7747,7 +7747,7 @@ alert title */
 "You can share a link or a QR code - anybody will be able to join the group. You won't lose members of the group if you later delete it." = "Megoszthat egy hivatkozást vagy QR-kódot – így bárki csatlakozhat a csoporthoz. Ha a csoporthivatkozást később törli, akkor nem fogja elveszíteni a csoport meglévő tagjait.";
 
 /* No comment provided by engineer. */
-"You can share this address with your contacts to let them connect with **%@**." = "Megoszthatja ezt a Zenvira-címet a partnereivel, hogy kapcsolatba léphessenek vele: **%@**.";
+"You can share this address with your contacts to let them connect with **%@**." = "Megoszthatja ezt a 4D2D-címet a partnereivel, hogy kapcsolatba léphessenek vele: **%@**.";
 
 /* No comment provided by engineer. */
 "You can start chat via app Settings / Database or by restarting the app" = "A csevegés elindítható az alkalmazás „Beállítások / Adatbázis” menüjében vagy az alkalmazás újraindításával";
@@ -7759,7 +7759,7 @@ alert title */
 "You can support SimpleX later in Settings." = "Később támogathatja a SimpleXet a beállításokban.";
 
 /* No comment provided by engineer. */
-"You can turn on Zenvira Lock via Settings." = "A Zenvira-zár az „Adatvédelem és biztonság” menüben kapcsolható be.";
+"You can turn on 4D2D Lock via Settings." = "A 4D2D-zár az „Adatvédelem és biztonság” menüben kapcsolható be.";
 
 /* No comment provided by engineer. */
 "You can use markdown to format messages:" = "Üzenetek formázása a szövegbe szúrt speciális karakterekkel:";
@@ -8005,7 +8005,7 @@ alert title */
 "Your profile is stored on your device and only shared with your contacts." = "A profilja az eszközén van tárolva és csak a partnereivel van megosztva.";
 
 /* No comment provided by engineer. */
-"Your profile is stored on your device and shared only with your contacts. Zenvira servers cannot see your profile." = "A profilja az eszközén van tárolva és csak a partnereivel van megosztva. A Zenvira kiszolgálók nem láthatják a profilját.";
+"Your profile is stored on your device and shared only with your contacts. 4D2D servers cannot see your profile." = "A profilja az eszközén van tárolva és csak a partnereivel van megosztva. A 4D2D kiszolgálók nem láthatják a profilját.";
 
 /* alert message */
 "Your profile was changed. If you save it, the updated profile will be sent to all your contacts." = "A profilja módosult. Ha menti, akkor a profilfrissítés el lesz küldve a partnerei számára.";
@@ -8032,7 +8032,7 @@ alert title */
 "Your settings" = "Beállítások";
 
 /* No comment provided by engineer. */
-"Your Zenvira address" = "Profil Zenvira-címe";
+"Your 4D2D address" = "Profil 4D2D-címe";
 
 /* No comment provided by engineer. */
 "Your SimpleX name" = "Saját SimpleX-név";

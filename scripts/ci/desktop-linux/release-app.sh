@@ -2,19 +2,19 @@
 
 # Downloads the released desktop app for this runner's Ubuntu at the branch's latest release tag, and unpacks it.
 # Usage: scripts/ci/desktop-linux/release-app.sh <dir>
-# The app is then in <dir>/app/opt/zenvira, laid out as release/main/app/zenvira of a branch build.
+# The app is then in <dir>/app/opt/4d2d, laid out as release/main/app/4d2d of a branch build.
 
 set -euo pipefail
 
 dir=$1
 tag=$(git describe --tags --abbrev=0 --match 'v*' --exclude '*-armv7a' --exclude '*-fdroid')
 . /etc/os-release
-asset=zenvira-desktop-ubuntu-${VERSION_ID/./_}-$(uname -m).deb
+asset=4d2d-desktop-ubuntu-${VERSION_ID/./_}-$(uname -m).deb
 echo "release $tag, asset $asset"
 
 mkdir -p "$dir"
 curl -fsSL -o "$dir/$asset" "https://github.com/Morsmek/Zenvira/releases/download/$tag/$asset"
 dpkg-deb -x "$dir/$asset" "$dir/app"
 rm "$dir/$asset"
-ls -la "$dir/app/opt/zenvira/bin"
-du -sh "$dir/app/opt/zenvira"
+ls -la "$dir/app/opt/4d2d/bin"
+du -sh "$dir/app/opt/4d2d"

@@ -1,6 +1,6 @@
 # Message relay. The images are those of the unmodified upstream server.
-# Based on scripts/docker/docker-compose-smp-complete.yml of simplexmq (AGPLv3). See docs/zenvira/SERVERS.md
-name: zenvira-smp
+# Based on scripts/docker/docker-compose-smp-complete.yml of simplexmq (AGPLv3). See docs/4d2d/SERVERS.md
+name: 4d2d-smp
 
 services:
   oneshot:

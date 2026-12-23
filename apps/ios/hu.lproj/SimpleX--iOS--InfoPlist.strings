@@ -1,18 +1,18 @@
 /* Bundle name */
-"CFBundleName" = "Zenvira";
+"CFBundleName" = "4D2D";
 
 /* Privacy - Camera Usage Description */
-"NSCameraUsageDescription" = "A Zenviranek hozzáférésre van szüksége a kamerához a QR-kódok beolvasásához, hogy kapcsolódhasson más felhasználókhoz és videohívásokhoz.";
+"NSCameraUsageDescription" = "A 4D2Dnek hozzáférésre van szüksége a kamerához a QR-kódok beolvasásához, hogy kapcsolódhasson más felhasználókhoz és videohívásokhoz.";
 
 /* Privacy - Face ID Usage Description */
-"NSFaceIDUsageDescription" = "A Zenvira Face ID-t használ a helyi hitelesítéshez";
+"NSFaceIDUsageDescription" = "A 4D2D Face ID-t használ a helyi hitelesítéshez";
 
 /* Privacy - Local Network Usage Description */
-"NSLocalNetworkUsageDescription" = "A Zenvira helyi hálózati hozzáférést használ, hogy lehetővé tegye a felhasználói csevegési profil használatát számítógépen keresztül ugyanazon a hálózaton.";
+"NSLocalNetworkUsageDescription" = "A 4D2D helyi hálózati hozzáférést használ, hogy lehetővé tegye a felhasználói csevegési profil használatát számítógépen keresztül ugyanazon a hálózaton.";
 
 /* Privacy - Microphone Usage Description */
-"NSMicrophoneUsageDescription" = "A Zenviranek hozzáférésre van szüksége a mikrofonhoz a hang- és videohívásokhoz, valamint hangüzenetek rögzítéséhez.";
+"NSMicrophoneUsageDescription" = "A 4D2Dnek hozzáférésre van szüksége a mikrofonhoz a hang- és videohívásokhoz, valamint hangüzenetek rögzítéséhez.";
 
 /* Privacy - Photo Library Additions Usage Description */
-"NSPhotoLibraryAddUsageDescription" = "A Zenviranek hozzáférésre van szüksége a galériához a rögzített és fogadott média mentéséhez";
+"NSPhotoLibraryAddUsageDescription" = "A 4D2Dnek hozzáférésre van szüksége a galériához a rögzített és fogadott média mentéséhez";
 

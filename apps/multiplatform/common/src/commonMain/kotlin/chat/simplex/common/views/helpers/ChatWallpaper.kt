@@ -171,35 +171,35 @@ enum class PresetWallpaper(
     )
   ),
   SCHOOL(MR.images.wallpaper_school, "school", 0.53f,
-    wallpaperBackgrounds(light = "#ffE7F5FF"),
+    wallpaperBackgrounds(light = "#ffEFF1F6"),
     tint = mapOf(
-      DefaultTheme.LIGHT to "#ffCEEBFF".colorFromReadableHex(),
-      DefaultTheme.DARK to "#ff0F293B".colorFromReadableHex(),
-      DefaultTheme.SIMPLEX to "#ff112f43".colorFromReadableHex(),
-      DefaultTheme.BLACK to "#ff0F293B".colorFromReadableHex()
+      DefaultTheme.LIGHT to "#ffD9DDE8".colorFromReadableHex(),
+      DefaultTheme.DARK to "#ff1D2338".colorFromReadableHex(),
+      DefaultTheme.SIMPLEX to "#ff212A4B".colorFromReadableHex(),
+      DefaultTheme.BLACK to "#ff1D2338".colorFromReadableHex()
     ),
     mapOf(
       DefaultTheme.LIGHT to ThemeColors(
-        sentMessage = "#ffeef9ff",
-        sentQuote = "#ffD6EDFA",
-        receivedMessage = "#ffF3F5F9",
-        receivedQuote = "#ffe4e8ee",
+        sentMessage = "#ffE7EAF4",
+        sentQuote = "#ffD4DAEB",
+        receivedMessage = "#ffF4F5F7",
+        receivedQuote = "#ffE5E7EB",
       ),
       DefaultTheme.DARK to ThemeColors(
-        sentMessage = "#ff172833",
-        sentQuote = "#ff1C3E4F",
+        sentMessage = "#ff1E2540",
+        sentQuote = "#ff2C3761",
         receivedMessage = "#ff26282c",
         receivedQuote = "#ff393c40",
       ),
       DefaultTheme.SIMPLEX to ThemeColors(
-        sentMessage = "#ff1A3C5D",
-        sentQuote = "#ff235b80",
+        sentMessage = "#ff27325A",
+        sentQuote = "#ff36447A",
         receivedMessage = "#ff26282c",
         receivedQuote = "#ff393c40",
       ),
       DefaultTheme.BLACK to ThemeColors(
-        sentMessage = "#ff1A3C5D",
-        sentQuote = "#ff235b80",
+        sentMessage = "#ff27325A",
+        sentQuote = "#ff36447A",
         receivedMessage = "#ff1d1e22",
         receivedQuote = "#ff292b2f",
       ),
@@ -257,7 +257,7 @@ fun wallpaperBackgrounds(light: String): Map<DefaultTheme, Color> =
   mapOf(
     DefaultTheme.LIGHT to light.colorFromReadableHex(),
     DefaultTheme.DARK to "#ff121212".colorFromReadableHex(),
-    DefaultTheme.SIMPLEX to "#ff111528".colorFromReadableHex(),
+    DefaultTheme.SIMPLEX to "#ff141A33".colorFromReadableHex(),
     DefaultTheme.BLACK to "#ff070707".colorFromReadableHex()
   )
 

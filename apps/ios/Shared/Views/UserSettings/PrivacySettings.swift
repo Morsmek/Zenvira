@@ -57,7 +57,7 @@ struct PrivacySettings: View {
                 Section(header: Text("Device").foregroundColor(theme.colors.secondary)) {
                     NavigationLink {
                         SimplexLockView(prefPerformLA: $prefPerformLA, currentLAMode: $currentLAMode)
-                            .navigationTitle("Zenvira Lock")
+                            .navigationTitle("4D2D Lock")
                             .modifier(ThemedBackground(grouped: true))
                     } label: {
                         if prefPerformLA {
@@ -478,7 +478,7 @@ struct PrivacySettings: View {
 
     private func simplexLockRow(_ value: LocalizedStringKey) -> some View {
         HStack {
-            Text("Zenvira Lock")
+            Text("4D2D Lock")
             Spacer()
             Text(value)
         }
@@ -584,7 +584,7 @@ struct SimplexLockView: View {
                 }
 
                 if performLA {
-                    Section("Share to Zenvira") {
+                    Section("Share to 4D2D") {
                         Toggle("Allow sharing", isOn: $allowShareExtension)
                     }
                 }
@@ -759,7 +759,7 @@ struct SimplexLockView: View {
                 switch laMode {
                 case .system:
                     updateLAMode()
-                    authenticate(reason: NSLocalizedString("Enable Zenvira Lock", comment: "authentication reason")) { laResult in
+                    authenticate(reason: NSLocalizedString("Enable 4D2D Lock", comment: "authentication reason")) { laResult in
                         switch laResult {
                         case .success:
                             _ = kcAppPassword.remove()
@@ -821,7 +821,7 @@ struct SimplexLockView: View {
 
     private func enableLA() {
         resetLA()
-        authenticate(reason: NSLocalizedString("Enable Zenvira Lock", comment: "authentication reason")) { laResult in
+        authenticate(reason: NSLocalizedString("Enable 4D2D Lock", comment: "authentication reason")) { laResult in
             switch laResult {
             case .success:
                 m.contentViewAccessAuthenticated = true
@@ -844,7 +844,7 @@ struct SimplexLockView: View {
     }
 
     private func disableLA() {
-        authenticate(reason: NSLocalizedString("Disable Zenvira Lock", comment: "authentication reason")) { laResult in
+        authenticate(reason: NSLocalizedString("Disable 4D2D Lock", comment: "authentication reason")) { laResult in
             switch (laResult) {
             case .success:
                 prefPerformLA = false

@@ -1,4 +1,4 @@
-<p><strong>Zenvira</strong> is a private messenger that does not ask for your phone number or email, and has no user IDs.</p>
+<p><strong>4D2D</strong> is a private messenger that does not ask for your phone number or email, and has no user IDs.</p>
 <ul>
   <li>End-to-end encrypted messages, images, files and voice messages.</li>
   <li>End-to-end encrypted audio and video calls.</li>
@@ -7,5 +7,5 @@
   <li>Your profile, contacts and messages are stored only on your device, in an encrypted database.</li>
   <li>Use the preset servers or your own.</li>
 </ul>
-<p>Zenvira is free software under the AGPLv3 license, based on the source code of SimpleX Chat. It uses the same open protocols, so you can message people who use SimpleX Chat. Zenvira is an independent project, not affiliated with or endorsed by SimpleX Chat Ltd.</p>
+<p>4D2D is free software under the AGPLv3 license, based on the source code of SimpleX Chat. It uses the same open protocols, so you can message people who use SimpleX Chat. 4D2D is an independent project, not affiliated with or endorsed by SimpleX Chat Ltd.</p>
 <p>Source code and issues: <a href="https://github.com/Morsmek/Zenvira">github.com/Morsmek/Zenvira</a></p>

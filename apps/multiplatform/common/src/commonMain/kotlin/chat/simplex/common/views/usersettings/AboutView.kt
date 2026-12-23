@@ -25,12 +25,12 @@ import dev.icerock.moko.resources.compose.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 
 // Legal notices required by AGPLv3 (sections 0 and 5) and credits. The notices are not translated, the terms are in LICENSE.
-private const val COPYRIGHT_NOTICE = "Zenvira is a modified version of SimpleX Chat v7.1.10.\n\n" +
+private const val COPYRIGHT_NOTICE = "4D2D is a modified version of SimpleX Chat v7.1.10.\n\n" +
     "SimpleX Chat: Copyright (C) 2020-2026 SimpleX Chat Ltd and SimpleX Chat contributors.\n" +
-    "Zenvira changes: Copyright (C) 2026 Zenvira contributors."
+    "4D2D changes: Copyright (C) 2026 4D2D contributors."
 private const val LICENSE_NOTICE = "This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License version 3. " +
     "It is distributed WITHOUT ANY WARRANTY; without even the implied warranty of merchantability or fitness for a particular purpose. See the license for more details."
-private const val AFFILIATION_NOTICE = "Compatible with SimpleX network. Zenvira is an independent project: it is not made, endorsed or supported by SimpleX Chat Ltd. " +
+private const val AFFILIATION_NOTICE = "Compatible with SimpleX network. 4D2D is an independent project: it is not made, endorsed or supported by SimpleX Chat Ltd. " +
     "SimpleX and SimpleX Chat are trademarks of SimpleX Chat Ltd."
 
 @Composable

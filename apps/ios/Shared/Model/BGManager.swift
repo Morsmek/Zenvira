@@ -11,7 +11,7 @@ import Foundation
 import BackgroundTasks
 import SimpleXChat
 
-private let receiveTaskId = "com.zenvira.app.receive"
+private let receiveTaskId = "com.fourd2d.app.receive"
 
 // TCP timeout + 2 sec
 private let waitForMessages: TimeInterval = 6

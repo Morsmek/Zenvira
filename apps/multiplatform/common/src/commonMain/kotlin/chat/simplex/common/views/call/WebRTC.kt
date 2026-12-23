@@ -216,8 +216,8 @@ data class ConnectionState(
 )
 
 // the servers are expected in this format:
-// stuns:turn.zenvira.example:443?transport=tcp
-// turns:user:credential@turn.zenvira.example:443?transport=tcp
+// stuns:turn.4d2d.example:443?transport=tcp
+// turns:user:credential@turn.4d2d.example:443?transport=tcp
 fun parseRTCIceServer(str: String): RTCIceServer? {
   var s = replaceScheme(str, "stun:")
   s = replaceScheme(s, "stuns:")

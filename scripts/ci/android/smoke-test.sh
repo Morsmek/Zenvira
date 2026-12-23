@@ -24,9 +24,9 @@ case "$cases" in
     exit 1
     ;;
 esac
-package=com.zenvira.app
+package=com.fourd2d.app
 local_chat="seeded notes"
-search_field="Search or paste Zenvira link"
+search_field="Search or paste 4D2D link"
 ui=$(dirname "$0")/ui
 fixtures=$(dirname "$0")/../../../tests/fixtures
 checks=$UI_OUT/checks.txt

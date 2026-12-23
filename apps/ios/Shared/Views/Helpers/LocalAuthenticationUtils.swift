@@ -82,15 +82,15 @@ func systemAuthenticate(_ reason: String, _ completed: @escaping (LAResult) -> V
 
 func laTurnedOnAlert() -> Alert {
     mkAlert(
-        title: "Zenvira Lock turned on",
+        title: "4D2D Lock turned on",
         message: "You will be required to authenticate when you start or resume the app after 30 seconds in background."
     )
 }
 
 func laPasscodeNotSetAlert() -> Alert {
     mkAlert(
-        title: "Zenvira Lock not enabled!",
-        message: "You can turn on Zenvira Lock via Settings."
+        title: "4D2D Lock not enabled!",
+        message: "You can turn on 4D2D Lock via Settings."
     )
 }
 
@@ -104,14 +104,14 @@ func laFailedAlert() -> Alert {
 func laUnavailableInstructionAlert() -> Alert {
     mkAlert(
         title: "Authentication unavailable",
-        message: "Device authentication is not enabled. You can turn on Zenvira Lock via Settings, once you enable device authentication."
+        message: "Device authentication is not enabled. You can turn on 4D2D Lock via Settings, once you enable device authentication."
     )
 }
 
 func laUnavailableTurningOffAlert() -> Alert {
     mkAlert(
         title: "Authentication unavailable",
-        message: "Device authentication is disabled. Turning off Zenvira Lock."
+        message: "Device authentication is disabled. Turning off 4D2D Lock."
     )
 }
 

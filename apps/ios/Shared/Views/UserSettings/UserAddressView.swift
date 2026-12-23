@@ -136,8 +136,8 @@ struct UserAddressView: View {
                 )
             case .shareOnCreate:
                 return Alert(
-                    title: Text("Share address with Zenvira contacts?"),
-                    message: Text("Add address to your profile, so that your Zenvira contacts can share it with other people. Profile update will be sent to your Zenvira contacts."),
+                    title: Text("Share address with 4D2D contacts?"),
+                    message: Text("Add address to your profile, so that your 4D2D contacts can share it with other people. Profile update will be sent to your 4D2D contacts."),
                     primaryButton: .default(Text("Share")) {
                         setProfileAddress($progressIndicator, true) { shareViaProfile = false }
                         shareViaProfile = true
@@ -198,10 +198,10 @@ struct UserAddressView: View {
                 let simplexName = if let d = chatModel.currentUser?.profile.contactDomain?.domain { "@\(d)" } else { "" }
                 SetSimplexDomainView(
                     title: "Your SimpleX name",
-                    footer: "Let people connect to you via name registered with your Zenvira address.",
+                    footer: "Let people connect to you via name registered with your 4D2D address.",
                     prompt: "@yourname.simplex",
                     simplexName: simplexName,
-                    broadcastWarning: NSLocalizedString("Profile update will be sent to your Zenvira contacts.", comment: "alert title"),
+                    broadcastWarning: NSLocalizedString("Profile update will be sent to your 4D2D contacts.", comment: "alert title"),
                     save: { simplexDomain in
                         do {
                             let u = try await apiSetUserDomain(simplexDomain)
@@ -296,7 +296,7 @@ struct UserAddressView: View {
         Button {
             createAddress()
         } label: {
-            Label("Create Zenvira address", systemImage: "qrcode")
+            Label("Create 4D2D address", systemImage: "qrcode")
         }
     }
 
@@ -454,7 +454,7 @@ struct UserAddressView: View {
                 .navigationBarTitleDisplayMode(.inline)
         } label: {
             settingsRow("info.circle", color: theme.colors.secondary) {
-                Text("Zenvira address or 1-time link?")
+                Text("4D2D address or 1-time link?")
             }
         }
     }
@@ -651,7 +651,7 @@ struct UserAddressSettingsView: View {
                     .onDisappear {
                         if savedSettings != settings {
                             showAlert(
-                                title: NSLocalizedString("Zenvira address settings", comment: "alert title"),
+                                title: NSLocalizedString("4D2D address settings", comment: "alert title"),
                                 message: NSLocalizedString("Settings were changed.", comment: "alert message"),
                                 buttonTitle: NSLocalizedString("Save", comment: "alert button"),
                                 buttonAction: { saveAddressSettings(settings, $savedSettings) },
@@ -694,15 +694,15 @@ struct UserAddressSettingsView: View {
 
     private func shareWithContactsButton() -> some View {
         settingsRow("person", color: theme.colors.secondary) {
-            Toggle("Share with Zenvira contacts", isOn: $shareViaProfile)
+            Toggle("Share with 4D2D contacts", isOn: $shareViaProfile)
                 .onChange(of: shareViaProfile) { on in
                     if ignoreShareViaProfileChange {
                         ignoreShareViaProfileChange = false
                     } else {
                         if on {
                             showAlert(
-                                NSLocalizedString("Share address with Zenvira contacts?", comment: "alert title"),
-                                message: NSLocalizedString("Profile update will be sent to your Zenvira contacts.", comment: "alert message"),
+                                NSLocalizedString("Share address with 4D2D contacts?", comment: "alert title"),
+                                message: NSLocalizedString("Profile update will be sent to your 4D2D contacts.", comment: "alert message"),
                                 actions: {[
                                     UIAlertAction(
                                         title: NSLocalizedString("Cancel", comment: "alert action"),
@@ -727,7 +727,7 @@ struct UserAddressSettingsView: View {
                         } else {
                             showAlert(
                                 NSLocalizedString("Stop sharing address?", comment: "alert title"),
-                                message: NSLocalizedString("Profile update will be sent to your Zenvira contacts.", comment: "alert message"),
+                                message: NSLocalizedString("Profile update will be sent to your 4D2D contacts.", comment: "alert message"),
                                 actions: {[
                                     UIAlertAction(
                                         title: NSLocalizedString("Cancel", comment: "alert action"),

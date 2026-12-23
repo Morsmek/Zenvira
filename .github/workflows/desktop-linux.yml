@@ -252,7 +252,7 @@ jobs:
         working-directory: apps/multiplatform
         run: |
           ./gradlew --no-daemon --console=plain -Psimplex.assets.dir=../../assets -Pkotlin.daemon.jvmargs=-Xmx4g :desktop:createDistributable
-          app=release/main/app/zenvira
+          app=release/main/app/4d2d
           ls -la "$app/bin" "$app/lib/app/resources"
           du -sh "$app"
           LD_LIBRARY_PATH="$app/lib/app/resources" ldd "$app/lib/app/resources/libapp-lib.so"
@@ -260,7 +260,7 @@ jobs:
       # a tarball keeps the app's file modes, which an artifact drops
       - name: Pack app
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: tar -czf "$RUNNER_TEMP/desktop-app.tar.gz" -C apps/multiplatform/release/main/app zenvira
+        run: tar -czf "$RUNNER_TEMP/desktop-app.tar.gz" -C apps/multiplatform/release/main/app 4d2d
 
       - name: Upload app
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
@@ -296,7 +296,7 @@ jobs:
             export NAMES_SERVER=$(cat "$RUNNER_TEMP/backend/names-server")
             cases=backend
           fi
-          scripts/ci/desktop-linux/smoke-test.sh apps/multiplatform/release/main/app/zenvira "$RUNNER_TEMP/smoke-test" ${cases:-}
+          scripts/ci/desktop-linux/smoke-test.sh apps/multiplatform/release/main/app/4d2d "$RUNNER_TEMP/smoke-test" ${cases:-}
 
       - name: Stop test backend
         if: ${{ !cancelled() && steps.backend.outcome != 'skipped' }}
@@ -408,7 +408,7 @@ jobs:
           sudo chmod +x /usr/local/bin/ui
 
       - name: Start the app
-        run: scripts/ci/desktop-linux/smoke-test.sh "$RUNNER_TEMP/app/zenvira" "$RUNNER_TEMP/claude-test/screens" start
+        run: scripts/ci/desktop-linux/smoke-test.sh "$RUNNER_TEMP/app/4d2d" "$RUNNER_TEMP/claude-test/screens" start
 
       - name: Add test images
         run: |
@@ -480,7 +480,7 @@ jobs:
           dpkg-query -W xvfb xdotool openbox imagemagick tesseract-ocr
 
       - name: Run smoke test
-        run: scripts/ci/desktop-linux/smoke-test.sh "$RUNNER_TEMP/release/app/opt/zenvira" "$RUNNER_TEMP/smoke-test" onboarding
+        run: scripts/ci/desktop-linux/smoke-test.sh "$RUNNER_TEMP/release/app/opt/4d2d" "$RUNNER_TEMP/smoke-test" onboarding
 
       - name: Upload smoke test results
         if: ${{ !cancelled() }}

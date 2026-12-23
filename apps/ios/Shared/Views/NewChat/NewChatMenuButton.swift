@@ -352,7 +352,7 @@ struct ContactsListSearchBar: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: 16, height: 16)
-                TextField("Search or paste Zenvira link", text: $searchText)
+                TextField("Search or paste 4D2D link", text: $searchText)
                     .foregroundColor(searchShowingSimplexLink ? theme.colors.secondary : theme.colors.onBackground)
                     .disabled(searchShowingSimplexLink)
                     .focused($searchFocussed)

@@ -1,15 +1,15 @@
 /* Bundle name */
-"CFBundleName" = "Zenvira";
+"CFBundleName" = "4D2D";
 
 /* Privacy - Camera Usage Description */
-"NSCameraUsageDescription" = "Zenvira tarvitsee pääsyn kameraan, jotta se voi skannata QR-koodeja muodostaakseen yhteyden muihin käyttäjiin ja videopuheluita varten.";
+"NSCameraUsageDescription" = "4D2D tarvitsee pääsyn kameraan, jotta se voi skannata QR-koodeja muodostaakseen yhteyden muihin käyttäjiin ja videopuheluita varten.";
 
 /* Privacy - Face ID Usage Description */
-"NSFaceIDUsageDescription" = "Zenvira käyttää Face ID:tä paikalliseen todennukseen";
+"NSFaceIDUsageDescription" = "4D2D käyttää Face ID:tä paikalliseen todennukseen";
 
 /* Privacy - Microphone Usage Description */
-"NSMicrophoneUsageDescription" = "Zenvira tarvitsee mikrofonia ääni- ja videopuheluita ja ääniviestien tallentamista varten.";
+"NSMicrophoneUsageDescription" = "4D2D tarvitsee mikrofonia ääni- ja videopuheluita ja ääniviestien tallentamista varten.";
 
 /* Privacy - Photo Library Additions Usage Description */
-"NSPhotoLibraryAddUsageDescription" = "Zenvira tarvitsee pääsyn valokuvakirjastoon kuvattujen ja vastaanotettujen medioiden tallentamista varten";
+"NSPhotoLibraryAddUsageDescription" = "4D2D tarvitsee pääsyn valokuvakirjastoon kuvattujen ja vastaanotettujen medioiden tallentamista varten";
 

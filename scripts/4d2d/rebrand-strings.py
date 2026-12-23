@@ -4,7 +4,7 @@
 Idempotent: run it after merging a new upstream version. --check only reports the strings that would change.
 
 Strings are NOT changed when they are statements about the upstream project, its audits, or the services it runs (KEEP):
-renaming them would make false claims about Zenvira.
+renaming them would make false claims about 4D2D.
 """
 import re, sys
 from pathlib import Path
@@ -12,11 +12,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 MOKO = ROOT / "apps/multiplatform/common/src/commonMain/moko-resources"
 IOS = ROOT / "apps/ios"
-BRAND_COLOR = "0F8F82"  # the same as ZenviraTeal in Color.kt
+BRAND_COLOR = "2F3E70"  # the same as BrandNavy in Color.kt
 
 KEEP = re.compile(
     r"SimpleX (public )?names?\b|simplex\.domains|Trail of Bits|Flux|SimpleX Chat Ltd|open-source SimpleX Chat|SimpleX network\b|SimpleX Network\b(?! News)"
-    r"|support(s|ed)? SimpleX|invest|Own a part|plans to earn|doubling every year|already bet|SimpleX Chat contributors", re.I)
+    r"|support(s|ed)? SimpleX|invest|Own a part|plans to earn|doubling every year|already bet|SimpleX Chat contributors|NSHumanReadableCopyright", re.I)
 NAME = re.compile(r"(?<![\w./@#-])(SimpleX Chat|SimpleX|Simplex Chat|Simplex)(?![\w./]*[/@]|[A-Z_]|-(NSE|SE)\b|\.(?=\w))")
 # Texts replaced with the texts in base/strings.xml in all languages, as old translations have a different meaning
 ENGLISH_ONLY = {"onboarding_be_free", "onboarding_first_network", "onboarding_network_operators_app_will_use_for_routing", "why_built_heading", "why_built_tagline"} | {f"why_built_p{i}" for i in range(1, 8)}
@@ -26,7 +26,7 @@ changed = []
 
 
 def rename(s):
-    return NAME.sub("Zenvira", s)
+    return NAME.sub("4D2D", s)
 
 
 def save(path, old, new):

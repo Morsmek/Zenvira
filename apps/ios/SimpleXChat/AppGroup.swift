@@ -66,7 +66,7 @@ public let GROUP_DEFAULT_PQ_EXPERIMENTAL_ENABLED = "pqExperimentalEnabled" // no
 public let GROUP_DEFAULT_ONE_HAND_UI = "oneHandUI"
 public let GROUP_DEFAULT_CHAT_BOTTOM_BAR = "chatBottomBar"
 
-public let APP_GROUP_NAME = "group.com.zenvira.app"
+public let APP_GROUP_NAME = "group.com.fourd2d.app"
 
 public let groupDefaults = UserDefaults(suiteName: APP_GROUP_NAME)!
 

@@ -1,18 +1,18 @@
 /* Bundle name */
-"CFBundleName" = "Zenvira";
+"CFBundleName" = "4D2D";
 
 /* Privacy - Camera Usage Description */
-"NSCameraUsageDescription" = "Zenvira potrzebuje dostępu do kamery, w celu skanowania kodów QR aby połączyć się z innymi użytkownikami i połączeń wideo.";
+"NSCameraUsageDescription" = "4D2D potrzebuje dostępu do kamery, w celu skanowania kodów QR aby połączyć się z innymi użytkownikami i połączeń wideo.";
 
 /* Privacy - Face ID Usage Description */
-"NSFaceIDUsageDescription" = "Zenvira używa Face ID do lokalnego uwierzytelniania";
+"NSFaceIDUsageDescription" = "4D2D używa Face ID do lokalnego uwierzytelniania";
 
 /* Privacy - Local Network Usage Description */
-"NSLocalNetworkUsageDescription" = "Zenvira używa sieci lokalnej aby pozwolić na dostęp profilom czatu użytkownika przez aplikację komputerową na tej samej sieci.";
+"NSLocalNetworkUsageDescription" = "4D2D używa sieci lokalnej aby pozwolić na dostęp profilom czatu użytkownika przez aplikację komputerową na tej samej sieci.";
 
 /* Privacy - Microphone Usage Description */
-"NSMicrophoneUsageDescription" = "Zenvira potrzebuje dostępu do mikrofonu, w celu połączeń audio i wideo oraz nagrywania wiadomości głosowych.";
+"NSMicrophoneUsageDescription" = "4D2D potrzebuje dostępu do mikrofonu, w celu połączeń audio i wideo oraz nagrywania wiadomości głosowych.";
 
 /* Privacy - Photo Library Additions Usage Description */
-"NSPhotoLibraryAddUsageDescription" = "Zenvira potrzebuje dostępu do galerii zdjęć, w celu zapisywania i otrzymywania mediów";
+"NSPhotoLibraryAddUsageDescription" = "4D2D potrzebuje dostępu do galerii zdjęć, w celu zapisywania i otrzymywania mediów";
 

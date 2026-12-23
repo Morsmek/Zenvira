@@ -22,8 +22,8 @@ import kotlin.concurrent.thread
 internal const val APP_LINK_MIME_TYPE = "x-scheme-handler/$appLinkScheme"
 internal const val CONNECTION_LINK_MIME_TYPE = "x-scheme-handler/$connectionLinkScheme"
 private const val WINDOWS_CLASSES_KEY = "Software\\Classes"
-private const val WINDOWS_PROG_ID_PREFIX = "Zenvira."
-private const val WINDOWS_CAPABILITIES_KEY = "Software\\com.zenvira.app\\Capabilities"
+private const val WINDOWS_PROG_ID_PREFIX = "FourD2D."
+private const val WINDOWS_CAPABILITIES_KEY = "Software\\com.fourd2d.app\\Capabilities"
 private const val WINDOWS_REGISTERED_APPLICATIONS_KEY = "Software\\RegisteredApplications"
 private const val APP_DESCRIPTION = "Private and secure open-source messenger - no user IDs (not even random numbers)"
 private const val WINDOWS_FIRST_ICON_INDEX = 0
@@ -36,14 +36,14 @@ private const val SHCNE_ASSOCCHANGED = 0x08000000
 private const val SHCNF_IDLIST = 0
 // the Win32 name of a key's default value
 private const val REGISTRY_DEFAULT_VALUE = ""
-internal const val APPIMAGE_ENTRY_NAME = "com.zenvira.app-links.desktop"
+internal const val APPIMAGE_ENTRY_NAME = "com.fourd2d.app-links.desktop"
 private const val APPLICATIONS_DIR = "applications"
 // the XDG Base Directory default when XDG_DATA_DIRS is unset
 private const val DEFAULT_XDG_DATA_DIRS = "/usr/local/share:/usr/share"
-private const val APP_DISPLAY_NAME = "Zenvira"
+private const val APP_DISPLAY_NAME = "4D2D"
 private const val XDG_MIME = "xdg-mime"
 // jpackage names the deb's desktop entry <package>-<app>.desktop
-private const val DEB_ENTRY_NAME = "zenvira-zenvira.desktop"
+private const val DEB_ENTRY_NAME = "4d2d-4d2d.desktop"
 private const val PROCESS_TIMEOUT_SECONDS = 5L
 private const val ROOT_USER = "root"
 // the characters the desktop entry spec requires an Exec argument to quote
@@ -58,7 +58,7 @@ internal sealed interface DesktopInstallation {
   data object Unpackaged : DesktopInstallation
 }
 
-// Only zenvira: decides how the badge page ends, so simplex: is registered without being checked here.
+// Only fourd2d: decides how the badge page ends, so simplex: is registered without being checked here.
 @Volatile
 private var registered = false
 
@@ -138,7 +138,7 @@ internal fun windowsSchemeValues(scheme: String, appPath: String): List<Registry
   )
 }
 
-// The ProgId is what links resolve to once the user picks Zenvira in settings, so it is repaired even while
+// The ProgId is what links resolve to once the user picks 4D2D in settings, so it is repaired even while
 // another program holds the scheme key, but another installed copy's ProgId is kept like any other handler.
 internal fun windowsProgIdValues(scheme: String, appPath: String): List<RegistryValue> {
   val progIdKey = windowsProgIdKey(scheme)

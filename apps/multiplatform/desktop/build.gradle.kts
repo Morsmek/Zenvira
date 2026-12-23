@@ -45,7 +45,7 @@ compose {
         jvmArgs += "--add-exports=java.desktop/com.apple.eawt.event=ALL-UNNAMED"
       }
       nativeDistributions {
-        copyright = "(c) 2026 Zenvira contributors, (c) 2020-2026 SimpleX Chat Ltd"
+        copyright = "(c) 2026 4D2D contributors, (c) 2020-2026 SimpleX Chat Ltd"
         // For debugging via VisualVM
         if (debugJava) {
           modules("jdk.zipfs", "jdk.unsupported", "jdk.management.agent")
@@ -68,12 +68,12 @@ compose {
           //, TargetFormat.AppImage // Gradle doesn't sync on Mac with it
         )
         linux {
-          iconFile.set(project.file("src/jvmMain/resources/distribute/zenvira.png"))
+          iconFile.set(project.file("src/jvmMain/resources/distribute/4d2d.png"))
           appCategory = "Messenger"
         }
         windows {
-          packageName = "Zenvira"
-          iconFile.set(project.file("src/jvmMain/resources/distribute/zenvira.ico"))
+          packageName = "4D2D"
+          iconFile.set(project.file("src/jvmMain/resources/distribute/4d2d.ico"))
           console = false
           perUserInstall = false
           dirChooser = true
@@ -81,14 +81,14 @@ compose {
           upgradeUuid = "6E0D5B0C-3F0B-4C52-9C0E-7A5B6C1F2E94"
         }
         macOS {
-          packageName = "Zenvira"
-          iconFile.set(project.file("src/jvmMain/resources/distribute/zenvira.icns"))
+          packageName = "4D2D"
+          iconFile.set(project.file("src/jvmMain/resources/distribute/4d2d.icns"))
           appCategory = "public.app-category.social-networking"
-          bundleID = "com.zenvira.app"
+          bundleID = "com.fourd2d.app"
           infoPlist {
             extraKeysRawXml = """
               <key>NSMicrophoneUsageDescription</key>
-              <string>Zenvira needs microphone access to record voice messages</string>
+              <string>4D2D needs microphone access to record voice messages</string>
               <key>CFBundleURLTypes</key>
               <array>
                 <dict>
@@ -96,7 +96,7 @@ compose {
                   <string>$bundleID</string>
                   <key>CFBundleURLSchemes</key>
                   <array>
-                    <string>zenvira</string>
+                    <string>fourd2d</string>
                     <string>simplex</string>
                   </array>
                 </dict>
@@ -122,9 +122,9 @@ compose {
           }
         }
         if (os.contains("mac") || os.contains("win")) {
-          packageName = "Zenvira"
+          packageName = "4D2D"
         } else {
-          packageName = "zenvira"
+          packageName = "4d2d"
         }
         // Packaging requires to have version like MAJOR.MINOR.PATCH
         var adjustedVersion = rootProject.extra["desktop.version_name"] as String

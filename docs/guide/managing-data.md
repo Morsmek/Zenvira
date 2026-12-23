@@ -62,7 +62,7 @@ asks for the passphrase of the imported database.
 
 ### Delete database
 
-Here you can delete your chat database. All your Zenvira data will be lost,
+Here you can delete your chat database. All your 4D2D data will be lost,
 unless you have just exported the chat database.
 
 ## Delete files and media

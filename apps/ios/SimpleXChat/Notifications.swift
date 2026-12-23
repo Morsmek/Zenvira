@@ -19,7 +19,7 @@ public let ntfCategoryConnectionEvent = "NTF_CAT_CONNECTION_EVENT"
 public let ntfCategoryManyEvents = "NTF_CAT_MANY_EVENTS"
 public let ntfCategoryCheckMessage = "NTF_CAT_CHECK_MESSAGE"
 
-public let appNotificationId = "com.zenvira.app.notification"
+public let appNotificationId = "com.fourd2d.app.notification"
 
 let contactHidden = NSLocalizedString("Contact hidden:", comment: "notification")
 

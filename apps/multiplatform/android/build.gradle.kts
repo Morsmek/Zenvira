@@ -12,7 +12,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.zenvira.app"
+        applicationId = "com.fourd2d.app"
         namespace = "chat.simplex.app"
         minSdk = 26
         targetSdk = 36
@@ -31,7 +31,7 @@ android {
             }
         }
         manifestPlaceholders["app_name"] = "@string/app_name"
-        manifestPlaceholders["provider_authorities"] = "com.zenvira.app.provider"
+        manifestPlaceholders["provider_authorities"] = "com.fourd2d.app.provider"
         manifestPlaceholders["extract_native_libs"] = rootProject.extra["compression.level"] as Int != 0
     }
 
@@ -56,7 +56,7 @@ android {
             isDebuggable = rootProject.extra["enable_debuggable"] as Boolean
             manifestPlaceholders["app_name"] = rootProject.extra["app.name"] as String
             // Provider can"t be the same for different apps on the same device
-            manifestPlaceholders["provider_authorities"] = "com.zenvira.app${rootProject.extra["application_id.suffix"]}.provider"
+            manifestPlaceholders["provider_authorities"] = "com.fourd2d.app${rootProject.extra["application_id.suffix"]}.provider"
         }
         release {
             isMinifyEnabled = false
@@ -244,7 +244,7 @@ tasks {
 
                 if (project.properties["android.injected.signing.key.alias"] != null && buildType == "release") {
                     val flavor = variant.removeSuffix("Release").lowercase()
-                    mapOf("arm64-v8a" to "zenvira.apk", "armeabi-v7a" to "zenvira-armv7a.apk").forEach { (abi, name) ->
+                    mapOf("arm64-v8a" to "4d2d.apk", "armeabi-v7a" to "4d2d-armv7a.apk").forEach { (abi, name) ->
                         if (!File(outputDir, "android-$flavor-$abi-release.apk").renameTo(File(outputDir, name))) {
                             logger.warn("No $abi apk to rename to $name")
                         }

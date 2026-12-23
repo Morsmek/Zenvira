@@ -9,12 +9,12 @@ The first commit after the initial one is the upstream tree without the files li
 
 ## Changes
 
-- Preset servers: Zenvira's own, from `zenvira/servers.conf`, in place of those of SimpleX Chat Ltd and Flux.
+- Preset servers: 4D2D's own, from `4d2d/servers.conf`, in place of those of SimpleX Chat Ltd and Flux.
 - Name, texts, colors, icons, app identifiers.
 - About screen with open-source credits.
 - Removed from the apps: crowdfunding, the sale of badges, contact with the SimpleX Chat team, upstream's news.
 - The desktop updater looks for releases in this repository.
-- Default call relay: Zenvira's own, in place of `turn.simplex.im`.
+- Default call relay: 4D2D's own, in place of `turn.simplex.im`.
 
 The protocol, the encryption and the database are not changed: `simplexmq` is used as it is, and the changes in `src/` are limited to the preset servers and texts.
 
@@ -22,7 +22,7 @@ The protocol, the encryption and the database are not changed: `simplexmq` is us
 
 1. `git remote add upstream https://github.com/simplex-chat/simplex-chat` and fetch the tag. The import has no shared history with upstream: apply `git diff <old tag> <new tag>` with `git apply --3way`.
 2. Leave out new images: they are not under the AGPL.
-3. Run `scripts/zenvira/rebrand-strings.py` and `scripts/zenvira/generate-assets.py`.
+3. Run `scripts/4d2d/rebrand-strings.py` and `scripts/4d2d/generate-assets.py`.
 4. Search for new links to `simplex.chat`, `simplex.im` and `github.com/simplex-chat`.
 5. Run the tests, see [VALIDATION.md](./VALIDATION.md).
 

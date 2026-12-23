@@ -321,18 +321,18 @@ private val versionDescriptions: List<VersionDescription> = listOf(
     features = listOf(
       VersionFeature.FeatureDescription(
         icon = MR.images.ic_lock,
-        titleId = MR.strings.zenvira_v1_private,
-        descrId = MR.strings.zenvira_v1_private_descr
+        titleId = MR.strings.fourd2d_v1_private,
+        descrId = MR.strings.fourd2d_v1_private_descr
       ),
       VersionFeature.FeatureDescription(
         icon = MR.images.ic_dns,
-        titleId = MR.strings.zenvira_v1_servers,
-        descrId = MR.strings.zenvira_v1_servers_descr
+        titleId = MR.strings.fourd2d_v1_servers,
+        descrId = MR.strings.fourd2d_v1_servers_descr
       ),
       VersionFeature.FeatureDescription(
         icon = MR.images.ic_forum,
-        titleId = MR.strings.zenvira_v1_compatible,
-        descrId = MR.strings.zenvira_v1_compatible_descr
+        titleId = MR.strings.fourd2d_v1_compatible,
+        descrId = MR.strings.fourd2d_v1_compatible_descr
       ),
     )
   ),

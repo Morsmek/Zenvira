@@ -18,7 +18,7 @@ struct UserAddressLearnMore: View {
             List {
                 VStack(alignment: .leading, spacing: 12) {
                     (Text(Image(systemName: "envelope")).foregroundColor(.secondary) + textSpace + Text("Share address publicly").bold().font(.title2))
-                    Text("Share Zenvira address on social media.")
+                    Text("Share 4D2D address on social media.")
                     Text("You won't lose your contacts if you later delete your address.")
 
                     (Text(Image(systemName: "link.badge.plus")).foregroundColor(.secondary) + textSpace + Text("Share 1-time link with a friend").font(.title2).bold())
@@ -29,7 +29,7 @@ struct UserAddressLearnMore: View {
                     if !showCreateAddressButton {
                         (Text(Image(systemName: "shield")).foregroundColor(.secondary) + textSpace + Text("Connection security").font(.title2).bold())
                             .padding(.top)
-                        Text("Zenvira address and 1-time links are safe to share via any messenger.")
+                        Text("4D2D address and 1-time links are safe to share via any messenger.")
                         Text("To protect against your link being replaced, you can compare contact security codes.")
                         ExternalLink("Read more in User Guide.", destination: Brand.userGuideURL)
                             .padding(.top)
@@ -62,13 +62,13 @@ struct UserAddressLearnMore: View {
             Button {
                 createAddressLinkActive = true
             } label: {
-                Text("Create Zenvira address")
+                Text("Create 4D2D address")
             }
             .buttonStyle(OnboardingButtonStyle())
 
             NavigationLink(isActive: $createAddressLinkActive) {
                 UserAddressView(autoCreate: true)
-                    .navigationTitle("Zenvira address")
+                    .navigationTitle("4D2D address")
                     .navigationBarTitleDisplayMode(.large)
             } label: {
                 EmptyView()

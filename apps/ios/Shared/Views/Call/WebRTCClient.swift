@@ -87,8 +87,8 @@ final class WebRTCClient: NSObject, RTCVideoViewDelegate, RTCFrameEncryptorDeleg
     }
 
     let defaultIceServers: [WebRTC.RTCIceServer] = [
-        WebRTC.RTCIceServer(urlStrings: ["stuns:turn.zenvira.example:443"]),
-        WebRTC.RTCIceServer(urlStrings: ["turns:turn.zenvira.example:443?transport=tcp"], username: "zenvira", credential: "REPLACE_TURN_CREDENTIAL"),
+        WebRTC.RTCIceServer(urlStrings: ["stuns:turn.4d2d.example:443"]),
+        WebRTC.RTCIceServer(urlStrings: ["turns:turn.4d2d.example:443?transport=tcp"], username: "fourd2d", credential: "REPLACE_TURN_CREDENTIAL"),
     ]
 
     // Spec: spec/services/calls.md#initializeCall

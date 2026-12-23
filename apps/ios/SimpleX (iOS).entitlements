@@ -6,16 +6,16 @@
 	<string>development</string>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<string>applinks:*.zenvira.example</string>
-		<string>applinks:*.zenvira.example?mode=developer</string>
+		<string>applinks:*.4d2d.example</string>
+		<string>applinks:*.4d2d.example?mode=developer</string>
 	</array>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.com.zenvira.app</string>
+		<string>group.com.fourd2d.app</string>
 	</array>
 	<key>keychain-access-groups</key>
 	<array>
-		<string>$(AppIdentifierPrefix)com.zenvira.app</string>
+		<string>$(AppIdentifierPrefix)com.fourd2d.app</string>
 	</array>
 	<key>com.apple.developer.networking.multicast</key>
 	<true/>

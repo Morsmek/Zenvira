@@ -813,7 +813,7 @@ fun connectIfOpenedViaUri(rhId: Long?, uri: String, chatModel: ChatModel) {
 }
 
 // the app's own scheme, for every link that is not a connection link, which stays on simplex:
-internal const val appLinkScheme = "zenvira"
+internal const val appLinkScheme = "fourd2d"
 internal const val connectionLinkScheme = "simplex"
 private const val badgeLinkPath = "/badge/code/"
 
@@ -827,7 +827,7 @@ fun isConnectionLink(uri: String): Boolean =
 // a link type added in a later version reaches this build too, so an unknown path asks for an update
 private fun openAppLink(rhId: Long?, uri: String) {
   // a link that does not parse is dropped, as iOS never receives one; one that parses without
-  // a path, such as zenvira:badge/code/X, is an unknown link on both platforms
+  // a path, such as fourd2d:badge/code/X, is an unknown link on both platforms
   val parsed = uriCreateOrNull(uri) ?: return
   val path = parsed.path ?: ""
   if (Brand.BADGE_PURCHASES && path.startsWith(badgeLinkPath)) {

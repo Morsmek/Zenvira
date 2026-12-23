@@ -1231,21 +1231,21 @@ testOperators =
       alice ##> "/_conditions"
       alice <##. "Current conditions: 2."
       alice ##> "/_operators"
-      alice <##. "1 (zenvira). Zenvira, domains: "
-      alice <##. "The new conditions will be accepted for Zenvira at "
+      alice <##. "1 (fourd2d). 4D2D, domains: "
+      alice <##. "The new conditions will be accepted for 4D2D at "
       -- set conditions notified
       alice ##> "/_conditions_notified 2"
       alice <## "ok"
       alice ##> "/_operators"
-      alice <##. "1 (zenvira). Zenvira, domains: "
+      alice <##. "1 (fourd2d). 4D2D, domains: "
       alice ##> "/_conditions"
       alice <##. "Current conditions: 2 (notified)."
       -- accept conditions
       alice ##> "/_accept_conditions 2 1"
-      alice <##. "1 (zenvira). Zenvira, domains: "
+      alice <##. "1 (fourd2d). 4D2D, domains: "
       -- update operators
       alice ##> "/operators 1:on:smp=proxy:xftp=off"
-      alice <##. "1 (zenvira). Zenvira, domains: "
+      alice <##. "1 (fourd2d). 4D2D, domains: "
   where
     opts' = testOpts {coreOptions = testCoreOpts {smpServers = [], xftpServers = []}}
 

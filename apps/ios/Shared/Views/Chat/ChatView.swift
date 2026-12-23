@@ -1100,7 +1100,7 @@ struct ChatView: View {
                         contact.profile.contactLink
                     }
                     if let connLink {
-                        return ("Zenvira address", connLink)
+                        return ("4D2D address", connLink)
                     }
                 }
             case let .group(groupInfo, _):

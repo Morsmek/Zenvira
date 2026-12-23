@@ -8,7 +8,7 @@ index bbb0dd13..5b53b7ec 100644
        paddedNtfLength = 3072,
 -      appName = "chat.simplex.app",
 -      appTeamId = "5NN7GUYB6T",
-+      appName = "com.zenvira.app",
++      appName = "com.fourd2d.app",
 +      appTeamId = "", -- set from the environment variable APNS_TEAM_ID
        apnsPort = "443",
        http2cfg = defaultHTTP2ClientConfig {bufferSize = 16384},

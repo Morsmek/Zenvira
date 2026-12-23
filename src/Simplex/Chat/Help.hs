@@ -42,9 +42,9 @@ chatWelcome user =
   map
     styleMarkdown
     [ "Welcome " <> green userName <> "!",
-      "Thank you for installing Zenvira!",
+      "Thank you for installing 4D2D!",
       "",
-      "Zenvira is based on SimpleX Chat, (c) SimpleX Chat Ltd and contributors, licensed under AGPL-3.0.",
+      "4D2D is based on SimpleX Chat, (c) SimpleX Chat Ltd and contributors, licensed under AGPL-3.0.",
       "",
       "Type " <> highlight "/help" <> " for usage info, " <> highlight "/welcome" <> " to show this message"
     ]
@@ -56,7 +56,7 @@ chatHelpInfo :: [StyledString]
 chatHelpInfo =
   map
     styleMarkdown
-    [ highlight "Using Zenvira",
+    [ highlight "Using 4D2D",
       "Follow these steps to set up a connection:",
       "",
       green "Step 1: " <> highlight "/connect" <> " - Alice adds a contact.",
@@ -83,7 +83,7 @@ chatHelpInfo =
       indent <> highlight "/delete <contact>" <> " - delete contact and all messages with them",
       indent <> highlight "/chats           " <> " - most recent chats",
       indent <> highlight "/markdown        " <> " - supported markdown syntax",
-      indent <> highlight "/version         " <> " - Zenvira version",
+      indent <> highlight "/version         " <> " - 4D2D version",
       indent <> highlight "/quit            " <> " - quit chat",
       "",
       "The commands may be abbreviated: " <> listHighlight ["/c", "/f", "/g", "/p", "/ad"] <> ", etc."

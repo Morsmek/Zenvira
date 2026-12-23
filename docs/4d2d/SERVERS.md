@@ -1,13 +1,13 @@
 # Servers
 
-Zenvira uses the servers of SimpleXMQ without changes, except for the notification server. The addresses compiled into the app are placeholders (`*.zenvira.example`): **until they are replaced, a new profile cannot connect to anybody**, unless the user adds servers in Settings - Network & servers.
+4D2D uses the servers of SimpleXMQ without changes, except for the notification server. The addresses compiled into the app are placeholders (`*.4d2d.example`): **until they are replaced, a new profile cannot connect to anybody**, unless the user adds servers in Settings - Network & servers.
 
 | Server | Purpose | Needed for | Files |
 |---|---|---|---|
-| SMP | passes on messages | everything; at least 2, better 3, at different providers | `zenvira/deploy/smp` |
-| XFTP | stores encrypted files until they are received | files, voice messages, videos; at least 2 | `zenvira/deploy/xftp` |
-| TURN | relays calls when no direct connection is possible | calls | `zenvira/deploy/turn` |
-| NTF | sends notifications via Apple | instant notifications on iOS | `zenvira/deploy/ntf` |
+| SMP | passes on messages | everything; at least 2, better 3, at different providers | `4d2d/deploy/smp` |
+| XFTP | stores encrypted files until they are received | files, voice messages, videos; at least 2 | `4d2d/deploy/xftp` |
+| TURN | relays calls when no direct connection is possible | calls | `4d2d/deploy/turn` |
+| NTF | sends notifications via Apple | instant notifications on iOS | `4d2d/deploy/ntf` |
 
 Each needs its own host, as all of them use port 443.
 
@@ -27,13 +27,13 @@ The last command prints the address, `smp://<fingerprint>@<host>`. The fingerpri
 
 ## File server
 
-The same with `zenvira/deploy/xftp`, port 443, `ADDR`, `XFTP_VERSION` and `QUOTA`. The address begins with `xftp://`.
+The same with `4d2d/deploy/xftp`, port 443, `ADDR`, `XFTP_VERSION` and `QUOTA`. The address begins with `xftp://`.
 
 ## Call relay
 
-Install `coturn`, copy `zenvira/deploy/turn/turnserver.conf` to `/etc/turnserver.conf`, and replace the credential, the domain and the certificate. See [WEBRTC.md](../WEBRTC.md) for the ports.
+Install `coturn`, copy `4d2d/deploy/turn/turnserver.conf` to `/etc/turnserver.conf`, and replace the credential, the domain and the certificate. See [WEBRTC.md](../WEBRTC.md) for the ports.
 
-Then replace `turn.zenvira.example` and `REPLACE_TURN_CREDENTIAL` in:
+Then replace `turn.4d2d.example` and `REPLACE_TURN_CREDENTIAL` in:
 
 - `packages/simplex-chat-webrtc/src/call.ts` and the file compiled from it, `apps/multiplatform/common/src/commonMain/resources/assets/www/call.js`
 - `apps/ios/Shared/Views/Call/WebRTCClient.swift`
@@ -42,12 +42,12 @@ The credential can be extracted from the app. The configuration therefore limits
 
 ## Notification server (iOS)
 
-It signs its requests with your Apple key, and Apple accepts them only for your app, so the servers of SimpleX Chat Ltd cannot notify Zenvira. The bundle ID and the team ID are constants in upstream's code; `zenvira-apns.patch` changes them:
+It signs its requests with your Apple key, and Apple accepts them only for your app, so the servers of SimpleX Chat Ltd cannot notify 4D2D. The bundle ID and the team ID are constants in upstream's code; `4d2d-apns.patch` changes them:
 
 ```sh
 git clone https://github.com/simplex-chat/simplexmq && cd simplexmq
 git checkout 30d3edf0e272c2da0af64f83dce9b7d53a5f1eb2
-git apply <Zenvira>/zenvira/deploy/ntf/zenvira-apns.patch
+git apply <4D2D>/4d2d/deploy/ntf/4d2d-apns.patch
 cabal build -fserver_postgres exe:ntf-server
 ```
 
@@ -55,9 +55,9 @@ It needs PostgreSQL and these variables: `APNS_KEY_FILE` (the .p8 key), `APNS_KE
 
 ## Compiling the addresses into the app
 
-1. Replace the addresses in `zenvira/servers.conf`. Then run `cabal test simplex-chat-test --test-option=-m --test-option="Random servers"`: an invalid line makes the app fail at start, and the test shows it.
+1. Replace the addresses in `4d2d/servers.conf`. Then run `cabal test simplex-chat-test --test-option=-m --test-option="Random servers"`: an invalid line makes the app fail at start, and the test shows it.
 2. Replace the `.example` hosts of verified links, see [SIGNING.md](./SIGNING.md#verified-links).
-3. `scripts/zenvira/check-release.sh` must pass.
+3. `scripts/4d2d/check-release.sh` must pass.
 4. Build the core library, then the apps.
 
 In existing profiles, the apps add new preset servers at the next start. The connections made via a removed server keep using it, so do not switch it off until they have moved.
@@ -71,7 +71,7 @@ SMP_SERVER_CFG_PATH=... smp-server init --yes --no-password --ip 127.0.0.1 --dis
 smp-server start
 ```
 
-`scripts/zenvira/smoke-test.mjs` starts a message server and a file server like this, and tests the terminal app with them.
+`scripts/4d2d/smoke-test.mjs` starts a message server and a file server like this, and tests the terminal app with them.
 
 ## Web pages of the message server
 

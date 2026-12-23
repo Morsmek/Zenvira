@@ -15,7 +15,7 @@ struct MutableQRCode: View {
     @Binding var uri: String
     var small: Bool = false
     var withLogo: Bool = true
-    var tintColor = UIColor(red: 0.023, green: 0.176, blue: 0.337, alpha: 1)
+    var tintColor = UIColor(red: 0.122, green: 0.161, blue: 0.302, alpha: 1)
 
     var body: some View {
         QRCode(uri: uri, small: small, withLogo: withLogo, tintColor: tintColor)
@@ -36,7 +36,7 @@ struct SimpleXCreatedLinkQRCode: View {
 struct SimpleXLinkQRCode: View {
     let uri: String
     var withLogo: Bool = true
-    var tintColor = UIColor(red: 0.023, green: 0.176, blue: 0.337, alpha: 1)
+    var tintColor = UIColor(red: 0.122, green: 0.161, blue: 0.302, alpha: 1)
     var onShare: (() -> Void)? = nil
 
     var body: some View {
@@ -61,7 +61,7 @@ struct QRCode: View {
     let uri: String
     var small: Bool = false
     var withLogo: Bool = true
-    var tintColor = UIColor(red: 0.023, green: 0.176, blue: 0.337, alpha: 1)
+    var tintColor = UIColor(red: 0.122, green: 0.161, blue: 0.302, alpha: 1)
     var onShare: (() -> Void)? = nil
     @Environment(\.fixedQRCode) private var fixedQRCode
     @State private var image: UIImage? = nil

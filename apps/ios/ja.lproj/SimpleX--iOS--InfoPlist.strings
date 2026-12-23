@@ -1,15 +1,15 @@
 /* Bundle name */
-"CFBundleName" = "Zenvira";
+"CFBundleName" = "4D2D";
 
 /* Privacy - Camera Usage Description */
-"NSCameraUsageDescription" = "Zenviraは他のユーザーに接続したりビデオ通話する際にQRコード読み取りのためにカメラにアクセスする必要があります。";
+"NSCameraUsageDescription" = "4D2Dは他のユーザーに接続したりビデオ通話する際にQRコード読み取りのためにカメラにアクセスする必要があります。";
 
 /* Privacy - Face ID Usage Description */
-"NSFaceIDUsageDescription" = "Zenviraはローカル認証にFace IDを使用します";
+"NSFaceIDUsageDescription" = "4D2Dはローカル認証にFace IDを使用します";
 
 /* Privacy - Microphone Usage Description */
-"NSMicrophoneUsageDescription" = "Zenviraは音声通話やビデオ通話および音声メッセージの録音のためにマイクにアクセスする必要があります。";
+"NSMicrophoneUsageDescription" = "4D2Dは音声通話やビデオ通話および音声メッセージの録音のためにマイクにアクセスする必要があります。";
 
 /* Privacy - Photo Library Additions Usage Description */
-"NSPhotoLibraryAddUsageDescription" = "Zenviraはキャプチャおよび受信したメディアを保存するためにフォトライブラリにアクセスする必要があります";
+"NSPhotoLibraryAddUsageDescription" = "4D2Dはキャプチャおよび受信したメディアを保存するためにフォトライブラリにアクセスする必要があります";
 

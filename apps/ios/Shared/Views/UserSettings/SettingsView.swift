@@ -147,7 +147,7 @@ let appDefaults: [String: Any] = [
 
     DEFAULT_THEME_OVERRIDES: "{}",
     DEFAULT_CURRENT_THEME: DefaultTheme.SYSTEM_THEME_NAME,
-    DEFAULT_SYSTEM_DARK_THEME: DefaultTheme.DARK.themeName,
+    DEFAULT_SYSTEM_DARK_THEME: DefaultTheme.SIMPLEX.themeName,
     DEFAULT_CURRENT_THEME_IDS: "{}"
 ]
 
@@ -228,7 +228,7 @@ let showReportsInSupportChatAlertDefault = BoolDefault(defaults: UserDefaults.st
 /// after importing new database, this flag will be set and unset only after importing app settings in `initializeChat` */
 let shouldImportAppSettingsDefault = BoolDefault(defaults: UserDefaults.standard, forKey: DEFAULT_SHOULD_IMPORT_APP_SETTINGS)
 let currentThemeDefault = StringDefault(defaults: UserDefaults.standard, forKey: DEFAULT_CURRENT_THEME, withDefault: DefaultTheme.SYSTEM_THEME_NAME)
-let systemDarkThemeDefault = StringDefault(defaults: UserDefaults.standard, forKey: DEFAULT_SYSTEM_DARK_THEME, withDefault: DefaultTheme.DARK.themeName)
+let systemDarkThemeDefault = StringDefault(defaults: UserDefaults.standard, forKey: DEFAULT_SYSTEM_DARK_THEME, withDefault: DefaultTheme.SIMPLEX.themeName)
 let currentThemeIdsDefault = CodableDefault<[String: String]>(defaults: UserDefaults.standard, forKey: DEFAULT_CURRENT_THEME_IDS, withDefault: [:] )
 let themeOverridesDefault: CodableDefault<[ThemeOverrides]> = CodableDefault(defaults: UserDefaults.standard, forKey: DEFAULT_THEME_OVERRIDES, withDefault: [])
 
@@ -460,10 +460,10 @@ struct SettingsView: View {
 
                 NavigationLink {
                     AboutView()
-                        .navigationTitle("About Zenvira")
+                        .navigationTitle("About 4D2D")
                         .modifier(ThemedBackground(grouped: true))
                 } label: {
-                    settingsRow("info", color: theme.colors.secondary) { Text("About Zenvira") }
+                    settingsRow("info", color: theme.colors.secondary) { Text("About 4D2D") }
                 }
             }
 

@@ -64,7 +64,7 @@ import Simplex.Messaging.Util (atomicModifyIORef'_, safeDecodeUtf8)
 -- The notice is recorded when What's new is shown, and the conditions are accepted automatically
 -- 31 days later.
 usageConditionsCommit :: Text
-usageConditionsCommit = "9ae5474961a5a22e17561bda21038d4cd639a59e"
+usageConditionsCommit = "c6ff88999f92e23745fbcf95f0474686131ffb92"
 
 previousConditionsCommit :: Text
 previousConditionsCommit = "05f99634c470f8bddac20046947a0606938b22ad"
@@ -75,7 +75,7 @@ usageConditionsText =
       in [|stripFrontMatter $(lift (safeDecodeUtf8 s))|]
    )
 
-data OperatorTag = OTZenvira | OTSimplex | OTFlux
+data OperatorTag = OTFourd2d | OTSimplex | OTFlux
   deriving (Eq, Ord, Show)
 
 instance FromField OperatorTag where fromField = fromTextField_ textDecode
@@ -91,12 +91,12 @@ instance ToJSON OperatorTag where
 
 instance TextEncoding OperatorTag where
   textDecode = \case
-    "zenvira" -> Just OTZenvira
+    "fourd2d" -> Just OTFourd2d
     "simplex" -> Just OTSimplex
     "flux" -> Just OTFlux
     _ -> Nothing
   textEncode = \case
-    OTZenvira -> "zenvira"
+    OTFourd2d -> "fourd2d"
     OTSimplex -> "simplex"
     OTFlux -> "flux"
 
