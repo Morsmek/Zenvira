@@ -24,6 +24,8 @@ import chat.simplex.res.*
 import dev.icerock.moko.resources.compose.painterResource
 import dev.icerock.moko.resources.compose.stringResource
 
+private const val PRODUCT_NOTICE = "4D2D is a Stagic product."
+
 // Legal notices required by AGPLv3 (sections 0 and 5) and credits. The notices are not translated, the terms are in LICENSE.
 private const val COPYRIGHT_NOTICE = "4D2D is a modified version of SimpleX Chat v7.1.10.\n\n" +
     "SimpleX Chat: Copyright (C) 2020-2026 SimpleX Chat Ltd and SimpleX Chat contributors.\n" +
@@ -45,8 +47,18 @@ fun AboutView() {
     SectionView {
       SourceCodeItem(uriHandler)
       SettingsActionItem(painterResource(MR.images.ic_verified_user), stringResource(MR.strings.about_privacy_policy), { uriHandler.openExternalLink(Brand.CONDITIONS_URL) }, textColor = MaterialTheme.colors.primary)
+      SettingsActionItem(painterResource(MR.images.ic_article), stringResource(MR.strings.about_licenses_and_credits), { ModalManager.start.showModal { LicensesView() } })
     }
-    SectionDividerSpaced()
+    SectionTextFooter(PRODUCT_NOTICE)
+    SectionBottomSpacer()
+  }
+}
+
+@Composable
+fun LicensesView() {
+  val uriHandler = LocalUriHandler.current
+  ColumnWithScrollBar {
+    AppBarTitle(stringResource(MR.strings.about_licenses_and_credits))
     SectionView(stringResource(MR.strings.about_open_source_credits)) {
       SettingsActionItem(painterResource(MR.images.ic_github), "SimpleX Chat", { uriHandler.openExternalLink(Brand.UPSTREAM_URL) }, textColor = MaterialTheme.colors.primary)
       SettingsActionItem(painterResource(MR.images.ic_article), stringResource(MR.strings.about_license), { uriHandler.openExternalLink(Brand.LICENSE_URL) }, textColor = MaterialTheme.colors.primary)
@@ -64,5 +76,13 @@ fun AboutView() {
 fun PreviewAboutView() {
   SimpleXTheme {
     AboutView()
+  }
+}
+
+@Preview
+@Composable
+fun PreviewLicensesView() {
+  SimpleXTheme {
+    LicensesView()
   }
 }

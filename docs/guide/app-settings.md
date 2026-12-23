@@ -258,7 +258,7 @@ In the app settings, it is labelled **Help & support**.
 
 This section has information on how to use the app, and a link to report issues on GitHub.
 
-**About 4D2D** in the same section has the version, the license, the link to the source code and the list of the open-source components.
+**About 4D2D** in the same section has the link to the source code and the privacy policy. Tap **Licenses and credits** there to see the license, the copyright notices and the open-source components.
 
 ## Developer tools
 

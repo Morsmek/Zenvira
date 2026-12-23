@@ -65,7 +65,8 @@ def ios():
             return m[0] if KEEP.search(key) else f"{q}{rename(key)}{q}{eq}{rename(value)}{end}"
 
         save(f, old, pair.sub(sub, old))
-    literal = re.compile(r'"((?:[^"\\\n]|\\.)*)"')
+    # Text(verbatim: "SimpleX Chat") is the upstream project in the credits
+    literal = re.compile(r'(?<!Text\(verbatim: )"((?:[^"\\\n]|\\.)*)"')
     for f in sorted(IOS.glob("**/*.swift")):
         old = f.read_text(encoding="utf-8")
         lines = [

@@ -1032,6 +1032,7 @@
   <string name="about_source_code">Source code</string>
   <string name="about_report_issue">Report an issue</string>
   <string name="about_privacy_policy">Privacy policy</string>
+  <string name="about_licenses_and_credits">Licenses and credits</string>
   <string name="about_open_source_credits">Open-source credits</string>
   <string name="about_license">License (AGPLv3)</string>
   <string name="about_third_party_licenses">Third-party licenses</string>

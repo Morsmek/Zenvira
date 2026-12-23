@@ -117,6 +117,7 @@ private val previewScenes = listOf(
   SnapshotScene("QRCode.PreviewQRCode") { PreviewQRCode() },
   SnapshotScene("HowItWorks.PreviewHowItWorks") { PreviewHowItWorks() },
   SnapshotScene("AboutView.PreviewAboutView") { PreviewAboutView() },
+  SnapshotScene("AboutView.PreviewLicensesView") { PreviewLicensesView() },
   SnapshotScene("SimpleXInfo.PreviewSimpleXInfo") { PreviewSimpleXInfo() },
   SnapshotScene("WhatsNewView.PreviewWhatsNewView") { PreviewWhatsNewView() },
   SnapshotScene("SetNotificationsMode.PreviewSetNotificationsMode") { PreviewSetNotificationsMode() },
