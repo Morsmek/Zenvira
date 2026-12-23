@@ -12,6 +12,14 @@ keytool -genkeypair -v -keystore zenvira.jks -alias zenvira -keyalg RSA -keysize
 
 Build with `./gradlew bundleGoogleRelease` for Google Play or `./gradlew assembleFossRelease` for other channels, then sign with `scripts/android/compress-and-sign-apk.sh`, or in Android Studio with Build > Generate Signed App Bundle / APK.
 
+For a test APK that can be installed from a file on a 64-bit phone, without the 32-bit library:
+
+```sh
+./gradlew -Pandroid.injected.build.abi=arm64-v8a -Pandroid.injected.testOnly=false :android:assembleFossDebug
+```
+
+Without `testOnly=false` the first option marks the APK as test-only: phones refuse to install it, only `adb install -t` does.
+
 ### Notifications
 
 Android does not use Google push notifications. In Settings > Notifications users choose one of:

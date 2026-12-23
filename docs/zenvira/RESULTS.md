@@ -44,7 +44,7 @@ Run on a virtual display with `scripts/ci/desktop-linux/ui`:
 
 ### Android app
 
-`assembleFossDebug` for arm64-v8a, with the core library built with Nix from this repository, makes an APK signed with a debug key. Checked in the APK: application ID `com.zenvira.app`, name Zenvira, version 1.0.0, content providers and permissions with the ID of Zenvira, foreground service types of the notification service and calls. It shares only the `simplex:` link scheme with SimpleX Chat, for which Android asks the user what app to use. The library for 32-bit phones (armeabi-v7a) was not built.
+`assembleFossDebug` for arm64-v8a, with the core library built with Nix from this repository, makes an APK signed with a debug key. Checked in the APK: application ID `com.zenvira.app`, name Zenvira, version 1.0.0, content providers and permissions with the ID of Zenvira, foreground service types of the notification service and calls. It shares only the `simplex:` link scheme with SimpleX Chat, for which Android asks the user what app to use. The first APK was marked as test-only and could not be installed on a phone, see [SIGNING.md](./SIGNING.md#android) for the command that avoids it. The library for 32-bit phones (armeabi-v7a) was not built.
 
 ## Not tested
 
