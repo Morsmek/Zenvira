@@ -74,7 +74,7 @@ The notification server and Apple learn that a device got a notification and whe
 
 One-time links and addresses have the host of the message server that created them. When a link is opened on a phone, the system opens the app only if the server confirms it. Until then links open in the browser, and can always be scanned or pasted in the app.
 
-1. Replace the `.example` hosts in:
+1. The hosts of the message servers are in these files, update them when servers are added:
    - `apps/multiplatform/android/src/main/AndroidManifest.xml`
    - `apps/ios/SimpleX (iOS).entitlements`
 2. Serve these files from every message server, at `https://<host>/.well-known/`. The server has them compiled in, with the IDs of SimpleX Chat, see [SERVERS.md](./SERVERS.md#web-pages-of-the-message-server):

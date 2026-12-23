@@ -92,8 +92,8 @@
         <data android:scheme="http" />
         <data android:scheme="https" />
         <!-- Hosts of own servers (4d2d/servers.conf). A verified host must serve /.well-known/assetlinks.json, see docs/4d2d/SIGNING.md -->
-        <data android:host="smp1.4d2d.example" />
-        <data android:host="smp2.4d2d.example" />
+        <data android:host="smp1.4d2d.me" />
+        <data android:host="smp2.4d2d.me" />
         <data android:path="/invitation" />
         <data android:path="/contact" />
         <data android:path="/a" />

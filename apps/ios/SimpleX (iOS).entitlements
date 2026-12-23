@@ -6,8 +6,8 @@
 	<string>development</string>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<string>applinks:*.4d2d.example</string>
-		<string>applinks:*.4d2d.example?mode=developer</string>
+		<string>applinks:*.4d2d.me</string>
+		<string>applinks:*.4d2d.me?mode=developer</string>
 	</array>
 	<key>com.apple.security.application-groups</key>
 	<array>

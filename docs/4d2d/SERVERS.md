@@ -1,6 +1,6 @@
 # Servers
 
-4D2D uses the servers of SimpleXMQ without changes, except for the notification server. The addresses compiled into the app are placeholders (`*.4d2d.example`): **until they are replaced, a new profile cannot connect to anybody**, unless the user adds servers in Settings - Network & servers.
+4D2D uses the servers of SimpleXMQ without changes, except for the notification server. The addresses compiled into the app have the domain `4d2d.me`, but placeholders in place of the key hashes: **until they are replaced, a new profile cannot connect to anybody**, unless the user adds servers in Settings - Network & servers.
 
 | Server | Purpose | Needed for | Files |
 |---|---|---|---|
@@ -9,7 +9,18 @@
 | TURN | relays calls when no direct connection is possible | calls | `4d2d/deploy/turn` |
 | NTF | sends notifications via Apple | instant notifications on iOS | `4d2d/deploy/ntf` |
 
-Each needs its own host, as all of them use port 443.
+Each needs its own host if it is to use port 443. To start, one host is enough, see below.
+
+## All servers on one host
+
+`4d2d/deploy/setup-single-server.sh` sets up the message, file and call servers on a new Ubuntu or Debian host with 2 GB of memory:
+
+1. Add A records for `smp1.4d2d.me`, `xftp1.4d2d.me` and `turn.4d2d.me` with the IP address of the host. In Cloudflare, set them to "DNS only": its proxy does not pass on these protocols.
+2. If the provider has a firewall, open TCP ports 80, 443, 5223, 5443, TCP and UDP ports 3478 and 5349, and UDP ports 49152-50175.
+3. Copy the script to the host and run it: `sudo bash setup-single-server.sh`. It prints the addresses of the message and file servers.
+4. Put them in `4d2d/servers.conf`, see [below](#compiling-the-addresses-into-the-app).
+
+The keys and data are in `/opt/4d2d`. With one host, messages and calls stop when it is down, and its provider sees the IP addresses of both sides of a conversation. Before offering the app to the public, add servers at a second provider.
 
 ## Message server
 
@@ -33,7 +44,7 @@ The same with `4d2d/deploy/xftp`, port 443, `ADDR`, `XFTP_VERSION` and `QUOTA`. 
 
 Install `coturn`, copy `4d2d/deploy/turn/turnserver.conf` to `/etc/turnserver.conf`, and replace the credential, the domain and the certificate. See [WEBRTC.md](../WEBRTC.md) for the ports.
 
-Then replace `turn.4d2d.example` and `REPLACE_TURN_CREDENTIAL` in:
+The host, the ports and the credential are in the apps, and must be the same as on the server. To change them, edit:
 
 - `packages/simplex-chat-webrtc/src/call.ts` and the file compiled from it, `apps/multiplatform/common/src/commonMain/resources/assets/www/call.js`
 - `apps/ios/Shared/Views/Call/WebRTCClient.swift`
@@ -56,7 +67,7 @@ It needs PostgreSQL and these variables: `APNS_KEY_FILE` (the .p8 key), `APNS_KE
 ## Compiling the addresses into the app
 
 1. Replace the addresses in `4d2d/servers.conf`. Then run `cabal test simplex-chat-test --test-option=-m --test-option="Random servers"`: an invalid line makes the app fail at start, and the test shows it.
-2. Replace the `.example` hosts of verified links, see [SIGNING.md](./SIGNING.md#verified-links).
+2. If there are other message servers than `smp1` and `smp2`, add their hosts to the verified links, see [SIGNING.md](./SIGNING.md#verified-links).
 3. `scripts/4d2d/check-release.sh` must pass.
 4. Build the core library, then the apps.
 
@@ -71,7 +82,7 @@ SMP_SERVER_CFG_PATH=... smp-server init --yes --no-password --ip 127.0.0.1 --dis
 smp-server start
 ```
 
-`scripts/4d2d/smoke-test.mjs` starts a message server and a file server like this, and tests the terminal app with them.
+`scripts/4d2d/smoke-test.mjs` starts a message server and a file server like this, and tests the terminal app with them. With the addresses of running servers in `--smp` and `--xftp`, it tests these servers.
 
 ## Web pages of the message server
 

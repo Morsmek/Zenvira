@@ -2,6 +2,7 @@
 // End-to-end smoke test of the chat core with local SMP and XFTP servers, without internet access.
 //
 //   scripts/4d2d/smoke-test.mjs --cli <simplex-chat> --smp <smp-server> --xftp <xftp-server>
+//     --smp and --xftp also take addresses of running servers, smp://... and xftp://...
 //     [--peer-cli <simplex-chat>]  the second client, e.g. built from upstream, to test compatibility
 //     [--no-call]                  skip the audio/video call that needs Playwright with Chromium
 //     [--keep]                     keep the databases and logs
@@ -28,8 +29,9 @@ const {values: args} = parseArgs({
     keep: {type: "boolean", default: false},
   },
 })
+const isAddress = (s) => /^(smp|xftp):\/\//.test(s)
 for (const a of ["cli", "smp", "xftp"]) {
-  if (!args[a] || !existsSync(args[a])) {
+  if (!args[a] || !(isAddress(args[a]) || existsSync(args[a]))) {
     console.error(`--${a}: path to the executable is required`)
     process.exit(2)
   }
@@ -341,8 +343,8 @@ async function call(caller, callee, media) {
 
 async function main() {
   const servers = {
-    smp: await startServer("smp", resolve(args.smp), "SMP_SERVER", "smp", () => ["--yes", "--no-password"]),
-    xftp: await startServer("xftp", resolve(args.xftp), "XFTP_SERVER", "xftp", (cfg) => ["--path", join(cfg, "files"), "--quota", "1gb"]),
+    smp: isAddress(args.smp) ? args.smp : await startServer("smp", resolve(args.smp), "SMP_SERVER", "smp", () => ["--yes", "--no-password"]),
+    xftp: isAddress(args.xftp) ? args.xftp : await startServer("xftp", resolve(args.xftp), "XFTP_SERVER", "xftp", (cfg) => ["--path", join(cfg, "files"), "--quota", "1gb"]),
   }
   const alice = new Client("alice", resolve(args.cli), servers)
   const bob = new Client("bob", resolve(args["peer-cli"] ?? args.cli), servers)

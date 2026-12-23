@@ -4893,7 +4893,7 @@ data class ServerOperator(
       operatorTag = OperatorTag.FourD2D,
       tradeName = "4D2D",
       legalName = null,
-      serverDomains = listOf("4d2d.example"),
+      serverDomains = listOf("4d2d.me"),
       conditionsAcceptance = ConditionsAcceptance.Accepted(acceptedAt = null, autoAccepted = false),
       enabled = true,
       smpRoles = ServerRoles(storage = true, proxy = true, names = true),

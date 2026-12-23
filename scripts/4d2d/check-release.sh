@@ -17,10 +17,7 @@ check() { # <what to do> <pattern> <file>...
   fi
 }
 
-www=apps/multiplatform/common/src/commonMain/resources/assets/www
-check "set the addresses of the servers" '4d2d\.example' 4d2d/servers.conf
-check "set the hosts of the verified links" '4d2d\.example' apps/multiplatform/android/src/main/AndroidManifest.xml "apps/ios/SimpleX (iOS).entitlements"
-check "set the TURN server and its credential" '4d2d\.example|REPLACE_TURN_CREDENTIAL' packages/simplex-chat-webrtc/src/call.ts "$www/call.js" apps/ios/Shared/Views/Call/WebRTCClient.swift
+check "set the addresses of the servers" '//AAAAAAAA' 4d2d/servers.conf
 check "complete the privacy policy" 'DRAFT|\[[A-Za-z][^]]*\]([^(]|$)' PRIVACY.md
 
 # the app shows the policy compiled into it, and links to the version in this commit

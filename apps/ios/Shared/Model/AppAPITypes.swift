@@ -1910,7 +1910,7 @@ struct ServerOperator: Identifiable, Equatable, Codable {
         operatorTag: .fourd2d,
         tradeName: "4D2D",
         legalName: nil,
-        serverDomains: ["4d2d.example"],
+        serverDomains: ["4d2d.me"],
         conditionsAcceptance: .accepted(acceptedAt: nil, autoAccepted: false),
         enabled: true,
         smpRoles: ServerRoles(storage: true, proxy: true, names: true),

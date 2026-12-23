@@ -461,8 +461,8 @@ struct RTCIceServer: Codable, Equatable {
 }
 
 // the servers are expected in this format:
-// stuns:turn.4d2d.example:443?transport=tcp
-// turns:user:credential@turn.4d2d.example:443?transport=tcp
+// stuns:turn.4d2d.me:5349?transport=tcp
+// turns:user:credential@turn.4d2d.me:5349?transport=tcp
 func parseRTCIceServer(_ str: String) -> RTCIceServer? {
     var s = replaceScheme(str, "stun:")
     s = replaceScheme(s, "stuns:")
