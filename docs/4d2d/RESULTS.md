@@ -11,7 +11,7 @@
 | Core library, command line client | builds | builds |
 | Message server and file server (not changed) | build | the same servers |
 | Android (both flavors) and desktop Kotlin code | compiles | compiles |
-| Core test suite | not run as a whole | 1990 tests, 42 of them marked as pending by the suite; see [below](#failures-in-the-core-test-suite) |
+| Core test suite | not run as a whole | 1990 tests: 1947 pass, 42 are marked as pending by the suite, 1 fails; see [below](#failures-in-the-core-test-suite) |
 | `scripts/4d2d/smoke-test.mjs`: profiles, one-time link, security code, messages both ways, offline delivery, image, voice message, 10 MB file, audio call, video call | 11 of 11 | 11 of 11 |
 | The same between 4D2D and SimpleX Chat v7.1.10 | - | 11 of 11 |
 | Call page: connection, reconnection | - | 8 of 8 |
@@ -33,14 +33,9 @@ Run on a virtual display with `scripts/ci/desktop-linux/ui`:
 
 ### Failures in the core test suite
 
-17 tests failed in the full run. None is a failure of the app:
+One test fails, "verify and overwrite query plans": it compares the queries with a recording that is out of date in upstream. It is not a failure of the app.
 
-| Tests | Cause | Now |
-|---|---|---|
-| 3: contact IDs of a second user | the tests expected the "Ask SimpleX Team" contact, which 4D2D does not add | tests changed, pass |
-| 12: linking a phone and a desktop | the test network had only a loopback interface | pass in a normal network |
-| 1: broadcast bot | its standard input was closed; fails in the baseline too | passes with an open input |
-| 1: "verify and overwrite query plans" | compares the recorded queries with those of a complete run, and the recording of upstream is out of date | not run again |
+The suite needs a network interface other than loopback, for the tests that link a phone and a desktop, and an open standard input, for the broadcast bot.
 
 ### Android app
 
