@@ -32,6 +32,7 @@ fun CIChatLinkHeader(
       ProfileImage(
         size = 45.dp,
         image = chatLink.image,
+        name = chatLink.displayName,
         icon = chatLink.iconRes,
         color = if (isInDarkTheme()) FileDark else FileLight,
         modifier = Modifier.centeredIn(54.dp)

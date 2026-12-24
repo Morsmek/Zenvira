@@ -24,6 +24,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.UriHandler
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.TextStyle
@@ -58,7 +60,11 @@ fun ChatInfoImage(chatInfo: ChatInfo, size: Dp, iconColor: Color = MaterialTheme
       is ChatInfo.ContactRequest -> peerTypeIcon(chatInfo.contactRequest.profile.peerType)
       else -> MR.images.ic_account_circle_filled
     }
-  ProfileImage(size, chatInfo.image, icon, if (chatInfo is ChatInfo.Local) NoteFolderIconColor else iconColor, modifier = modifier)
+  val name = when (chatInfo) {
+    is ChatInfo.Direct, is ChatInfo.Group, is ChatInfo.Local, is ChatInfo.ContactRequest -> chatInfo.displayName
+    else -> null
+  }
+  ProfileImage(size, chatInfo.image, icon, iconColor, modifier = modifier, name = name)
 }
 
 @Composable
@@ -79,10 +85,13 @@ fun ProfileImage(
   backgroundColor: Color? = null,
   blurred: Boolean = false,
   async: Boolean = false,
-  modifier: Modifier = Modifier
+  modifier: Modifier = Modifier,
+  name: String? = null
 ) {
   Box(modifier.size(size)) {
-    if (image == null) {
+    if (image == null && name != null) {
+      NamedAvatar(name, icon, size, blurred)
+    } else if (image == null) {
       val iconToReplace = when (icon) {
         MR.images.ic_account_circle_filled -> AccountCircleFilled
         MR.images.ic_supervised_user_circle_filled -> SupervisedUserCircleFilled
@@ -124,6 +133,44 @@ fun ProfileImage(
         )
       }
     }
+  }
+}
+
+@Composable
+private fun NamedAvatar(name: String, icon: ImageResource, size: Dp, blurred: Boolean) {
+  val initials = if (icon == MR.images.ic_account_circle_filled) nameInitials(name) else null
+  val description = stringResource(MR.strings.icon_descr_profile_image_placeholder)
+  Box(
+    Modifier.fillMaxSize().profileIconShape(size, blurred).background(avatarColor(name)).clearAndSetSemantics { contentDescription = description },
+    contentAlignment = Alignment.Center
+  ) {
+    if (initials != null) {
+      val fontSize = with(LocalDensity.current) { (size * 0.36f).toSp() }
+      Text(initials, color = AvatarContentColor, fontSize = fontSize, lineHeight = fontSize, fontWeight = FontWeight.SemiBold, maxLines = 1, softWrap = false)
+    } else {
+      Icon(painterResource(avatarGlyph(icon)), null, Modifier.size(size * 0.54f), tint = AvatarContentColor)
+    }
+  }
+}
+
+private fun avatarGlyph(icon: ImageResource): ImageResource = when (icon) {
+  MR.images.ic_account_circle_filled -> MR.images.ic_person_filled
+  MR.images.ic_supervised_user_circle_filled -> MR.images.ic_group_filled
+  MR.images.ic_avatar_channel -> MR.images.ic_bigtop_updates
+  MR.images.ic_avatar_business -> MR.images.ic_work_filled
+  MR.images.ic_avatar_folder -> MR.images.ic_folder_closed_filled
+  else -> icon
+}
+
+// The first letters of the first and the last word, or null if the name has no letters or digits, e.g. only emoji
+fun nameInitials(name: String): String? {
+  val letters = name.trim().split(Regex("\\s+")).mapNotNull { word ->
+    word.codePoints().toArray().firstOrNull { Character.isLetterOrDigit(it) }?.let { String(Character.toChars(it)).uppercase() }
+  }
+  return when (letters.size) {
+    0 -> null
+    1 -> letters.first()
+    else -> letters.first() + letters.last()
   }
 }
 
@@ -310,11 +357,11 @@ private fun Modifier.insetTo(ratio: Float): Modifier = layout { measurable, cons
 }
 
 @Composable
-fun profileImageShape(image: String?, size: Dp): Shape {
+fun profileImageShape(size: Dp): Shape {
   val percent = remember { appPreferences.profileImageCornerRadius.state }
   val r = max(0f, percent.value)
   return when {
-    image == null || r >= 50 -> CircleShape
+    r >= 50 -> CircleShape
     r <= 0 -> InsetSquareShape(squareToCircleRatio, 0.dp)
     else -> {
       val ratio = squareToCircleRatio + r * radiusFactor
@@ -331,8 +378,8 @@ private class InsetSquareShape(private val ratio: Float, private val radius: Dp)
 }
 
 @Composable
-fun AvatarClickArea(image: String?, size: Dp, modifier: Modifier, onClick: () -> Unit) {
-  Box(modifier.clip(profileImageShape(image, size)).clickable(onClick = onClick))
+fun AvatarClickArea(size: Dp, modifier: Modifier, onClick: () -> Unit) {
+  Box(modifier.clip(profileImageShape(size)).clickable(onClick = onClick))
 }
 
 @Preview

@@ -345,6 +345,7 @@ private suspend fun planAndConnectTask(
                 ProfileImage(
                   size = alertProfileImageSize,
                   image = groupSLinkData.groupProfile.image,
+                  name = groupSLinkData.groupProfile.displayName,
                   icon = MR.images.ic_avatar_channel
                 )
               },
@@ -372,6 +373,7 @@ private suspend fun planAndConnectTask(
                 ProfileImage(
                   size = alertProfileImageSize,
                   image = groupSLinkData.groupProfile.image,
+                  name = groupSLinkData.groupProfile.displayName,
                   icon = MR.images.ic_supervised_user_circle_filled
                 )
               },
@@ -524,6 +526,7 @@ private fun showOpenKnownContactAlert(chatModel: ChatModel, rhId: Long?, close: 
       ProfileImage(
         size = alertProfileImageSize,
         image = contact.profile.image,
+        name = contact.profile.displayName,
         icon = contact.chatIconName
       )
     },
@@ -651,6 +654,7 @@ private fun showOpenKnownGroupAlert(chatModel: ChatModel, rhId: Long?, close: ((
       ProfileImage(
         size = alertProfileImageSize,
         image = groupInfo.groupProfile.image,
+        name = groupInfo.groupProfile.displayName,
         icon = groupInfo.chatIconName
       )
     },
@@ -715,6 +719,7 @@ fun showPrepareContactAlert(
       ProfileImage(
         size = alertProfileImageSize,
         image = contactShortLinkData.profile.image,
+        name = contactShortLinkData.profile.displayName,
         icon =
           if (contactShortLinkData.business) MR.images.ic_avatar_business
           else peerTypeIcon(contactShortLinkData.profile.peerType)
@@ -767,6 +772,7 @@ fun showPrepareGroupAlert(
       ProfileImage(
         size = alertProfileImageSize,
         image = groupShortLinkData.groupProfile.image,
+        name = groupShortLinkData.groupProfile.displayName,
         icon = if (isChannel) MR.images.ic_avatar_channel else MR.images.ic_supervised_user_circle_filled
       )
     },

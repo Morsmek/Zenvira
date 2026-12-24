@@ -98,7 +98,7 @@ If you start receiving too many requests via this address it is always safe to r
 
 To connect via a 1-time link or a 4D2D address that you received:
 
-- Tap the pencil button, then "Scan / Paste link" (iOS), "Paste link / Scan"
+- Tap **New chat** (the pencil button on iOS), then "Scan / Paste link" (iOS), "Paste link / Scan"
   (Android) or "Paste link" (desktop), and paste the link, or scan its QR code
   on iOS and Android. You can also paste the link into the search field of the
   chat list, or tap the link in a message.

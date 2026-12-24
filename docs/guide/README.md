@@ -75,17 +75,17 @@ To join a group via a link:
 ### Connect to friends
 
 - Tell your friends to install 4D2D, or any other app of the SimpleX network, such as SimpleX Chat
-- Create a one-time link for each of your friends by tapping the pencil button
-  (in the bottom right corner, or in the top right corner on iOS when the
-  toolbar is at the top).
+- Create a one-time link for each of your friends by tapping **New chat** in
+  the top right corner (the pencil button on iOS, or when the toolbar is at the
+  bottom).
 - Tap "Create 1-time link".
 - Share each link with a different friend, or alternatively let them scan a QR code.
 - You can optionally set a different contact name for each link, to know when
   they connect who is who, if they use incognito mode, for example: swipe the
   pending connection in the chat list and tap "Name" (iOS), or long-press it
   (Android) or right-click it (desktop) and choose "Set contact name".
-- To use your link or QR code, tell your friends to tap the pencil button and
-  then tap on "Scan / Paste link" (iOS), "Paste link / Scan" (Android) or "Paste
+- To use your link or QR code, tell your friends to tap **New chat** (the
+  pencil button on iOS) and then tap on "Scan / Paste link" (iOS), "Paste link / Scan" (Android) or "Paste
   link" (desktop).
 - They can either scan QR code (iOS and Android) or paste the link, then tap
   "Open new chat" and "Connect", see [Connect via a link or a
@@ -99,8 +99,12 @@ You can also create a [long-term contact address](./app-settings.md#your-simplex
 
 ### Explore the app
 
-Tap your profile image in the chat list toolbar to open the menu with your chat
-profiles, your 4D2D address, chat preferences and the app settings.
+Tap your profile image in the chat list toolbar, or your profile name at the
+bottom of the chat list on desktop, to open the menu with your chat profiles, your 4D2D address, chat preferences and the app settings.
+
+On Android and desktop, favorite chats are shown at the top of the chat list. To
+add a chat there, long-press it (Android) or right-click it (desktop) and choose
+**Favorite**.
 
 Most app settings are shared for all profiles, but some settings are specific to chat profile.
 

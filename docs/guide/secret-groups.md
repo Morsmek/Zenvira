@@ -11,7 +11,7 @@ them from there. For large audiences, use [channels](./channels.md).
 
 ## Creating a group
 
-- Tap on the pencil button in the lower right-hand of the chat list.
+- Tap on **New chat** in the chat list (the pencil button on iOS).
 - Tap on "Create group".
 - Enter group display name.
 - Tap on "Create group".

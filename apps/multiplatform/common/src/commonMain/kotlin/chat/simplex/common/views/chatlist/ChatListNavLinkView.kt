@@ -34,7 +34,7 @@ import kotlinx.coroutines.*
 
 // Spec: spec/client/chat-list.md#ChatListNavLinkView
 @Composable
-fun ChatListNavLinkView(chat: Chat, nextChatSelected: State<Boolean>) {
+fun ChatListNavLinkView(chat: Chat) {
   val showMenu = remember { mutableStateOf(false) }
   val showMarkRead = remember(chat.chatStats.unreadCount, chat.chatStats.unreadChat) {
     chat.chatStats.unreadCount > 0 || chat.chatStats.unreadChat
@@ -79,7 +79,6 @@ fun ChatListNavLinkView(chat: Chat, nextChatSelected: State<Boolean>) {
         showMenu,
         disabled,
         selectedChat,
-        nextChatSelected,
       )
     }
     is ChatInfo.Group -> {
@@ -99,7 +98,6 @@ fun ChatListNavLinkView(chat: Chat, nextChatSelected: State<Boolean>) {
         showMenu,
         disabled,
         selectedChat,
-        nextChatSelected,
       )
     }
     is ChatInfo.Local -> {
@@ -119,7 +117,6 @@ fun ChatListNavLinkView(chat: Chat, nextChatSelected: State<Boolean>) {
         showMenu,
         disabled,
         selectedChat,
-        nextChatSelected,
       )
     }
     is ChatInfo.ContactRequest ->
@@ -138,7 +135,6 @@ fun ChatListNavLinkView(chat: Chat, nextChatSelected: State<Boolean>) {
         showMenu,
         disabled,
         selectedChat,
-        nextChatSelected,
       )
     is ChatInfo.ContactConnection ->
       ChatListNavLinkLayout(
@@ -158,7 +154,6 @@ fun ChatListNavLinkView(chat: Chat, nextChatSelected: State<Boolean>) {
         showMenu,
         disabled,
         selectedChat,
-        nextChatSelected,
       )
     is ChatInfo.InvalidJSON ->
       ChatListNavLinkLayout(
@@ -174,7 +169,6 @@ fun ChatListNavLinkView(chat: Chat, nextChatSelected: State<Boolean>) {
         showMenu,
         disabled,
         selectedChat,
-        nextChatSelected,
       )
   }
 }
@@ -608,7 +602,7 @@ fun ContactConnectionMenuItems(rhId: Long?, chatInfo: ChatInfo.ContactConnection
 @Composable
 private fun InvalidDataView() {
   Row {
-    ProfileImage(60.dp, null, MR.images.ic_account_circle_filled, MaterialTheme.colors.secondary, modifier = Modifier.centeredIn(72.dp))
+    ProfileImage(CHAT_LIST_AVATAR_SIZE, null, MR.images.ic_account_circle_filled, MaterialTheme.colors.secondary)
     Column(
       modifier = Modifier
         .padding(horizontal = 8.dp)
@@ -1027,7 +1021,6 @@ expect fun ChatListNavLinkLayout(
   showMenu: MutableState<Boolean>,
   disabled: Boolean,
   selectedChat: State<Boolean>,
-  nextChatSelected: State<Boolean>,
 )
 
 @Preview/*(
@@ -1070,7 +1063,6 @@ fun PreviewChatListNavLinkDirect() {
       showMenu = remember { mutableStateOf(false) },
       disabled = false,
       selectedChat = remember { mutableStateOf(false) },
-      nextChatSelected = remember { mutableStateOf(false) },
     )
   }
 }
@@ -1115,7 +1107,6 @@ fun PreviewChatListNavLinkGroup() {
       showMenu = remember { mutableStateOf(false) },
       disabled = false,
       selectedChat = remember { mutableStateOf(false) },
-      nextChatSelected = remember { mutableStateOf(false) },
     )
   }
 }
@@ -1137,7 +1128,6 @@ fun PreviewChatListNavLinkContactRequest() {
       showMenu = remember { mutableStateOf(false) },
       disabled = false,
       selectedChat = remember { mutableStateOf(false) },
-      nextChatSelected = remember { mutableStateOf(false) },
     )
   }
 }

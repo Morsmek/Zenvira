@@ -339,12 +339,7 @@ private fun ModalData.NewChatSheetLayout(
         NoFilteredContactsItem()
       }
       itemsIndexed(filteredContactChats) { index, chat ->
-        val nextChatSelected = remember(chat.id, filteredContactChats) {
-          derivedStateOf {
-            chatModel.chatId.value != null && filteredContactChats.getOrNull(index + 1)?.id == chatModel.chatId.value
-          }
-        }
-        ContactListNavLinkView(chat, nextChatSelected, showDeletedChatIcon = true)
+        ContactListNavLinkView(chat, showDeletedChatIcon = true)
       }
       if (appPlatform.isAndroid) {
         item {
@@ -428,12 +423,7 @@ private fun ModalData.NewChatSheetLayout(
         NoFilteredContactsItem()
       }
       itemsIndexed(filteredContactChats) { index, chat ->
-        val nextChatSelected = remember(chat.id, filteredContactChats) {
-          derivedStateOf {
-            chatModel.chatId.value != null && filteredContactChats.getOrNull(index + 1)?.id == chatModel.chatId.value
-          }
-        }
-        ContactListNavLinkView(chat, nextChatSelected, showDeletedChatIcon = true)
+        ContactListNavLinkView(chat, showDeletedChatIcon = true)
       }
       if (appPlatform.isAndroid) {
         item {
@@ -750,12 +740,7 @@ private fun ModalData.DeletedContactsView(rh: RemoteHostInfo?, closeDeletedChats
         }
 
         itemsIndexed(filteredContactChats) { index, chat ->
-          val nextChatSelected = remember(chat.id, filteredContactChats) {
-            derivedStateOf {
-              chatModel.chatId.value != null && filteredContactChats.getOrNull(index + 1)?.id == chatModel.chatId.value
-            }
-          }
-          ContactListNavLinkView(chat, nextChatSelected, showDeletedChatIcon = false)
+          ContactListNavLinkView(chat, showDeletedChatIcon = false)
         }
         if (appPlatform.isAndroid) {
           item {

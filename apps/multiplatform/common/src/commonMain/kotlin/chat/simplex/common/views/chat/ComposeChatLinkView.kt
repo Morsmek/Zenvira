@@ -30,7 +30,7 @@ fun ComposeChatLinkView(
       .padding(start = 8.dp, top = 6.dp, bottom = 6.dp),
     verticalAlignment = Alignment.CenterVertically
   ) {
-    ProfileImage(size = 45.dp, image = chatLink.image, icon = chatLink.iconRes, modifier = Modifier.centeredIn(54.dp))
+    ProfileImage(size = 45.dp, image = chatLink.image, name = chatLink.displayName, icon = chatLink.iconRes, modifier = Modifier.centeredIn(54.dp))
     Column(
       Modifier.fillMaxWidth().weight(1f).padding(horizontal = 8.dp)
     ) {

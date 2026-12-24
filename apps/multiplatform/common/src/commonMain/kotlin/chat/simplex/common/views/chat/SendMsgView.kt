@@ -174,7 +174,7 @@ fun SendMsgView(
         }
         else -> {
           val cs = composeState.value
-          val icon = if (cs.editing || cs.liveMessage != null) painterResource(MR.images.ic_check_filled) else painterResource(MR.images.ic_arrow_upward)
+          val icon = if (cs.editing || cs.liveMessage != null) painterResource(MR.images.ic_check_filled) else painterResource(MR.images.ic_send)
           val showDropdown = rememberSaveable { mutableStateOf(false) }
 
           @Composable
@@ -483,14 +483,13 @@ private fun SendMsgButton(
     Icon(
       icon,
       stringResource(MR.strings.icon_descr_send_message),
-      tint = Color.White,
+      tint = if (enabled) contentColorOn(sendButtonColor) else MaterialTheme.colors.secondary,
       modifier = Modifier
         .size(sizeDp.value.dp)
-        .padding(4.dp)
         .alpha(alpha.value)
-        .clip(CircleShape)
-        .background(if (enabled) sendButtonColor else MaterialTheme.colors.secondary.copy(alpha = 0.75f))
-        .padding(3.dp)
+        .clip(RoundedCornerShape(11.dp))
+        .background(if (enabled) sendButtonColor else OutlineColor)
+        .padding(8.dp)
     )
   }
 }

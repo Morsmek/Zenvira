@@ -76,7 +76,7 @@ fun IncomingCallInfo(invitation: RcvCallInvitation, chatModel: ChatModel) {
   @Composable fun CallIcon(icon: Painter, descr: String) = Icon(icon, descr, tint = SimplexGreen)
   Row(verticalAlignment = Alignment.CenterVertically) {
     if (chatModel.users.size > 1) {
-      ProfileImage(size = 27.dp, image = invitation.user.profile.image, color = MaterialTheme.colors.secondaryVariant, modifier = Modifier.centeredIn(32.dp))
+      ProfileImage(size = 27.dp, image = invitation.user.profile.image, name = invitation.user.displayName, color = MaterialTheme.colors.secondaryVariant, modifier = Modifier.centeredIn(32.dp))
       Spacer(Modifier.width(4.dp))
     }
     if (invitation.callType.media == CallMediaType.Video) CallIcon(painterResource(MR.images.ic_videocam_filled), stringResource(MR.strings.icon_descr_video_call))

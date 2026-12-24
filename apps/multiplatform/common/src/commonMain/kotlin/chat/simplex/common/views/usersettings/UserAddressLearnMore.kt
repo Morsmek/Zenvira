@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.sp
 import chat.simplex.common.platform.ColumnWithScrollBar
 import chat.simplex.common.platform.chatModel
 import chat.simplex.common.ui.theme.DEFAULT_PADDING
+import chat.simplex.common.ui.theme.contentColorOn
 import chat.simplex.common.ui.theme.DEFAULT_PADDING_HALF
 import dev.icerock.moko.resources.compose.stringResource
 import chat.simplex.common.views.helpers.*
@@ -69,7 +70,7 @@ fun UserAddressLearnMore(showCreateAddressButton: Boolean = false) {
           contentPadding = PaddingValues(horizontal =  DEFAULT_PADDING * 2, vertical = DEFAULT_PADDING),
           colors = ButtonDefaults.buttonColors(MaterialTheme.colors.primary, disabledBackgroundColor = MaterialTheme.colors.secondary)
         ) {
-          Text(stringResource(MR.strings.create_simplex_address), style = MaterialTheme.typography.h2, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Medium)
+          Text(stringResource(MR.strings.create_simplex_address), style = MaterialTheme.typography.h2, color = contentColorOn(MaterialTheme.colors.primary), fontSize = 18.sp, fontWeight = FontWeight.Medium)
         }
 
         val closeAll = { ModalManager.start.closeModals() }

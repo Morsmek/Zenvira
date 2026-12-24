@@ -14,8 +14,8 @@ screen shows its encryption status.
 
 1. Tap on a contact.
 2. Tap on the phone icon to the right of your contact's name in the chat toolbar,
-   and choose **Audio call**. The chat toolbar is at the top of the screen on
-   iOS, and at the bottom on Android and desktop by default.
+   and choose **Audio call**. The chat toolbar is at the top of the screen,
+   or at the bottom on Android and desktop with reachable toolbars.
 
 The phone icon is shown when the contact is connected and the **Audio/video
 calls** preference allows calls with this contact. Calls are allowed by default.

@@ -9,8 +9,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import chat.simplex.common.model.*
@@ -153,7 +151,7 @@ fun AvatarLists() = SimpleXTheme {
     ShareListNavLinkView(chat(ChatInfo.Local.sampleData), ChatModel, isMediaOrFileAttachment = false, isVoice = false, hasSimplexLink = false)
     ContactPreviewView(chat(ChatInfo.Direct(contact(1, "alice", null))), disabled = false, showDeletedChatIcon = false)
     ContactPreviewView(chat(ChatInfo.Direct(contact(2, "bob", PHOTO_ORANGE))), disabled = false, showDeletedChatIcon = false)
-    ChatListNavLinkView(chat(ChatInfo.InvalidJSON("{}", createdAt = previewDate, updatedAt = previewDate)), remember { mutableStateOf(false) })
+    ChatListNavLinkView(chat(ChatInfo.InvalidJSON("{}", createdAt = previewDate, updatedAt = previewDate)))
     UserPickerUsersSection(
       listOf(UserInfo(user(1, "alice", null, active = true), 0), UserInfo(user(2, "bob", PHOTO_ORANGE, active = false), 3)),
       MaterialTheme.colors.secondaryVariant,

@@ -333,8 +333,8 @@ fun chatItemSender(
     cItem.channelIsSender && chatInfo is ChatInfo.Group ->
       ChatItemSender(chatInfo.chatViewName, null, stringResource(MR.strings.channel_role_label), dir.sent) {
         Box {
-          ProfileImage(imageSize, chatInfo.groupInfo.image, chatInfo.groupInfo.chatIconName, backgroundColor = MaterialTheme.colors.background)
-          AvatarClickArea(chatInfo.groupInfo.image, imageSize, Modifier.matchParentSize()) { showChatInfo() }
+          ProfileImage(imageSize, chatInfo.groupInfo.image, chatInfo.groupInfo.chatIconName, name = chatInfo.groupInfo.displayName)
+          AvatarClickArea(imageSize, Modifier.matchParentSize()) { showChatInfo() }
         }
       }
     dir is CIDirection.DirectRcv ->
@@ -351,7 +351,7 @@ fun chatItemSender(
       ) {
         Box {
           MemberImage(member, imageSize)
-          AvatarClickArea(member.image, imageSize, Modifier.matchParentSize()) { showMemberInfo(chatInfo.groupInfo, member) }
+          AvatarClickArea(imageSize, Modifier.matchParentSize()) { showMemberInfo(chatInfo.groupInfo, member) }
         }
       }
     }

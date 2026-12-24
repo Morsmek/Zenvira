@@ -28,7 +28,7 @@ fun onRequestAccepted(chat: Chat) {
 }
 
 @Composable
-fun ContactListNavLinkView(chat: Chat, nextChatSelected: State<Boolean>, showDeletedChatIcon: Boolean) {
+fun ContactListNavLinkView(chat: Chat, showDeletedChatIcon: Boolean) {
     val showMenu = remember { mutableStateOf(false) }
     val rhId = chat.remoteHostId
     val disabled = chatModel.chatRunning.value == false || chatModel.deletedChats.value.contains(rhId to chat.chatInfo.id)
@@ -100,7 +100,6 @@ fun ContactListNavLinkView(chat: Chat, nextChatSelected: State<Boolean>, showDel
                 showMenu,
                 disabled,
                 selectedChat,
-                nextChatSelected,
             )
         }
         is ChatInfo.ContactRequest -> {
@@ -132,8 +131,7 @@ fun ContactListNavLinkView(chat: Chat, nextChatSelected: State<Boolean>, showDel
                 },
                 showMenu,
                 disabled,
-                selectedChat,
-                nextChatSelected)
+                selectedChat)
         }
         else -> {}
     }

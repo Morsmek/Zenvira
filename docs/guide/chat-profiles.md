@@ -33,8 +33,8 @@ profiles". Tap the profile to use it, or choose "Unhide" to unhide it.
 
 ## Switching between profiles
 
-- Tap on your user profile image in the lower left-hand of the screen (upper
-  left, when the toolbar is at the top).
+- Tap on your user profile image in the upper left-hand of the screen, or on
+  your profile in the lower left-hand on desktop.
 - Select which profile you want to use.
 
 You can also switch profile via "Your chat profiles" in the same menu.

@@ -144,7 +144,7 @@ fun ComposeContextProfilePickerView(
       horizontalArrangement = Arrangement.SpaceBetween,
       verticalAlignment = Alignment.CenterVertically
     ) {
-      ProfileImage(size = 35.dp, image = user.image, modifier = Modifier.centeredIn(USER_ROW_AVATAR_SIZE))
+      ProfileImage(size = 35.dp, image = user.image, name = user.displayName, modifier = Modifier.centeredIn(USER_ROW_AVATAR_SIZE))
       TextIconSpaced(false)
       NameWithBadge(
         user.chatViewName,

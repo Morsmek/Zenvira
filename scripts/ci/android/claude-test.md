@@ -37,7 +37,7 @@ Your working directory is where your output goes. `ui shot <name>` saves `screen
 
 - "seeded notes" is still listed;
 - the search field is in the top half of the screen (y under 1200), and "Add list" is just below it;
-- nothing is cut off, overlapping or garbled. "Start new chat" is now a floating button at the bottom right, drawn over whatever the list shows there: note what it covers, but that alone is not a failure.
+- nothing is cut off, overlapping or garbled. "New chat" is now a button at the top right.
 
 **D. Sending images in "seeded notes".**
 

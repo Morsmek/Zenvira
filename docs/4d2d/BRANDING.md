@@ -38,11 +38,18 @@ The logo has silver digits and navy letters D, with a speech bubble inside each 
 | App icons | 4D above 2D, on white, or on dark navy |
 | Notifications, tray, icon of the preset servers | the second letter D, with two dots |
 
-| Color | Light theme | Dark themes |
-|---|---|---|
-| Buttons, links | navy `#2F3E70` | light blue `#8598DB` |
-| Sent messages | `#E7EAF4` | `#1E2540`, and `#27325A` in the theme "4D2D" |
-| Background | white | `#141A33` in the theme "4D2D", which is the default in dark mode |
+| Color | Light theme | Theme "4D2D" | Other dark themes |
+|---|---|---|---|
+| Buttons, links | navy `#2F3E70` | light blue `#A8C7FF` | light blue `#A8C7FF` |
+| Sent messages | `#DCE7FD` | `#1F3B5D` | `#1E2540` |
+| Received messages | `#F1F4FA`, on the wallpaper `#E6ECF7` | `#1A2742` | gray |
+| Background | white | `#111C33` | `#121212`, black |
+
+The theme "4D2D" is the default. Text and icons on the button color are made with `contentColorOn`, as this color is dark in the light theme and light in the others, and users can change it.
+
+Profiles without an image have a tile in one of the pastel `avatarColors` of `Color.kt`, chosen by the name, with initials for people and an icon for groups, channels and bots.
+
+The iOS app still has the previous colors, `#8598DB` and `#141A33`, and layout.
 
 To change the logo, replace `logo.png` and the outlines in `generate-assets.py`, and run the script. Upstream's optional onboarding illustrations (`SIMPLEX_ASSETS`) are proprietary; without them the apps show a gradient with an icon.
 

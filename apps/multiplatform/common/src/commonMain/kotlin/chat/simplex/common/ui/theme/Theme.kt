@@ -692,7 +692,7 @@ val DarkColorPaletteApp = AppColors(
 val LightColorPalette = lightColors(
   primary = BrandNavy,  // If this value changes also need to update BRAND_COLOR in scripts/4d2d/rebrand-strings.py
   primaryVariant = BrandNavy,
-  secondary = HighOrLowlight,
+  secondary = Color(0xFF66718A),
   secondaryVariant = LightGray,
   error = Color.Red,
 //  background = Color.White,
@@ -704,34 +704,34 @@ val LightColorPalette = lightColors(
 )
 val LightColorPaletteApp = AppColors(
   title = BrandNavy,
-  primaryVariant2 = Color(0xFFE7EAF4),
-  sentMessage = Color(0xFFE7EAF4),
-  sentQuote = Color(0xFFD4DAEB),
-  receivedMessage = Color(0xfff5f5f6),
-  receivedQuote = Color(0xffececee),
+  primaryVariant2 = Color(0xFFDCE7FD),
+  sentMessage = Color(0xFFDCE7FD),
+  sentQuote = Color(0xFFC6D7F8),
+  receivedMessage = Color(0xFFF1F4FA),
+  receivedQuote = Color(0xFFE3E9F4),
 )
 
 val SimplexColorPalette = darkColors(
   primary = BrandBlue,  // If this value changes also need to update BRAND_COLOR in scripts/4d2d/rebrand-strings.py
-  primaryVariant = Color(0xFF4A5D9E),
-  secondary = HighOrLowlight,
-  secondaryVariant = Color(0xFF303A5E),
-  background = Color(0xFF141A33),
+  primaryVariant = BrandBlue,
+  secondary = Color(0xFF9FAECB),
+  secondaryVariant = Color(0xFF2A3C5E),
+  background = Color(0xFF111C33),
   //  surface = Color.Black,
   //  background = Color(0xFF121212),
-  surface = Color(0xFF1B2344),
-  error = Color.Red,
-//  onBackground = Color(0xFFFFFBFA),
-//  onSurface = Color(0xFFFFFBFA),
+  surface = Color(0xFF17243F),
+  error = Color(0xFFFF6B6B),
+  onBackground = Color(0xFFF0F4FF),
+  onSurface = Color(0xFFF0F4FF),
   //  onError: Color = Color.Black,
 )
 val SimplexColorPaletteApp = AppColors(
-  title = BrandSilver,
-  primaryVariant2 = Color(0xFF27325A),
-  sentMessage = Color(0xFF27325A),
-  sentQuote = Color(0xFF36447A),
-  receivedMessage = Color(0xff232A42),
-  receivedQuote = Color(0xff343C58),
+  title = Color(0xFFF0F4FF),
+  primaryVariant2 = Color(0xFF1F3B5D),
+  sentMessage = Color(0xFF1F3B5D),
+  sentQuote = Color(0xFF2C4F79),
+  receivedMessage = Color(0xFF1A2742),
+  receivedQuote = Color(0xFF273859),
 )
 
 val BlackColorPalette = darkColors(

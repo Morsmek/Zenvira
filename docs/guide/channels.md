@@ -8,8 +8,8 @@ channel, and subscribers read the posts. Anyone with the channel link can
 subscribe.
 
 Most channel settings are in the channel's chat info: tap the channel name in
-the chat toolbar. The chat toolbar is at the top on iOS and at the bottom by
-default on Android and desktop.
+the chat toolbar. The chat toolbar is at the top, or at the bottom on
+Android and desktop with reachable toolbars.
 
 ## How channels work
 
@@ -37,7 +37,7 @@ signature. Messages can also be signed, see [Message signing](#message-signing).
 
 ## Create a channel
 
-1. Tap the pencil button in the chat list, then tap **Create public channel**.
+1. Tap **New chat** in the chat list (the pencil button on iOS), then tap **Create public channel**.
 2. Tap the picture to add a channel image, and enter the channel name.
 3. Tap **Create public channel**.
 

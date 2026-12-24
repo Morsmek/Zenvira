@@ -945,7 +945,8 @@ fun MemberProfileImage(
     backgroundColor = backgroundColor,
     blurred = mem.blocked,
     async = async,
-    modifier = modifier
+    modifier = modifier,
+    name = mem.displayName
   )
 }
 

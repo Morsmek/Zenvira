@@ -139,7 +139,6 @@ fun UserPicker(
     }
   }
 
-  val oneHandUI = remember { appPrefs.oneHandUI.state }
   val iconColor = MaterialTheme.colors.secondaryVariant
   val background = if (appPlatform.isAndroid) MaterialTheme.colors.background.mixWith(MaterialTheme.colors.onBackground, alpha = 1 - userPickerAlpha()) else MaterialTheme.colors.surface
   PlatformUserPicker(
@@ -147,7 +146,7 @@ fun UserPicker(
       .height(IntrinsicSize.Min)
       .fillMaxWidth()
       .then(if (newChat.isVisible()) Modifier.shadow(8.dp, clip = true, ambientColor = background) else Modifier)
-      .padding(top = if (appPlatform.isDesktop && oneHandUI.value) 7.dp else 0.dp)
+      .padding(top = if (appPlatform.isDesktop) 7.dp else 0.dp)
       .background(background)
       .padding(bottom = USER_PICKER_SECTION_SPACING - DEFAULT_MIN_SECTION_ITEM_PADDING_VERTICAL),
     pickerState = userPickerState
@@ -455,7 +454,7 @@ fun UserProfilePickerItem(
           ) {
             Text(
               unreadCountStr(unreadCount),
-              color = Color.White,
+              color = contentColorOn(if (u.showNtfs) MaterialTheme.colors.primaryVariant else MaterialTheme.colors.secondary),
               fontSize = 10.sp,
               modifier = Modifier
                 .background(if (u.showNtfs) MaterialTheme.colors.primaryVariant else MaterialTheme.colors.secondary, shape = CircleShape)
@@ -490,6 +489,7 @@ fun UserProfileRow(u: User, enabled: Boolean = remember { chatModel.chatRunning 
   ) {
     ProfileImage(
       image = u.image,
+      name = u.displayName,
       size = 45.dp * fontSizeSqrtMultiplier,
       modifier = Modifier.centeredIn(54.dp * fontSizeSqrtMultiplier)
     )
@@ -664,7 +664,7 @@ fun HostDisconnectButton(onClick: (() -> Unit)?) {
 fun BoxScope.userUnreadBadge(unreadCount: Int, userMuted: Boolean, hasPadding: Boolean) {
   Text(
     if (unreadCount > 0) unreadCountStr(unreadCount) else "",
-    color = Color.White,
+    color = contentColorOn(if (userMuted) MaterialTheme.colors.primaryVariant else MaterialTheme.colors.secondary),
     fontSize = 10.sp,
     style = TextStyle(textAlign = TextAlign.Center),
     modifier = Modifier

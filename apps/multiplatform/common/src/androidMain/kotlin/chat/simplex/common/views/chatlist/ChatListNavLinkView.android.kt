@@ -2,10 +2,10 @@ package chat.simplex.common.views.chatlist
 
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.Divider
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import chat.simplex.common.platform.onRightClick
 import chat.simplex.common.views.helpers.*
@@ -18,9 +18,8 @@ actual fun ChatListNavLinkLayout(
   showMenu: MutableState<Boolean>,
   disabled: Boolean,
   selectedChat: State<Boolean>,
-  nextChatSelected: State<Boolean>,
 ) {
-  var modifier = Modifier.fillMaxWidth()
+  var modifier = Modifier.padding(horizontal = CHAT_LIST_ROW_MARGIN, vertical = 1.dp).fillMaxWidth().clip(ChatListRowShape)
 
   if (!disabled) modifier = modifier
     .combinedClickable(onClick = click, onLongClick = { showMenu.value = true })
@@ -29,8 +28,8 @@ actual fun ChatListNavLinkLayout(
     Row(
       modifier = Modifier
         .fillMaxWidth()
-        .padding(start = 8.dp, top = 8.dp, end = 12.dp, bottom = 8.dp),
-      verticalAlignment = Alignment.Top
+        .padding(CHAT_LIST_ROW_PADDING),
+      verticalAlignment = Alignment.CenterVertically
     ) {
       chatLinkPreview()
     }
@@ -38,5 +37,4 @@ actual fun ChatListNavLinkLayout(
       DefaultDropdownMenu(showMenu, dropdownMenuItems = dropdownMenuItems)
     }
   }
-  Divider(Modifier.padding(horizontal = 8.dp))
 }

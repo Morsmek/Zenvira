@@ -1459,7 +1459,7 @@ fun BoxScope.ChatInfoToolbar(
   }} else null
 
   DefaultAppBar(
-    navigationButton = { if (appPlatform.isAndroid || showSearch.value) { NavigationButtonBack(onBackClicked) }  },
+    navigationButton = if (appPlatform.isAndroid || showSearch.value) {{ NavigationButtonBack(onBackClicked) }} else null,
     title = { ChatInfoToolbarTitle(chatInfo) },
     onTitleClick = if (chatInfo is ChatInfo.Local) null else info,
     showSearch = showSearch.value,
@@ -1468,6 +1468,7 @@ fun BoxScope.ChatInfoToolbar(
     searchPlaceholder = searchPlaceholder,
     onSearchValueChanged = onSearchValueChanged,
     searchTrailingContent = searchTrailingContent,
+    centered = false,
     buttons = { barButtons.forEach { it() } }
   )
   Box(Modifier.fillMaxWidth().wrapContentSize(Alignment.TopEnd)) {
@@ -1602,8 +1603,7 @@ fun ChatInfoToolbarTitle(cInfo: ChatInfo, imageSize: Dp = 33.dp, imageBox: Dp = 
     }
     ChatInfoImage(cInfo, size = imageSize * fontSizeSqrtMultiplier, iconColor, modifier = Modifier.centeredIn(imageBox * fontSizeSqrtMultiplier))
     Column(
-      Modifier.padding(start = 8.dp),
-      horizontalAlignment = Alignment.CenterHorizontally
+      Modifier.padding(start = 8.dp)
     ) {
       Row(verticalAlignment = Alignment.CenterVertically) {
         if ((cInfo as? ChatInfo.Direct)?.contact?.verified == true) {
@@ -1617,6 +1617,15 @@ fun ChatInfoToolbarTitle(cInfo: ChatInfo, imageSize: Dp = 33.dp, imageBox: Dp = 
       if (cInfo.fullName != "" && cInfo.fullName != cInfo.displayName && cInfo.localAlias.isEmpty()) {
         Text(
           cInfo.fullName,
+          style = MaterialTheme.typography.body2,
+          color = MaterialTheme.colors.secondary,
+          maxLines = 1, overflow = TextOverflow.Ellipsis
+        )
+      } else if (cInfo is ChatInfo.Group && !cInfo.groupInfo.useRelays && cInfo.groupInfo.groupSummary.currentMembers > 1) {
+        Text(
+          String.format(stringResource(MR.strings.group_info_section_title_num_members), cInfo.groupInfo.groupSummary.currentMembers.toString()),
+          style = MaterialTheme.typography.body2,
+          color = MaterialTheme.colors.secondary,
           maxLines = 1, overflow = TextOverflow.Ellipsis
         )
       }
@@ -2124,7 +2133,7 @@ fun BoxScope.ChatItemsList(
                         val member = cItem.chatDir.groupMember
                         Box {
                           MemberImage(member, 31.dp * fontSizeSqrtMultiplier, Modifier.centeredIn(MEMBER_IMAGE_SIZE * fontSizeSqrtMultiplier))
-                          AvatarClickArea(member.image, 31.dp * fontSizeSqrtMultiplier, Modifier.centeredIn(MEMBER_IMAGE_SIZE * fontSizeSqrtMultiplier)) { showMemberInfo(chatInfo.groupInfo, member) }
+                          AvatarClickArea(31.dp * fontSizeSqrtMultiplier, Modifier.centeredIn(MEMBER_IMAGE_SIZE * fontSizeSqrtMultiplier)) { showMemberInfo(chatInfo.groupInfo, member) }
                         }
                         Box(modifier = Modifier.padding(top = 2.dp, start = 4.dp).chatItemOffset(cItem, itemSeparation.largeGap, revealed = revealed.value)) {
                           ChatItemViewShortHand(cItem, itemSeparation, range, false, dismissState.offset.value)
@@ -2204,10 +2213,10 @@ fun BoxScope.ChatItemsList(
                             31.dp * fontSizeSqrtMultiplier,
                             chatInfo.groupInfo.image,
                             chatInfo.groupInfo.chatIconName,
-                            backgroundColor = MaterialTheme.colors.background,
-                            modifier = Modifier.centeredIn(MEMBER_IMAGE_SIZE * fontSizeSqrtMultiplier)
+                            modifier = Modifier.centeredIn(MEMBER_IMAGE_SIZE * fontSizeSqrtMultiplier),
+                            name = chatInfo.groupInfo.displayName
                           )
-                          AvatarClickArea(chatInfo.groupInfo.image, 31.dp * fontSizeSqrtMultiplier, Modifier.centeredIn(MEMBER_IMAGE_SIZE * fontSizeSqrtMultiplier)) { showChatInfo() }
+                          AvatarClickArea(31.dp * fontSizeSqrtMultiplier, Modifier.centeredIn(MEMBER_IMAGE_SIZE * fontSizeSqrtMultiplier)) { showChatInfo() }
                         }
                         Box(modifier = Modifier.padding(top = 2.dp, start = 4.dp).chatItemOffset(cItem, itemSeparation.largeGap, revealed = revealed.value)) {
                           ChatItemViewShortHand(cItem, itemSeparation, range, false)
@@ -3108,14 +3117,21 @@ private fun ButtonRow(horizontalArrangement: Arrangement.Horizontal, content: @C
 
 @Composable
 private fun DateSeparator(date: Instant) {
-  Text(
-    text = getTimestampDateText(date),
-    Modifier.padding(vertical = DEFAULT_PADDING_HALF + 4.dp, horizontal = DEFAULT_PADDING_HALF).fillMaxWidth(),
-    fontSize = 14.sp,
-    fontWeight = FontWeight.Medium,
-    textAlign = TextAlign.Center,
-    color = MaterialTheme.colors.secondary
-  )
+  Row(
+    Modifier.padding(vertical = DEFAULT_PADDING_HALF + 4.dp, horizontal = DEFAULT_PADDING).fillMaxWidth(),
+    verticalAlignment = Alignment.CenterVertically
+  ) {
+    Divider(Modifier.weight(1f))
+    Text(
+      text = getTimestampDateText(date),
+      Modifier.padding(horizontal = 14.dp),
+      fontSize = 13.sp,
+      fontWeight = FontWeight.Medium,
+      textAlign = TextAlign.Center,
+      color = MaterialTheme.colors.secondary
+    )
+    Divider(Modifier.weight(1f))
+  }
 }
 
 @Composable

@@ -150,11 +150,6 @@ MOTIFS = {
         '<path d="M50 12L61 38L89 40L67 58L74 86L50 71L26 86L33 58L11 40L39 38Z"/>',
         '<path d="M20 50H80L70 74H30ZM50 50V14L74 44H50"/>',
         '<rect x="18" y="48" width="32" height="32" rx="4"/><rect x="52" y="48" width="32" height="32" rx="4"/><rect x="35" y="14" width="32" height="32" rx="4"/>'],
-    "school": [
-        '<path d="M22 78L28 56L70 14L86 30L44 72ZM28 56L44 72M62 22L78 38"/>',
-        '<path d="M50 26C40 18 24 18 12 22V76C24 72 40 72 50 80C60 72 76 72 88 76V22C76 18 60 18 50 26ZM50 26V80"/>',
-        '<path d="M14 80V20L80 80ZM28 66V50L46 66Z"/>',
-        '<ellipse cx="50" cy="50" rx="38" ry="14"/><ellipse cx="50" cy="50" rx="38" ry="14" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="38" ry="14" transform="rotate(120 50 50)"/>'],
     "travel": [
         '<path d="M50 10C56 10 57 20 57 38L88 58V66L57 56V74L66 82V88L50 84L34 88V82L43 74V56L12 66V58L43 38C43 20 44 10 50 10Z"/>',
         '<path d="M8 80L38 26L54 56L64 42L92 80ZM28 44L38 50L46 42"/>',
@@ -165,6 +160,8 @@ MOTIFS = {
 
 def wallpaper(name, w, h):
     """Tile of a chat wallpaper: only its alpha channel is used, the apps add the colors"""
+    if name == "school":
+        return dots(w, h)
     motifs, cols, rows = MOTIFS[name], 4, 4
     cw, ch = w / cols, h / rows
     body = ""
@@ -174,6 +171,13 @@ def wallpaper(name, w, h):
             angle = ((r * 7 + c * 5) % 5 - 2) * 12
             body += f'<g transform="translate({(c + 0.5) * cw} {(r + 0.5) * ch}) rotate({angle}) scale({k}) translate(-50 -50)" stroke-width="{2.6 / k:.2f}">{motifs[(r * 2 + c) % len(motifs)]}</g>'
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}"><g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">{body}</g></svg>'
+
+
+def dots(w, h):
+    """Tile of the default wallpaper"""
+    step = w / 20
+    circles = "".join(f'<circle cx="{(x + 0.5) * step}" cy="{(y + 0.5) * step}" r="{step * 0.045}"/>' for y in range(round(h / step)) for x in range(20))
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}">{circles}</svg>'
 
 
 def badge(top, bottom, glyph):
@@ -244,7 +248,7 @@ def main():
     (IMAGES / "ic_simplex_tray_dot.svg").write_text(svg(mark() + dot))
     (IMAGES / "ic_simplex_tray_dot_light.svg").write_text(svg(mark(DARK_MODE) + dot, DARK_MODE))
 
-    for name in MOTIFS:
+    for name in ("school", *MOTIFS):
         for f in (*IMAGES.glob(f"wallpaper_{name}@*.png"), *(XC / f"wallpaper_{name}.imageset").glob("*.png")):
             replace(f, wallpaper(name, *Image.open(IMAGES / f"wallpaper_{name}@4x.png").size))
     for name, s in BADGES.items():

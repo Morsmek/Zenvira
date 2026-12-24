@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
@@ -20,11 +21,11 @@ import chat.simplex.res.*
 
 @Composable
 fun ContactRequestView(contactRequest: ChatInfo.ContactRequest) {
-  Row {
-    ChatInfoImage(contactRequest, size = 60.dp * fontSizeSqrtMultiplier, modifier = Modifier.centeredIn(72.dp * fontSizeSqrtMultiplier))
+  Row(verticalAlignment = Alignment.CenterVertically) {
+    ChatInfoImage(contactRequest, size = CHAT_LIST_AVATAR_SIZE * fontSizeSqrtMultiplier)
     Column(
       modifier = Modifier
-        .padding(start = 8.dp, end = 8.sp.toDp())
+        .padding(start = 12.dp, end = 8.sp.toDp())
         .weight(1F)
     ) {
       NameWithBadge(
@@ -32,19 +33,19 @@ fun ContactRequestView(contactRequest: ChatInfo.ContactRequest) {
         contactRequest.nameBadge,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
-        style = MaterialTheme.typography.h3,
-        fontWeight = FontWeight.Bold,
+        style = ChatListTitleStyle,
         color = MaterialTheme.colors.primary,
       )
       Text(
         stringResource(MR.strings.contact_wants_to_connect_with_you),
-        Modifier.heightIn(min = 46.sp.toDp()).padding(top = 3.sp.toDp()),
-        maxLines = 2,
+        Modifier.padding(top = 2.sp.toDp()),
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
         style = TextStyle(
           fontFamily = Inter,
-          fontSize = 15.sp,
-          color = if (isInDarkTheme()) MessagePreviewDark else MessagePreviewLight,
-          lineHeight = 21.sp
+          fontSize = 14.5.sp,
+          color = MessagePreviewColor,
+          lineHeight = 20.sp
         )
       )
     }

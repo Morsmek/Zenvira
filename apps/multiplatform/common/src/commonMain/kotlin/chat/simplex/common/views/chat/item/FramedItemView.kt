@@ -267,7 +267,9 @@ fun FramedItemView(
         sent -> sentColor
         else -> receivedColor
       }
-    )) {
+    )
+    .then(if (transparentBackground || terminal) Modifier else Modifier.chatItemBorder(ci, tailVisible, revealed = true))
+  ) {
     var metaColor = MaterialTheme.colors.secondary
     ItemWithMeta(
       meta = { CIMetaView(ci, chatTTL, metaColor, showViaProxy = showViaProxy, showTimestamp = showTimestamp) },

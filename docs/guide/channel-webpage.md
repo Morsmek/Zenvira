@@ -21,8 +21,8 @@ hosting.
 ## Step 1. Open the channel webpage settings
 
 Open the channel and tap its name in the chat toolbar to open the channel
-information. The chat toolbar is at the top on iOS, and at the bottom on Android
-and desktop by default. Scroll down to **Advanced options** and tap **Channel
+information. The chat toolbar is at the top, or at the bottom on Android and
+desktop with reachable toolbars. Scroll down to **Advanced options** and tap **Channel
 webpage**. This button is only shown to channel owners.
 
 ## Step 2. Allow embedding while you build the page

@@ -3,9 +3,11 @@ package chat.simplex.common.views.chat
 
 import SectionItemView
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.Saver
@@ -1800,7 +1802,7 @@ fun ComposeView(
         Column {
           ContextSendMessageToConnect(generalGetString(MR.strings.compose_send_direct_message_to_connect))
           Divider()
-          Row(Modifier.padding(end = 8.dp), verticalAlignment = Alignment.Bottom) {
+          Row(Modifier.composeBox(), verticalAlignment = Alignment.Bottom) {
             ComposeActionButtons()
             SendMsgView_(
               disableSendButton = disableSendButton,
@@ -1855,7 +1857,7 @@ fun ComposeView(
           groupDirectInv = chat.chatInfo.contact.groupDirectInv
         )
       } else {
-        Row(Modifier.padding(end = 8.dp), verticalAlignment = Alignment.Bottom) {
+        Row(Modifier.composeBox(), verticalAlignment = Alignment.Bottom) {
           ComposeActionButtons()
           val broadcastPlaceholder = (chat.chatInfo as? ChatInfo.Group)?.groupInfo?.let { gi ->
             if (gi.useRelays && gi.membership.memberRole >= GroupMemberRole.Owner && chat.chatInfo.groupChatScope() == null) generalGetString(MR.strings.compose_view_broadcast)
@@ -1866,6 +1868,17 @@ fun ComposeView(
       }
     }
   }
+}
+
+@Composable
+private fun Modifier.composeBox(): Modifier {
+  val shape = RoundedCornerShape(16.dp)
+  return this
+    .padding(horizontal = 12.dp, vertical = 10.dp)
+    .clip(shape)
+    .background(InputBackgroundColor)
+    .border(1.dp, OutlineColor, shape)
+    .padding(end = 8.dp)
 }
 
 private fun showLinkPreviewsConfirmAlert(socksEnabled: Boolean, onChoice: (Boolean?) -> Unit) {

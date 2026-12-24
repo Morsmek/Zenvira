@@ -8,8 +8,9 @@ title: App settings
 To open app settings:
 
 - Open the app.
-- Tap on your user profile image in the lower left-hand of the screen (in the
-  upper left-hand, if the reachable toolbar is off in [Appearance](#appearance)).
+- Tap on your user profile image in the upper left-hand of the screen, or on your
+  profile in the lower left-hand on desktop (always in the lower left-hand, if
+  the reachable toolbar is on in [Appearance](#appearance)).
 - Tap **Settings**.
 
 ## Your profile settings
@@ -237,8 +238,8 @@ This page allows configuring:
 - interface language
 - app icon (iOS and Android)
 - accent color
-- light or dark mode, dark mode colors, wallpaper and other theme colors
-- reachable toolbars at the bottom of the screen
+- light or dark mode (Android and desktop start with the dark theme "4D2D"), dark mode colors, wallpaper and other theme colors
+- reachable toolbars at the bottom of the screen (off by default on Android and desktop)
 - chat layout, message shape and profile image shape
 - font size (Android and desktop) and zoom (desktop)
 - **Close to tray** (desktop): the app keeps running in the system tray to

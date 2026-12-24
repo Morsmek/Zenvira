@@ -194,7 +194,7 @@ fun OnboardingActionButton(
   onboarding: OnboardingStage?,
   enabled: Boolean = true,
   icon: Painter? = null,
-  iconColor: Color = Color.White,
+  iconColor: Color = contentColorOn(MaterialTheme.colors.primary),
   onclick: (() -> Unit)?
 ) {
   val label = if (labelArg != null) stringResource(labelId).format(labelArg) else stringResource(labelId)
@@ -215,7 +215,7 @@ fun OnboardingActionButton(
     if (icon != null) {
       Icon(icon, label, Modifier.padding(end = DEFAULT_PADDING_HALF), tint = iconColor)
     }
-    Text(label, style = MaterialTheme.typography.h2, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Medium)
+    Text(label, style = MaterialTheme.typography.h2, color = contentColorOn(if (enabled) MaterialTheme.colors.primary else MaterialTheme.colors.secondary), fontSize = 18.sp, fontWeight = FontWeight.Medium)
   }
 }
 

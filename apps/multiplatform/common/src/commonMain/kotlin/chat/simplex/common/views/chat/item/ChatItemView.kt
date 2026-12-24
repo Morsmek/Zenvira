@@ -218,7 +218,7 @@ fun ChatItemView(
               reactionMenuItems.value.forEach { m ->
                 ItemAction(
                   text = m.name,
-                  composable = { ProfileImage(37.dp, m.image, m.icon, modifier = Modifier.centeredIn(44.dp)) },
+                  composable = { ProfileImage(37.dp, m.image, m.icon, name = m.name, modifier = Modifier.centeredIn(44.dp)) },
                   onClick = {
                     val click = m.onClick
                     if (click != null) {
@@ -1255,8 +1255,22 @@ fun Modifier.clipChatItem(chatItem: ChatItem? = null, tailVisible: Boolean = fal
       }
     }
     // RoundRect hit-tests correctly — no bug here, keep the antialiased Modifier.clip.
-    is ShapeStyle.RoundRect -> this.clip(RoundedCornerShape(style.radius * cornerRoundness))
+    is ShapeStyle.RoundRect -> this.clip(roundRectShape(style, cornerRoundness, chatItem?.chatDir?.sent == true))
   }
+}
+
+private fun roundRectShape(style: ShapeStyle.RoundRect, roundness: Float, sent: Boolean): RoundedCornerShape {
+  val r = style.radius * roundness
+  val senderCorner = if (style.senderCorner) r / 4 else r
+  return RoundedCornerShape(topStart = r, topEnd = r, bottomEnd = if (sent) senderCorner else r, bottomStart = if (sent) r else senderCorner)
+}
+
+// The outline of messages without a tail
+@Composable
+fun Modifier.chatItemBorder(chatItem: ChatItem, tailVisible: Boolean, revealed: Boolean): Modifier {
+  val roundness = remember { appPreferences.chatItemRoundness.state }.value.coerceIn(0f, 1f)
+  val style = shapeStyle(chatItem, chatItemTailEnabled(), tailVisible, revealed)
+  return if (style is ShapeStyle.RoundRect) border(1.dp, OutlineColor, roundRectShape(style, roundness, chatItem.chatDir.sent)) else this
 }
 
 @Composable
@@ -1324,7 +1338,8 @@ private fun chatItemShape(roundness: Float, density: Density, tailVisible: Boole
 
 sealed class ShapeStyle {
   data class Bubble(val tailVisible: Boolean, val startPadding: Boolean) : ShapeStyle()
-  data class RoundRect(val radius: Dp) : ShapeStyle()
+  // senderCorner - the bottom corner on the side of the sender is sharper
+  data class RoundRect(val radius: Dp, val senderCorner: Boolean = false) : ShapeStyle()
 }
 
 val shapeStyle: (chatItem: ChatItem?, tailEnabled: Boolean, tailVisible: Boolean, revealed: Boolean) -> ShapeStyle =
@@ -1375,7 +1390,7 @@ fun shapeStyleWithTail(chatItem: ChatItem? = null, tailEnabled: Boolean, tailVis
       return if (tailEnabled) {
         ShapeStyle.Bubble(tail, !chatItem.chatDir.sent)
       } else {
-        ShapeStyle.RoundRect(msgRectMaxRadius)
+        ShapeStyle.RoundRect(msgRectMaxRadius, senderCorner = tail)
       }
     }
 

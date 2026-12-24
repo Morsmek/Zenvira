@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Starts the desktop app on a virtual display and runs the scripted UI cases with the ui helper: onboarding to the
-# chat list, a local group, then the chat list with the toolbar at the bottom (the default) and at the top, then
+# chat list, a local group, then the chat list with the toolbar at the bottom and at the top (the default), then
 # tests/fixtures/test.jpg and logo-large-rgba.png picked in the file dialog and sent in the group.
 # Usage: scripts/ci/desktop-linux/smoke-test.sh <app dir> <output dir> [start|onboarding|layouts|setup|backend]
 # With "start" it stops at the first screen, for an agent to go on from; with "onboarding", at the chat list.
@@ -34,8 +34,8 @@ checks=$UI_OUT/checks.txt
 switch_x=335
 fixtures=$(cd "$(dirname "$0")/../../../tests/fixtures" && pwd)
 state=${UI_STATE:-${RUNNER_TEMP:-/tmp}/ui}
-compose_y=730
-paperclip_x=415
+compose_y=718
+paperclip_x=427
 message_x=700
 compose_area=976x200+390+500
 mkdir -p "$UI_OUT"
@@ -167,9 +167,9 @@ back_to_chat_list() {
   on_chat_list
 }
 
-# New chat has the same search field
+# New chat, which lists "Create group", has the same search field
 on_chat_list() {
-  not_on_screen "Settings" && not_on_screen "Chat preferences" && not_on_screen "Network" && not_on_screen "New chat" && on_screen "Search or paste 4D2D link"
+  not_on_screen "Settings" && not_on_screen "Chat preferences" && not_on_screen "Network" && not_on_screen "Create group" && on_screen "Search or paste 4D2D link"
 }
 
 # Opens Settings from the user menu, behind the profile picture at the left of the bottom toolbar.
@@ -195,7 +195,7 @@ use_top_toolbar() {
   [ "$y" -lt 200 ] || fail "the search field is still at the bottom (y $y) after switching Reachable app toolbars"
 }
 
-# The search field and "Add list" next to it: at the bottom of the chat list, "Add list" above the field; at the top, below it.
+# The search field and the tabs next to it: at the bottom of the chat list, the tabs above the field; at the top, below it.
 check_layout() {
   local layout=$1 field
   field=$(y_of "Search or paste 4D2D link") || field=""
@@ -203,10 +203,10 @@ check_layout() {
   check "$layout: \"$local_chat\" listed" on_screen "$local_chat"
   if [ "$layout" = bottom ]; then
     check "bottom: the search field is at the bottom" [ "${field:-0}" -gt 600 ]
-    check "bottom: \"Add list\" above the search field" above "Add list" "Search or paste 4D2D link"
+    check "bottom: the tabs above the search field" above "Groups" "Search or paste 4D2D link"
   else
     check "top: the search field is at the top" [ "${field:-900}" -lt 200 ]
-    check "top: \"Add list\" below the search field" above "Search or paste 4D2D link" "Add list"
+    check "top: the tabs below the search field" above "Search or paste 4D2D link" "Groups"
   fi
 }
 
@@ -379,8 +379,8 @@ send_images() {
 }
 
 # private routing to unknown servers only: the preset servers that would proxy name lookups can't reach the test SMP
-# server on 127.0.0.1; developer tools at the debug level put the app's debug log in app.log
-"$ui" start "$app_dir" NetworkSMPProxyMode=Unknown DeveloperTools=true LogLevel=DEBUG
+# server on 127.0.0.1; OCR misses the dark text of light buttons on dark screens; the bottom toolbar is where most steps click; developer tools at the debug level put the app's debug log in app.log
+"$ui" start "$app_dir" NetworkSMPProxyMode=Unknown CurrentTheme=LIGHT OneHandUI=true DeveloperTools=true LogLevel=DEBUG
 
 # onboarding to the chat list
 "$ui" wait "Create your profile" 180

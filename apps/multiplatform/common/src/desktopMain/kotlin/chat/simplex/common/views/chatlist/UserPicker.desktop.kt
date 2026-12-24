@@ -59,7 +59,7 @@ actual fun UserPickerUsersSection(
               ) {
                 val user = u.user
                 Box {
-                  ProfileImage(size = 46.dp, image = user.profile.image, color = iconColor, modifier = Modifier.centeredIn(55.dp))
+                  ProfileImage(size = 46.dp, image = user.profile.image, name = user.displayName, color = iconColor, modifier = Modifier.centeredIn(55.dp))
 
                   if (u.unreadCount > 0 && !user.activeUser) {
                     userUnreadBadge(u.unreadCount, user.showNtfs, true)
@@ -99,8 +99,7 @@ actual fun PlatformUserPicker(modifier: Modifier, pickerState: MutableStateFlow<
         .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = { pickerState.value = AnimatedViewState.HIDING }),
       contentAlignment = Alignment.TopStart
     ) {
-      val oneHandUI = remember { appPrefs.oneHandUI.state }
-      ColumnWithScrollBarNoAppBar(modifier.align(if (oneHandUI.value) Alignment.BottomCenter else Alignment.TopCenter)) {
+      ColumnWithScrollBarNoAppBar(modifier.align(Alignment.BottomCenter)) {
         content()
       }
     }
