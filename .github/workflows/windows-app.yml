@@ -1,0 +1,102 @@
+name: windows-app
+
+# The Windows desktop app of a branch as an unsigned installer, without a release. See scripts/ci/README.md
+#
+# It starts by hand, and on a push that changes this file, as GitHub offers the button only for workflows of the default branch.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["**"]
+    paths: [".github/workflows/windows-app.yml"]
+
+concurrency:
+  group: windows-app-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # the minutes of Windows runners are free only in public repositories
+    if: ${{ !github.event.repository.private }}
+    runs-on: windows-latest
+    timeout-minutes: 350
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v6
+        with:
+          submodules: recursive
+
+      - name: Setup Haskell
+        id: haskell
+        uses: simplex-chat/setup-haskell-action@v2
+        with:
+          ghc-version: 9.6.3
+          cabal-version: 3.10.2.0
+
+      - name: Setup Java
+        uses: actions/setup-java@v3
+        with:
+          distribution: corretto
+          java-version: 17
+          cache: gradle
+
+      - name: Configure pagefile
+        uses: simplex-chat/configure-pagefile-action@v1.4
+        with:
+          minimum-size: 16GB
+          maximum-size: 16GB
+          disk-root: "C:"
+
+      - name: Setup MSYS2
+        uses: simplex-chat/setup-msys2@v2
+        with:
+          msystem: ucrt64
+          update: true
+          install: >-
+            git
+            perl
+            make
+            zip
+          pacboy: >-
+            toolchain:p
+            cmake:p
+
+      - name: Restore dependencies from cache
+        id: deps
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ steps.haskell.outputs.cabal-store }}
+          key: windows-app-deps-${{ hashFiles('cabal.project', 'simplex-chat.cabal') }}-${{ github.run_id }}
+          restore-keys: windows-app-deps-
+
+      - name: Build library
+        shell: msys2 {0}
+        run: |
+          export PATH=$PATH:/c/ghcup/bin:$(echo /c/tools/ghc-*/bin || echo)
+          sed -i "s/, unix /--, unix /" simplex-chat.cabal
+          scripts/desktop/build-lib-windows.sh
+
+      - name: Save dependencies to cache
+        if: ${{ !cancelled() && steps.haskell.outcome == 'success' }}
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ steps.haskell.outputs.cabal-store }}
+          key: ${{ steps.deps.outputs.cache-primary-key }}
+
+      - name: Build installer
+        shell: msys2 {0}
+        run: |
+          cd apps/multiplatform
+          ./gradlew packageMsi
+          sha256sum release/main/msi/4D2D*.msi
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v7
+        with:
+          name: 4D2D-windows
+          path: apps/multiplatform/release/main/msi/4D2D*.msi
+          if-no-files-found: error
+          retention-days: 14
