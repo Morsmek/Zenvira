@@ -2,7 +2,7 @@ name: windows-app
 
 # The Windows desktop app of a branch as an unsigned installer, without a release. See scripts/ci/README.md
 #
-# It starts by hand, and on a push that changes this file, as GitHub offers the button only for workflows of the default branch.
+# It starts by hand, and on a push that changes this file: GitHub offers the button only for workflows of the default branch.
 
 on:
   workflow_dispatch:
