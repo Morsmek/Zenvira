@@ -360,7 +360,7 @@ send_image() {
   "$ui" click $((x + 250)) "$y"
   "$ui" type "$fixtures/$file"
   "$ui" key Return
-  sleep 3
+  sleep 6
   "$ui" shot "preview-$ext"
   check "$ext: the compose area shows the picked image" compose_changed "before-$ext" "preview-$ext"
   "$ui" click "$message_x" "$compose_y"
