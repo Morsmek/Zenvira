@@ -7367,6 +7367,7 @@ testGroupHistoryLongMemberIdSkipped =
           alice <## "#team: bob left the group (signed)",
           cath <## "#team: bob left the group (signed)"
         ]
+      threadDelay 1000000
       setMemberIdTooLong alice "bob"
 
       connectUsers alice dan
