@@ -28,31 +28,28 @@ The first messaging network that has no user identifiers of any kind.
 
 After installing 4D2D, see [releases](https://github.com/Morsmek/Zenvira/releases):
 
-- Open the app and tap "Get started". On desktop, click "Create your profile".
-- Create a new profile by inputting your profile name.
-- Tap on "Create profile".
+- Open the app and tap "Get started".
+- Type your name and tap "Start". That is all: no phone number and no email.
+
+By tapping "Start" you accept the privacy policy and conditions of use; tap their
+name on this screen to read them.
 
 This profile is stored on your device and shared only with your contacts.
 4D2D servers cannot see it.
 
-On desktop, the app then asks you to set a database passphrase or to use a
-random one, see [Database passphrase](./managing-data.md#database-passphrase).
-You can also click "Link a mobile" instead of "Create your profile" to use the
+On desktop, you can also click "Link a mobile" instead of "Get started" to use the
 chat profiles of your phone from the computer, see [Linked
 devices](./linked-devices.md).
 
+On iOS, the app also shows "Your network", where you can choose notifications
+mode and server operators, and then the conditions of use.
+
 ### Choose notifications mode
 
-After you have created the chat profile, the app shows "Your network". On iOS
-and Android, tap "Setup notifications" there to choose notifications mode.
+On Android, the app starts with instant notifications. You can choose another
+mode in the settings, see [Notifications](./notifications.md).
 
-Please read their description, as on iOS it is trade-off between convenience and privacy, with instant notifications sharing more meta-data with the servers, and on Android it is a trade-off between notification delays and battery life.
-
-You can also tap "Setup routers" to choose server operators. Then tap
-"Continue", and "Accept" on the "Network commitments" screen to start using the
-app.
-
-To change notifications mode later, see [Notifications](./notifications.md).
+Please read the description of the modes, as on iOS it is trade-off between convenience and privacy, with instant notifications sharing more meta-data with the servers, and on Android it is a trade-off between notification delays and battery life.
 
 ### Report problems
 
@@ -68,30 +65,34 @@ To join a group via a link:
 
 - Get a link to a 4D2D user group, which you can get from your existing 4D2D conversations or by finding it online.
 - Tap on a button in the lower right-hand of the screen.
-- Tap on "Scan / Paste link" (iOS), "Paste link / Scan" (Android) or "Paste
-  link" (desktop), and paste the link, or scan its QR code on iOS and Android.
+- Tap on "I have a code", then "Use a link or QR code instead" ("Scan / Paste
+  link" on iOS), and paste the link, or scan its QR code on iOS and Android.
 - Tap on "Open group", then "Join group".
 
 ### Connect to friends
 
-- Tell your friends to install 4D2D, or any other app of the SimpleX network, such as SimpleX Chat
-- Create a one-time link for each of your friends by tapping **New chat** in
-  the top right corner (the pencil button on iOS, or when the toolbar is at the
-  bottom).
-- Tap "Create 1-time link".
-- Share each link with a different friend, or alternatively let them scan a QR code.
-- You can optionally set a different contact name for each link, to know when
-  they connect who is who, if they use incognito mode, for example: swipe the
-  pending connection in the chat list and tap "Name" (iOS), or long-press it
-  (Android) or right-click it (desktop) and choose "Set contact name".
-- To use your link or QR code, tell your friends to tap **New chat** (the
-  pencil button on iOS) and then tap on "Scan / Paste link" (iOS), "Paste link / Scan" (Android) or "Paste
-  link" (desktop).
-- They can either scan QR code (iOS and Android) or paste the link, then tap
-  "Open new chat" and "Connect", see [Connect via a link or a
+On Android and desktop, one of you gets a code, and the other one enters it:
+
+- Tap "Invite someone". The app shows a code of 8 letters and digits, for example
+  `K7QF-2MXD`. Tell it to one friend, or send it with "Share code".
+- Your friend opens 4D2D, taps "I have a code", enters it and taps "Connect".
+  Then they see your name, and tap "Connect" again.
+
+The code works once, for 3 days, see [Invite codes](./making-connections.md#invite-codes).
+
+You can also use a link or a QR code, for example for friends with an iPhone or
+with another app of the SimpleX network, such as SimpleX Chat:
+
+- Tap "Use a link or QR code instead" under the code ("Create 1-time link" in **New chat** on iOS).
+- Share each link with a different friend, or let them scan the QR code.
+- They can paste the link or scan the QR code as described in [Connect via a link or a
   name](./making-connections.md#connect-via-a-link-or-a-name). If they opened
-  the link in the browser, they need to tap "Open 4D2D app" button on the
-  page.
+  the link in the browser, they need to tap "Open 4D2D" on the page.
+
+You can optionally set a different contact name for each invitation, to know when
+they connect who is who, if they use incognito mode, for example: swipe the
+pending connection in the chat list and tap "Name" (iOS), or long-press it
+(Android) or right-click it (desktop) and choose "Set contact name".
 
 Watch the [video](https://youtu.be/2iIibhaoMhI) that shows how it works.
 

@@ -424,17 +424,17 @@ private fun ConnectBannerCard() {
           )
         } else {
           BannerGradientBox(isDark) {
-            Icon(painterResource(MR.images.ic_add_link), contentDescription = null, modifier = Modifier.size(40.dp), tint = MaterialTheme.colors.primary)
+            Icon(painterResource(MR.images.ic_person_add), contentDescription = null, modifier = Modifier.size(40.dp), tint = MaterialTheme.colors.primary)
           }
         }
         Box(Modifier.fillMaxWidth().background(labelBg).padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
           if (BuildConfigCommon.SIMPLEX_ASSETS) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-              Icon(painterResource(MR.images.ic_add_link), contentDescription = null, modifier = Modifier.size(18.dp), tint = MaterialTheme.colors.primary)
-              Text(stringResource(MR.strings.new_1_time_link), style = MaterialTheme.typography.body2, color = MaterialTheme.colors.onBackground)
+              Icon(painterResource(MR.images.ic_person_add), contentDescription = null, modifier = Modifier.size(18.dp), tint = MaterialTheme.colors.primary)
+              Text(stringResource(MR.strings.invite_someone), style = MaterialTheme.typography.body2, color = MaterialTheme.colors.onBackground)
             }
           } else {
-            Text(stringResource(MR.strings.new_1_time_link), style = MaterialTheme.typography.body2, color = MaterialTheme.colors.onBackground)
+            Text(stringResource(MR.strings.invite_someone), style = MaterialTheme.typography.body2, color = MaterialTheme.colors.onBackground)
           }
         }
       }
@@ -455,17 +455,17 @@ private fun ConnectBannerCard() {
           )
         } else {
           BannerGradientBox(isDark) {
-            Icon(painterResource(MR.images.ic_qr_code_scanner), contentDescription = null, modifier = Modifier.size(40.dp), tint = MaterialTheme.colors.primary)
+            Icon(painterResource(MR.images.ic_vpn_key_filled), contentDescription = null, modifier = Modifier.size(40.dp), tint = MaterialTheme.colors.primary)
           }
         }
         Box(Modifier.fillMaxWidth().background(labelBg).padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
           if (BuildConfigCommon.SIMPLEX_ASSETS) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-              Icon(painterResource(MR.images.ic_qr_code_scanner), contentDescription = null, modifier = Modifier.size(18.dp), tint = MaterialTheme.colors.primary)
-              Text(stringResource(if (appPlatform.isAndroid) MR.strings.scan_paste_link else MR.strings.paste_link), style = MaterialTheme.typography.body2, color = MaterialTheme.colors.onBackground)
+              Icon(painterResource(MR.images.ic_vpn_key_filled), contentDescription = null, modifier = Modifier.size(18.dp), tint = MaterialTheme.colors.primary)
+              Text(stringResource(MR.strings.i_have_a_code), style = MaterialTheme.typography.body2, color = MaterialTheme.colors.onBackground)
             }
           } else {
-            Text(stringResource(if (appPlatform.isAndroid) MR.strings.scan_paste_link else MR.strings.paste_link), style = MaterialTheme.typography.body2, color = MaterialTheme.colors.onBackground)
+            Text(stringResource(MR.strings.i_have_a_code), style = MaterialTheme.typography.body2, color = MaterialTheme.colors.onBackground)
           }
         }
       }

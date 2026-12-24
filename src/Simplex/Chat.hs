@@ -34,7 +34,7 @@ import Simplex.Chat.Controller
 import Simplex.Chat.Library.Commands
 import Simplex.Chat.Operators
 import Simplex.Chat.Operators.Presets (allPresetServers)
-import Simplex.Chat.Operators.FourD2D (presetOperatorFourD2D, fourD2DDomains, fourD2DNtfServers)
+import Simplex.Chat.Operators.FourD2D (presetOperatorFourD2D, fourD2DDomains, fourD2DInviteCodeServer, fourD2DNtfServers)
 import Simplex.Chat.Options
 import Simplex.Chat.Options.DB
 import Simplex.Chat.Protocol
@@ -94,6 +94,8 @@ defaultChatConfig =
       -- so other apps on the network, that do not have 4D2D servers preset, would not be able to use them.
       shortLinkPresetServers = allPresetServers,
       presetDomains = fourD2DDomains,
+      inviteCodeServer = fourD2DInviteCodeServer,
+      inviteCodeTTL = 3 * nominalDay,
       tbqSize = 1024,
       maxChats = 5000,
       fileChunkSize = 15780, -- do not change

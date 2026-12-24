@@ -291,22 +291,25 @@ private fun SetOperatorsButton(enabled: Boolean, close: () -> Unit) {
 
 private fun acceptConditions(selectedOperatorIds: Set<Long>) {
   withBGApi {
-    val conditionsId = chatModel.conditions.value.currentConditions.conditionsId
-    val r = chatController.acceptConditions(chatModel.remoteHostId(), conditionsId = conditionsId, operatorIds = selectedOperatorIds.toList())
-    if (r != null) {
-      chatModel.conditions.value = r
-      val enabledOps = enabledOperators(r.serverOperators, selectedOperatorIds)
-      if (enabledOps != null) {
-        val r2 = chatController.setServerOperators(rh = chatModel.remoteHostId(), operators = enabledOps)
-        if (r2 != null) {
-          chatModel.conditions.value = r2
-          completeOnboarding()
-        }
-      } else {
-        completeOnboarding()
-      }
-    }
+    if (apiAcceptConditions(selectedOperatorIds)) completeOnboarding()
   }
+}
+
+private suspend fun apiAcceptConditions(selectedOperatorIds: Set<Long>): Boolean {
+  val conditionsId = chatModel.conditions.value.currentConditions.conditionsId
+  val r = chatController.acceptConditions(chatModel.remoteHostId(), conditionsId = conditionsId, operatorIds = selectedOperatorIds.toList()) ?: return false
+  chatModel.conditions.value = r
+  val enabledOps = enabledOperators(r.serverOperators, selectedOperatorIds) ?: return true
+  val r2 = chatController.setServerOperators(rh = chatModel.remoteHostId(), operators = enabledOps) ?: return false
+  chatModel.conditions.value = r2
+  return true
+}
+
+/** The end of the sign-up; when it fails, [OnboardingConditionsView] allows to repeat it */
+suspend fun startChatAndAcceptConditions(): Boolean {
+  chatController.startChat(chatController.apiGetActiveUser(null) ?: return false)
+  val operatorIds = chatModel.conditions.value.serverOperators.filter { it.enabled }.map { it.operatorId }.toSet()
+  return operatorIds.isNotEmpty() && apiAcceptConditions(operatorIds)
 }
 
 @Composable

@@ -11,6 +11,8 @@ object Brand {
   const val USER_GUIDE_URL = "$SOURCE_URL/blob/HEAD/docs/guide"
   const val SERVERS_GUIDE_URL = "$SOURCE_URL/blob/HEAD/docs/4d2d/SERVERS.md"
   const val CONDITIONS_URL = "$SOURCE_URL/blob/HEAD/PRIVACY.md"
+  // the host of links that have no server of their own: its page opens the app, see docs/4d2d/SERVERS.md
+  const val LINK_HOST = "smp1.4d2d.me"
   const val UPSTREAM_URL = "https://github.com/simplex-chat/simplex-chat"
 
   // support contact, shown in Help and support when set

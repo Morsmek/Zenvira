@@ -403,6 +403,8 @@ undocumentedCommands =
     "APIGetConnNtfMessages",
     "APIGetContactCode",
     "APIGetGroupMemberCode",
+    "APIGetInviteCode",
+    "APIGetInviteCodeLink",
     "APIGetNtfConns",
     "APIGetNtfToken",
     "APIGetReactionMembers",

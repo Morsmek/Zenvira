@@ -52,7 +52,7 @@ you to.
 
 To choose incognito mode:
 
-- When you create a 1-time link, tap your profile under "Share profile" and
+- When you invite someone, tap your profile under "Share profile" and
   choose "Incognito".
 - When you connect via a link, tap your profile under "Your profile" in the new
   chat and choose "Incognito", before you tap "Connect", "Join group" or "Join

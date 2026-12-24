@@ -18,7 +18,7 @@ import Simplex.Chat.Operators.ServersConf (ServersConf (..), parseServersConf, s
 import Simplex.Chat.Protocol (mkRelayProfile)
 import Simplex.Messaging.Agent.Env.SQLite (ServerRoles (..), allRoles)
 import Simplex.Messaging.Agent.Store.Entity
-import Simplex.Messaging.Protocol (NtfServer, ProtocolType (..))
+import Simplex.Messaging.Protocol (NtfServer, ProtocolType (..), SMPServerWithAuth)
 
 fourD2DServers :: ServersConf
 fourD2DServers = either (error . ("4d2d/servers.conf: " <>)) id $ parseServersConf $(embedFile "4d2d/servers.conf")
@@ -44,6 +44,13 @@ operatorFourD2D =
 
 fourD2DSMPServers :: [NewUserServer 'PSMP]
 fourD2DSMPServers = map (presetServer True) $ L.toList smpServers
+  where
+    ServersConf {smpServers} = fourD2DServers
+
+-- The server that stores invite codes: both sides have to use the same one, whichever servers they chose.
+-- When it is changed, the codes created by other app versions stop working.
+fourD2DInviteCodeServer :: SMPServerWithAuth
+fourD2DInviteCodeServer = L.head smpServers
   where
     ServersConf {smpServers} = fourD2DServers
 

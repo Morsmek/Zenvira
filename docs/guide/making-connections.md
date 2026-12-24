@@ -4,7 +4,7 @@ title: Making connections
 # Connect to somebody in the chat
 
 Because you have no identifier on the SimpleX network, nobody can contact you
-unless you share a 1-time link or your 4D2D address, as a QR code or a
+unless you share an invite code, a 1-time link or your 4D2D address, as a QR code or a
 link, or a SimpleX name registered for your address. Members of groups you join
 can also send you contact requests, when direct messages are allowed in the
 group.
@@ -12,14 +12,34 @@ group.
 Your 4D2D address is optional. You can change or delete it without losing any
 of your connections, for example when you receive spam contact requests.
 
-Private Connection — connect using a 1-time link, or its QR code shown in person
-or in a video call.
+Private Connection — connect using an [invite code](#invite-codes), or a 1-time link or its
+QR code shown in person or in a video call.
 
 Group Chat — join a group via its link or an invitation from a contact, or
 create your own group, see [Groups](./secret-groups.md).
 
 Channel — join a channel via its link or its SimpleX name, see
 [Channels](./channels.md).
+
+## Invite codes
+
+An invite code is a short way to pass on a 1-time link, on Android and desktop.
+It has 8 letters and digits, for example `K7QF-2MXD`, so you can also say it on
+the phone. Capital letters and the dash do not matter, and O and 0, or I, L and
+1, are the same.
+
+- To get a code, tap "Invite someone".
+- To use a code, tap "I have a code", enter it and tap "Connect".
+
+A code connects one person, and works for 3 days. To see it again, tap the
+pending invitation in the chat list. To cancel it, delete this invitation.
+
+Anybody who gets the code first can connect to you in place of your friend, so
+do not post it in public, and use one code for each friend. If it matters who
+you are talking to, compare the [security
+code](./privacy-security.md) with your friend after you connected. The code is easier to
+guess for the operator of the server than a link: to rule that out, tap "Use a link or
+QR code instead", see [how the codes work](../4d2d/INVITE_CODES.md).
 
 ## Your 4D2D contact address
 
@@ -98,8 +118,8 @@ If you start receiving too many requests via this address it is always safe to r
 
 To connect via a 1-time link or a 4D2D address that you received:
 
-- Tap **New chat** (the pencil button on iOS), then "Scan / Paste link" (iOS), "Paste link / Scan"
-  (Android) or "Paste link" (desktop), and paste the link, or scan its QR code
+- Tap **New chat** (the pencil button on iOS), then "I have a code" and "Use a link or QR code
+  instead" ("Scan / Paste link" on iOS), and paste the link, or scan its QR code
   on iOS and Android. You can also paste the link into the search field of the
   chat list, or tap the link in a message.
 - The app shows the profile included in the link. Tap "Open new chat".

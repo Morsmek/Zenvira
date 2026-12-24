@@ -77,7 +77,7 @@ One-time links and addresses have the host of the message server that created th
 1. The hosts of the message servers are in these files, update them when servers are added:
    - `apps/multiplatform/android/src/main/AndroidManifest.xml`
    - `apps/ios/SimpleX (iOS).entitlements`
-2. Serve these files from every message server, at `https://<host>/.well-known/`. The server has them compiled in, with the IDs of SimpleX Chat, see [SERVERS.md](./SERVERS.md#web-pages-of-the-message-server):
+2. Serve these files from every message server, at `https://<host>/.well-known/`. `setup-single-server.sh` does it for `assetlinks.json`, with the certificate of the test APK: set `APK_CERT` when the app is signed with another key. See [SERVERS.md](./SERVERS.md#web-pages-of-the-message-server):
 
    `assetlinks.json`, with the SHA-256 fingerprint of the signing certificate; with Play App Signing it is shown in Play Console:
 

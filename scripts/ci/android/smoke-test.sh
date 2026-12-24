@@ -132,17 +132,14 @@ first_screen() {
   done
 }
 
-# After Your network Android asks about instant notifications, in front of the conditions: the app's alert, then the
-# system's battery dialog, each with "Allow". The conditions show for a moment between the two.
-allow_notifications_and_accept() {
+# After the sign-up Android asks about instant notifications, in front of the chat list: the app's alert, then the
+# system's battery dialog, each with "Allow".
+allow_notifications() {
   local deadline=$((SECONDS + 120))
   until "$ui" find "Talk to someone" > /dev/null 2>&1; do
     if "$ui" find "Allow" > /dev/null 2>&1; then
       "$ui" shot notifications
       "$ui" click-text "Allow"
-    elif "$ui" find "Accept" > /dev/null 2>&1; then
-      "$ui" shot network-commitments
-      "$ui" click-text "Accept"
     fi
     [ "$SECONDS" -lt "$deadline" ] || return 1
     sleep 1
@@ -329,17 +326,13 @@ if [ "$cases" = start ]; then
 fi
 
 "$ui" click-text "Get started"
-"$ui" click-text "Enter profile name" 30
+"$ui" click-text "Your name" 30
 "$ui" type citester
 "$ui" wait citester 10
 "$ui" shot profile-name
-"$ui" click-text "Create profile"
+"$ui" click-text "Start"
 
-"$ui" wait "Continue" 60
-"$ui" shot your-network
-"$ui" click-text "Continue"
-
-allow_notifications_and_accept || fail "no chat list 120 s after Your network"
+allow_notifications || fail "no chat list 120 s after the sign-up"
 "$ui" shot chat-list
 echo "onboarding reached the chat list $((SECONDS - started)) s after the start"
 

@@ -86,4 +86,6 @@ smp-server start
 
 ## Web pages of the message server
 
-The message server shows a page when a link is opened in a browser, and serves the files that confirm [verified links](./SIGNING.md#verified-links). Both are compiled into the server, and written to `/var/opt/simplex/www` at each start. The published image has the pages and the app IDs of SimpleX Chat, so to serve your own, change `apps/common/Web/static` of simplexmq and build the image from its `Dockerfile`, then set its name as `SIMPLEX_IMAGE` in `.env`. This does not change the protocol. As the server is then modified, its source must be offered to its users.
+The message server shows a page when a link is opened in a browser, and serves the files that confirm [verified links](./SIGNING.md#verified-links). Both are compiled into the server, and written to `/var/opt/simplex/www` at each start. The published image has the pages and the app IDs of SimpleX Chat. `setup-single-server.sh` replaces them after each start with those of 4D2D, from `/opt/4d2d/web`: the server itself is not changed. To update the pages, or to add the pages to a server that was set up before, run the script again.
+
+With `compose.yml` of `4d2d/deploy/smp`, copy the service `web-pages` and the folder `web` from there. The page of a link does not load anything from other sites, and the part of the link after `#`, which has the keys, is not sent to the server.

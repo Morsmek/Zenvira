@@ -164,8 +164,8 @@ mapServerAuthPort :: (ServiceName -> ServiceName) -> ProtoServerWithAuth p -> Pr
 mapServerAuthPort f (ProtoServerWithAuth srv auth) = ProtoServerWithAuth (mapServerPort f srv) auth
 
 testPortsCfg :: TestParams -> ChatConfig -> ChatOpts -> (ChatConfig, ChatOpts)
-testPortsCfg ps cfg@ChatConfig {shortLinkPresetServers} opts@ChatOpts {coreOptions = co@CoreChatOpts {smpServers, xftpServers}} =
-  ( cfg {shortLinkPresetServers = L.map (mapServerPort f) shortLinkPresetServers},
+testPortsCfg ps cfg@ChatConfig {shortLinkPresetServers, inviteCodeServer} opts@ChatOpts {coreOptions = co@CoreChatOpts {smpServers, xftpServers}} =
+  ( cfg {shortLinkPresetServers = L.map (mapServerPort f) shortLinkPresetServers, inviteCodeServer = mapServerAuthPort f inviteCodeServer},
     opts {coreOptions = co {smpServers = map (mapServerAuthPort f) smpServers, xftpServers = map (mapServerAuthPort f) xftpServers}}
   )
   where
@@ -305,6 +305,7 @@ testCfg =
     { agentConfig = testAgentCfg,
       showReceipts = False,
       shortLinkPresetServers = ["smp://LcJUMfVhwD8yxjAiSaDzzGF3-kLG4Uh0Fl_ZIjrRwjI=@localhost:7001"],
+      inviteCodeServer = "smp://LcJUMfVhwD8yxjAiSaDzzGF3-kLG4Uh0Fl_ZIjrRwjI=:server_password@localhost:7001",
       testView = True,
       tbqSize = 16,
       channelSubscriberRole = GRObserver,

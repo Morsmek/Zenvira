@@ -113,6 +113,7 @@ private val previewScenes = listOf(
   SnapshotScene("LinkPreviews.PreviewComposeLinkViewLoading") { PreviewComposeLinkViewLoading() },
   SnapshotScene("SimpleButton.PreviewShareButton") { PreviewShareButton() },
   SnapshotScene("ContactConnectionInfoView.PreviewContactConnectionInfoView") { PreviewContactConnectionInfoView() },
+  SnapshotScene("InviteCode.PreviewInviteCode") { PreviewInviteCode() },
   SnapshotScene("NewChatSheet.PreviewNewChatSheet") { PreviewNewChatSheet() },
   SnapshotScene("QRCode.PreviewQRCode") { PreviewQRCode() },
   SnapshotScene("HowItWorks.PreviewHowItWorks") { PreviewHowItWorks() },

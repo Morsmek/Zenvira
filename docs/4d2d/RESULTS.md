@@ -48,3 +48,11 @@ The suite needs a network interface other than loopback, for the tests that link
 - **Push notifications of iOS**: they need a key of your Apple team. The notification server with `4d2d/deploy/ntf/4d2d-apns.patch` builds, it was not run.
 - **Calls between two networks** via a TURN server, and any use of real servers.
 - **Windows and macOS** desktop apps, and the release (optimized) build of the core.
+
+## Invite codes and the short sign-up
+
+24 December 2026, version 1.1.0, on the same kind of computer:
+
+- the core tests for the invite codes pass: connecting with a code, a used, unknown and expired code, and the cleanup;
+- two copies of the desktop app with a test message server on the same computer: sign-up with only a name, a code from "Invite someone" typed in the other copy, a wrong code, and the connection;
+- the page that `setup-single-server.sh` shows for links, in Chromium with the screen sizes of a phone and a computer. "Open 4D2D" on this page was not tried on a phone.

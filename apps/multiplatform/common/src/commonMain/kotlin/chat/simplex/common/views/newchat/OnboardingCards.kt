@@ -332,9 +332,6 @@ private fun OnboardingPageLayout(
 
 @Composable
 fun ConnectOnboardingView() {
-  val pagerState = rememberPagerState(initialPage = 0) { 2 }
-  val scope = rememberCoroutineScope()
-
   val startModalsOpen = appPlatform.isDesktop && ModalManager.start.hasModalsOpen
   val cardAlpha by animateFloatAsState(if (startModalsOpen) 0.3f else 1f)
 
@@ -342,91 +339,42 @@ fun ConnectOnboardingView() {
     { ModalManager.start.closeModals() }
   } else null
 
-  fun goToPage(target: Int) {
-    if (appPlatform.isDesktop) {
-      scope.launch { pagerState.scrollToPage(target) }
-    } else {
-      scope.launch { pagerState.animateScrollToPage(target, animationSpec = tween(350)) }
-    }
-  }
-
-  val pager = @Composable {
-    HorizontalPager(
-      state = pagerState,
-      modifier = Modifier.fillMaxWidth(),
-      userScrollEnabled = !appPlatform.isDesktop
-    ) { page ->
-      when (page) {
-        0 -> OnboardingPageLayout(title = stringResource(MR.strings.talk_to_someone)) { isLandscape ->
-          CardPair(isLandscape, CARD_HEIGHT_RATIO,
-            card1 = {
-              OnboardingCardView(
-                imageName = MR.images.card_let_someone_connect_to_you_alpha,
-                imageNameLight = MR.images.card_let_someone_connect_to_you_alpha_light,
-                icon = MR.images.ic_add_link,
-                title = stringResource(MR.strings.let_someone_connect_to_you),
-                labelHeightRatio = 0.132f,
-                onClick = cardClickOverride ?: { goToPage(1) }
-              )
-            },
-            card2 = {
-              OnboardingCardView(
-                imageName = MR.images.card_connect_via_link_alpha,
-                imageNameLight = MR.images.card_connect_via_link_alpha_light,
-                icon = MR.images.ic_qr_code_scanner,
-                title = stringResource(MR.strings.connect_via_link_or_qr_code),
-                labelHeightRatio = 0.132f,
-                onClick = cardClickOverride ?: {
-                  ModalManager.start.showModalCloseable { close ->
-                    NewChatView(chatModel.currentRemoteHost.value, NewChatOption.CONNECT, showQRCodeScanner = appPlatform.isAndroid, onboarding = true, close = close)
-                  }
-                }
-              )
+  val content = @Composable {
+    OnboardingPageLayout(title = stringResource(MR.strings.talk_to_someone)) { isLandscape ->
+      CardPair(isLandscape, CARD_HEIGHT_RATIO,
+        card1 = {
+          OnboardingCardView(
+            imageName = MR.images.card_invite_someone_privately_alpha,
+            imageNameLight = MR.images.card_invite_someone_privately_alpha_light,
+            icon = MR.images.ic_person_add,
+            title = stringResource(MR.strings.invite_someone),
+            subtitle = stringResource(MR.strings.invite_someone_desc),
+            labelHeightRatio = 0.195f,
+            onClick = cardClickOverride ?: {
+              ModalManager.start.showModalCloseable { close ->
+                NewChatView(chatModel.currentRemoteHost.value, NewChatOption.INVITE, onboarding = true, close = close)
+              }
+            }
+          )
+        },
+        card2 = {
+          OnboardingCardView(
+            imageName = MR.images.card_connect_via_link_alpha,
+            imageNameLight = MR.images.card_connect_via_link_alpha_light,
+            icon = MR.images.ic_vpn_key_filled,
+            title = stringResource(MR.strings.i_have_a_code),
+            subtitle = stringResource(MR.strings.i_have_a_code_desc),
+            labelHeightRatio = 0.195f,
+            onClick = cardClickOverride ?: {
+              ModalManager.start.showModalCloseable { close ->
+                NewChatView(chatModel.currentRemoteHost.value, NewChatOption.CONNECT, showQRCodeScanner = appPlatform.isAndroid, onboarding = true, close = close)
+              }
             }
           )
         }
-        1 -> OnboardingPageLayout(
-          title = stringResource(MR.strings.connect_with_someone),
-          onBack = cardClickOverride ?: { goToPage(0) }
-        ) { isLandscape ->
-          CardPair(isLandscape, CARD_HEIGHT_RATIO,
-            card1 = {
-              OnboardingCardView(
-                imageName = MR.images.card_invite_someone_privately_alpha,
-                imageNameLight = MR.images.card_invite_someone_privately_alpha_light,
-                icon = MR.images.ic_add_link,
-                title = stringResource(MR.strings.invite_someone_privately),
-                subtitle = stringResource(MR.strings.a_link_for_one_person),
-                labelHeightRatio = 0.195f,
-                onClick = cardClickOverride ?: {
-                  ModalManager.start.showModalCloseable { close ->
-                    NewChatView(chatModel.currentRemoteHost.value, NewChatOption.INVITE, onboarding = true, close = close)
-                  }
-                }
-              )
-            },
-            card2 = {
-              OnboardingCardView(
-                imageName = MR.images.card_create_your_public_address_alpha,
-                imageNameLight = MR.images.card_create_your_public_address_alpha_light,
-                icon = MR.images.ic_qr_code,
-                title = stringResource(if (chatModel.userAddress.value != null) MR.strings.your_public_address else MR.strings.create_your_public_address),
-                subtitle = stringResource(MR.strings.for_anyone_to_reach_you),
-                labelHeightRatio = 0.195f,
-                onClick = cardClickOverride ?: {
-                  ModalManager.start.showModalCloseable { close ->
-                    UserAddressView(chatModel = chatModel, shareViaProfile = false, autoCreateAddress = true, onboarding = true, close = close)
-                  }
-                }
-              )
-            }
-          )
-        }
-      }
+      )
     }
   }
-
-  val content = @Composable { pager() }
 
   if (appPlatform.isDesktop) {
     val maxContentWidth = DEFAULT_WINDOW_WIDTH - DEFAULT_START_MODAL_WIDTH * fontSizeSqrtMultiplier

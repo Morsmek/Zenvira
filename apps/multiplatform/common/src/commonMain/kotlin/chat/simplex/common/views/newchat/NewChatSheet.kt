@@ -185,13 +185,13 @@ private fun ModalData.NewChatSheetLayout(
 
   val actionButtonsOriginal = listOf(
     Triple(
-      painterResource(MR.images.ic_add_link),
-      stringResource(MR.strings.create_1_time_link),
+      painterResource(MR.images.ic_person_add),
+      stringResource(MR.strings.invite_someone),
       addContact,
     ),
     Triple(
-      painterResource(MR.images.ic_qr_code),
-      if (appPlatform.isAndroid) stringResource(MR.strings.scan_paste_link) else stringResource(MR.strings.paste_link),
+      painterResource(MR.images.ic_vpn_key_filled),
+      stringResource(MR.strings.i_have_a_code),
       scanPaste,
     ),
     Triple(

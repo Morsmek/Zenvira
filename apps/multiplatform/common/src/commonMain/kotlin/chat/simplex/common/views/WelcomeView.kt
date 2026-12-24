@@ -23,10 +23,13 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.ContentScale
 import dev.icerock.moko.resources.compose.painterResource
 import dev.icerock.moko.resources.compose.stringResource
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.*
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import chat.simplex.common.BuildConfigCommon
@@ -45,6 +48,8 @@ import chat.simplex.common.views.onboarding.*
 import chat.simplex.common.views.usersettings.DeleteImageButton
 import chat.simplex.common.views.usersettings.EditImageButton
 import chat.simplex.common.views.usersettings.SettingsActionItem
+import chat.simplex.common.views.usersettings.changeNotificationsMode
+import chat.simplex.common.views.usersettings.networkAndServers.*
 import chat.simplex.res.*
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -259,23 +264,14 @@ private fun CreateFirstProfileMobile(chatModel: ChatModel, close: () -> Unit) {
         )
 
         Text(
-          stringResource(MR.strings.onboarding_your_profile),
+          stringResource(MR.strings.sign_up_name_question),
           style = MaterialTheme.typography.h1,
           fontWeight = FontWeight.Bold,
           textAlign = TextAlign.Center,
           modifier = Modifier.padding(top = DEFAULT_PADDING_HALF)
         )
         Text(
-          stringResource(MR.strings.onboarding_on_your_phone),
-          style = MaterialTheme.typography.h3,
-          fontWeight = FontWeight.Medium,
-          color = MaterialTheme.colors.secondary,
-          lineHeight = 25.sp,
-          textAlign = TextAlign.Center,
-          modifier = Modifier.padding(top = 14.dp)
-        )
-        Text(
-          stringResource(MR.strings.onboarding_no_account),
+          stringResource(MR.strings.sign_up_name_desc),
           style = MaterialTheme.typography.body2,
           color = MaterialTheme.colors.secondary,
           textAlign = TextAlign.Center,
@@ -283,14 +279,16 @@ private fun CreateFirstProfileMobile(chatModel: ChatModel, close: () -> Unit) {
           modifier = Modifier.padding(top = DEFAULT_PADDING_HALF)
         )
         Spacer(Modifier.height(DEFAULT_PADDING_HALF))
-        ProfileNameField(displayName, stringResource(MR.strings.enter_profile_name), { it.trim() == mkValidName(it) }, focusRequester)
+        ProfileNameField(displayName, stringResource(MR.strings.sign_up_name_placeholder), { it.trim() == mkValidName(it) }, focusRequester)
+
+        SignUpConditions()
 
         Spacer(Modifier.weight(1f))
 
         Column(Modifier.widthIn(max = 450.dp).padding(bottom = DEFAULT_PADDING * 2).align(Alignment.CenterHorizontally), horizontalAlignment = Alignment.CenterHorizontally) {
           OnboardingActionButton(
             Modifier.fillMaxWidth(),
-            labelId = MR.strings.create_profile,
+            labelId = MR.strings.sign_up_start,
             onboarding = null,
             enabled = canCreateProfile(displayName.value),
             onclick = { createProfileOnboarding(chatModel, displayName.value, close) }
@@ -322,19 +320,18 @@ private fun CreateFirstProfileDesktop(chatModel: ChatModel, close: () -> Unit) {
       ColumnWithScrollBar(horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.widthIn(max = 600.dp).fillMaxHeight().padding(horizontal = DEFAULT_PADDING).align(Alignment.CenterHorizontally), horizontalAlignment = Alignment.CenterHorizontally) {
           Box(Modifier.align(Alignment.CenterHorizontally)) {
-            AppBarTitle(stringResource(MR.strings.onboarding_your_profile), bottomPadding = DEFAULT_PADDING, withPadding = false, overrideTitleColor = MaterialTheme.colors.onBackground, textAlign = TextAlign.Center, lineHeight = 42.sp)
+            AppBarTitle(stringResource(MR.strings.sign_up_name_question), bottomPadding = DEFAULT_PADDING, withPadding = false, overrideTitleColor = MaterialTheme.colors.onBackground, textAlign = TextAlign.Center, lineHeight = 42.sp)
           }
-          Text(stringResource(MR.strings.onboarding_on_your_phone), style = MaterialTheme.typography.h3, fontWeight = FontWeight.Medium, color = MaterialTheme.colors.secondary, lineHeight = 25.sp, textAlign = TextAlign.Center)
+          ReadableText(MR.strings.sign_up_name_desc, TextAlign.Center, style = MaterialTheme.typography.body2.copy(color = MaterialTheme.colors.secondary))
           Spacer(Modifier.height(DEFAULT_PADDING))
-          ReadableText(MR.strings.onboarding_no_account, TextAlign.Center, style = MaterialTheme.typography.body2.copy(color = MaterialTheme.colors.secondary))
-          Spacer(Modifier.height(DEFAULT_PADDING))
-          ProfileNameField(displayName, stringResource(MR.strings.enter_profile_name), { it.trim() == mkValidName(it) }, focusRequester)
+          ProfileNameField(displayName, stringResource(MR.strings.sign_up_name_placeholder), { it.trim() == mkValidName(it) }, focusRequester)
+          SignUpConditions()
         }
         Spacer(Modifier.fillMaxHeight().weight(1f))
         Column(Modifier.widthIn(max = 1000.dp).align(Alignment.CenterHorizontally), horizontalAlignment = Alignment.CenterHorizontally) {
           OnboardingActionButton(
             Modifier.widthIn(min = 300.dp),
-            labelId = MR.strings.create_profile,
+            labelId = MR.strings.sign_up_start,
             onboarding = null,
             enabled = canCreateProfile(displayName.value),
             onclick = { createProfileOnboarding(chatModel, displayName.value, close) }
@@ -351,6 +348,30 @@ private fun CreateFirstProfileDesktop(chatModel: ChatModel, close: () -> Unit) {
     delay(300)
     focusRequester.requestFocus()
   }
+}
+
+// The conditions are accepted with the button of the name screen, see SignUpConditions
+@Composable
+private fun SignUpConditions() {
+  Text(
+    buildAnnotatedString {
+      append(stringResource(MR.strings.sign_up_conditions) + " ")
+      withStyle(SpanStyle(color = MaterialTheme.colors.primary, fontWeight = FontWeight.Medium)) {
+        append(stringResource(MR.strings.onboarding_conditions_privacy_policy_and_conditions_of_use))
+      }
+    },
+    Modifier
+      .padding(top = DEFAULT_PADDING)
+      .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {
+        ModalManager.fullscreen.showModal(forceAnimated = appPlatform.isDesktop, endButtons = { ConditionsLinkButton() }) {
+          SimpleConditionsView(rhId = null) { ModalManager.fullscreen.closeModal() }
+        }
+      },
+    style = MaterialTheme.typography.body2,
+    color = MaterialTheme.colors.secondary,
+    textAlign = TextAlign.Center,
+    lineHeight = 20.sp
+  )
 }
 
 fun createProfileInNoProfileSetup(displayName: String, shortDescr: String, image: String? = null, close: () -> Unit) {
@@ -397,11 +418,9 @@ fun createProfileOnboarding(chatModel: ChatModel, displayName: String, close: ()
     val onboardingStage = chatModel.controller.appPrefs.onboardingStage
     // No users or no visible users
     if (chatModel.users.none { u -> !u.user.hidden }) {
-      onboardingStage.set(if (appPlatform.isDesktop && chatModel.controller.appPrefs.initialRandomDBPassphrase.get() && !chatModel.desktopOnboardingRandomPassword.value) {
-        OnboardingStage.Step2_5_SetupDatabasePassphrase
-      } else {
-        OnboardingStage.Step3_ChooseServerOperators
-      })
+      val accepted = kotlin.runCatching { startChatAndAcceptConditions() }.getOrDefault(false)
+      if (appPlatform.isAndroid) changeNotificationsMode(NotificationsMode.default, chatModel)
+      onboardingStage.set(if (accepted) OnboardingStage.OnboardingComplete else OnboardingStage.Step4_NetworkCommitments)
     } else {
       // the next two lines are only needed for failure case when because of the database error the app gets stuck on on-boarding screen,
       // this will get it unstuck.

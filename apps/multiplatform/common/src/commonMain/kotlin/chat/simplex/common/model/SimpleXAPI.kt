@@ -1666,6 +1666,27 @@ object ChatController {
     }
   }
 
+  suspend fun apiGetInviteCode(rh: Long?, connId: Long): Pair<String, Instant>? {
+    val r = sendCmdWithRetry(rh, CC.ApiGetInviteCode(connId))
+    if (r is API.Result && r.res is CR.InviteCode) return r.res.inviteCode to r.res.expiresAt
+    if (r != null) Log.e(TAG, "apiGetInviteCode bad response: ${r.responseType} ${r.details}")
+    return null
+  }
+
+  suspend fun apiGetInviteCodeLink(rh: Long?, code: String): String? {
+    val userId = kotlin.runCatching { currentUserId("apiGetInviteCodeLink") }.getOrElse { return null }
+    val r = sendCmdWithRetry(rh, CC.ApiGetInviteCodeLink(userId, code)) ?: return null
+    if (r is API.Result && r.res is CR.InviteCodeLink) return r.res.invitationLink
+    Log.e(TAG, "apiGetInviteCodeLink bad response: ${r.responseType} ${r.details}")
+    val e = (r as? API.Error)?.err
+    if (e is ChatError.ChatErrorAgent && e.agentError is AgentErrorType.SMP && e.agentError.smpErr is SMPErrorType.AUTH) {
+      AlertManager.shared.showAlertMsg(generalGetString(MR.strings.invite_code_not_found), generalGetString(MR.strings.invite_code_not_found_desc))
+    } else if (!networkErrorAlert(r)) {
+      apiErrorAlert("apiGetInviteCodeLink", generalGetString(MR.strings.connection_error), r)
+    }
+    return null
+  }
+
   suspend fun apiSetConnectionIncognito(rh: Long?, connId: Long, incognito: Boolean): PendingContactConnection? {
     val r = sendCmd(rh, CC.ApiSetConnectionIncognito(connId, incognito))
     if (r is API.Result && r.res is CR.ConnectionIncognitoUpdated) return r.res.toConnection
@@ -4134,6 +4155,8 @@ sealed class CC {
   class APIVerifyContact(val contactId: Long, val connectionCode: String?): CC()
   class APIVerifyGroupMember(val groupId: Long, val groupMemberId: Long, val connectionCode: String?): CC()
   class APIAddContact(val userId: Long, val incognito: Boolean): CC()
+  class ApiGetInviteCode(val connId: Long): CC()
+  class ApiGetInviteCodeLink(val userId: Long, val code: String): CC()
   class ApiSetConnectionIncognito(val connId: Long, val incognito: Boolean): CC()
   class ApiChangeConnectionUser(val connId: Long, val userId: Long): CC()
   class APIConnectPlan(val userId: Long, val connLink: String, val resolveMode: PlanResolveMode = PlanResolveMode.PRMUnknown, val linkOwnerSig: LinkOwnerSig? = null): CC()
@@ -4352,6 +4375,8 @@ sealed class CC {
     is APIVerifyContact -> "/_verify code @$contactId" + if (connectionCode != null) " $connectionCode" else ""
     is APIVerifyGroupMember -> "/_verify code #$groupId $groupMemberId" + if (connectionCode != null) " $connectionCode" else ""
     is APIAddContact -> "/_connect $userId incognito=${onOff(incognito)}"
+    is ApiGetInviteCode -> "/_invite code :$connId"
+    is ApiGetInviteCodeLink -> "/_invite link $userId $code"
     is ApiSetConnectionIncognito -> "/_set incognito :$connId ${onOff(incognito)}"
     is ApiChangeConnectionUser -> "/_set conn user :$connId $userId"
     is APIConnectPlan -> {
@@ -4550,6 +4575,8 @@ sealed class CC {
     is APIVerifyContact -> "apiVerifyContact"
     is APIVerifyGroupMember -> "apiVerifyGroupMember"
     is APIAddContact -> "apiAddContact"
+    is ApiGetInviteCode -> "apiGetInviteCode"
+    is ApiGetInviteCodeLink -> "apiGetInviteCodeLink"
     is ApiSetConnectionIncognito -> "apiSetConnectionIncognito"
     is ApiChangeConnectionUser -> "apiChangeConnectionUser"
     is APIConnectPlan -> "apiConnectPlan"
@@ -6867,6 +6894,8 @@ sealed class CR {
   @Serializable @SerialName("connectionVerified") class ConnectionVerified(val user: UserRef, val verified: Boolean, val expectedCode: String): CR()
   @Serializable @SerialName("tagsUpdated") class TagsUpdated(val user: UserRef, val userTags: List<ChatTag>, val chatTags: List<Long>): CR()
   @Serializable @SerialName("invitation") class Invitation(val user: UserRef, val connLinkInvitation: CreatedConnLink, val connection: PendingContactConnection): CR()
+  @Serializable @SerialName("inviteCode") class InviteCode(val user: UserRef, val inviteCode: String, val expiresAt: Instant): CR()
+  @Serializable @SerialName("inviteCodeLink") class InviteCodeLink(val user: UserRef, val invitationLink: String): CR()
   @Serializable @SerialName("connectionIncognitoUpdated") class ConnectionIncognitoUpdated(val user: UserRef, val toConnection: PendingContactConnection): CR()
   @Serializable @SerialName("connectionUserChanged") class ConnectionUserChanged(val user: UserRef, val fromConnection: PendingContactConnection, val toConnection: PendingContactConnection, val newUser: UserRef): CR()
   @Serializable @SerialName("connectionPlan") class CRConnectionPlan(val user: UserRef, val connLink: CreatedConnLink, val planSimplexName: SimplexNameInfo? = null, val otherSimplexName: SimplexNameInfo? = null, val connectionPlan: ConnectionPlan): CR()
@@ -7073,6 +7102,8 @@ sealed class CR {
     is ConnectionVerified -> "connectionVerified"
     is TagsUpdated -> "tagsUpdated"
     is Invitation -> "invitation"
+    is InviteCode -> "inviteCode"
+    is InviteCodeLink -> "inviteCodeLink"
     is ConnectionIncognitoUpdated -> "connectionIncognitoUpdated"
     is ConnectionUserChanged -> "ConnectionUserChanged"
     is CRConnectionPlan -> "connectionPlan"
@@ -7269,6 +7300,8 @@ sealed class CR {
     is ConnectionVerified -> withUser(user, "verified: $verified\nconnectionCode: $expectedCode")
     is TagsUpdated -> withUser(user, "userTags: ${json.encodeToString(userTags)}\nchatTags: ${json.encodeToString(chatTags)}")
     is Invitation -> withUser(user, "connLinkInvitation: ${json.encodeToString(connLinkInvitation)}\nconnection: $connection")
+    is InviteCode -> withUser(user, "inviteCode: $inviteCode\nexpiresAt: $expiresAt")
+    is InviteCodeLink -> withUser(user, invitationLink)
     is ConnectionIncognitoUpdated -> withUser(user, json.encodeToString(toConnection))
     is ConnectionUserChanged -> withUser(user, "fromConnection: ${json.encodeToString(fromConnection)}\ntoConnection: ${json.encodeToString(toConnection)}\nnewUser: ${json.encodeToString(newUser)}" )
     is CRConnectionPlan -> withUser(user, "connLink: ${json.encodeToString(connLink)}\nplanSimplexName: $planSimplexName\notherSimplexName: $otherSimplexName\nconnectionPlan: ${json.encodeToString(connectionPlan)}")
@@ -7476,7 +7509,7 @@ data class CreatedConnLink(val connFullLink: String, val connShortLink: String?)
 }
 
 fun simplexChatLink(uri: String): String =
-  if (uri.startsWith("simplex:/")) uri.replace("simplex:/", "https://simplex.chat/")
+  if (uri.startsWith("simplex:/")) uri.replace("simplex:/", "https://${Brand.LINK_HOST}/")
   else uri
 
 @Serializable

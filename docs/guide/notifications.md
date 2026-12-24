@@ -10,10 +10,10 @@ does not allow apps to run a background service, so the iOS app can use the
 service. The Android app receives messages itself, without a push server. The
 desktop app receives messages while it runs.
 
-When you create your first profile on iOS or Android, you can choose the
+When you create your first profile on iOS, you can choose the
 notification mode with **Setup notifications** on the **Your network** screen,
 see [Choose notifications mode](./README.md#choose-notifications-mode). The
-default mode is **Instant**. You can change it later in the settings.
+default mode, also on Android, is **Instant**. You can change it later in the settings.
 
 ## Notifications on iOS
 

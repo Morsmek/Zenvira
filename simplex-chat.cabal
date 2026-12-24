@@ -53,6 +53,7 @@ library
       Simplex.Chat.Delivery
       Simplex.Chat.Files
       Simplex.Chat.Image
+      Simplex.Chat.InviteCode
       Simplex.Chat.Library.Commands
       Simplex.Chat.Library.Internal
       Simplex.Chat.Library.Subscriber
@@ -180,6 +181,7 @@ library
           Simplex.Chat.Store.Postgres.Migrations.M20261016_badge_store_receipts
           Simplex.Chat.Store.Postgres.Migrations.M20261019_chat_layout
           Simplex.Chat.Store.Postgres.Migrations.M20261021_badge_subscriptions
+          Simplex.Chat.Store.Postgres.Migrations.M20261224_invite_codes
   else
       exposed-modules:
           Simplex.Chat.Archive
@@ -364,6 +366,7 @@ library
           Simplex.Chat.Store.SQLite.Migrations.M20261018_autoincrement_ids
           Simplex.Chat.Store.SQLite.Migrations.M20261019_chat_layout
           Simplex.Chat.Store.SQLite.Migrations.M20261021_badge_subscriptions
+          Simplex.Chat.Store.SQLite.Migrations.M20261224_invite_codes
   other-modules:
       Paths_simplex_chat
   hs-source-dirs:

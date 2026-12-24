@@ -8,7 +8,7 @@ Your working directory is where your output goes. `ui shot <name>` saves `screen
 
 - The app is already running, on its first screen, with a new, empty database: never run `ui start` or `ui stop`. Begin with `ui shot start` to see it.
 - `ui type` types into the field that has the focus: tap a field before typing into it. `ui key BACK` is Android's back button.
-- Besides the chats, the chat list shows the app's own cards as list items until they are closed: "New 1-time link / Paste link / Scan" (once there is a conversation), "Bottom bar / Top bar", and "Invest in SimpleX Chat!". They are part of the list, not something drawn over it: leave them open.
+- Besides the chats, the chat list shows the app's own cards as list items until they are closed: "Invite someone / I have a code" (once there is a conversation), "Bottom bar / Top bar", and "Invest in SimpleX Chat!". They are part of the list, not something drawn over it: leave them open.
 - The emulator's Pictures folder has two images for part D: `test-card.jpg`, a TV test card 1280×720 (colour bars, a large circle, "1080" at the top and "TVB" at the bottom), and `simplex-logo.png`, the dark blue and turquoise SimpleX logo on a transparent background.
 
 ## The test
@@ -16,11 +16,9 @@ Your working directory is where your output goes. `ui shot <name>` saves `screen
 **A. Onboarding.** Each screen waits for the one before it; wait for a text before clicking it.
 
 1. The first screen has "Get started": click it.
-2. Click the field "Enter profile name…", type `citester`, and click "Create profile".
-3. On "Your network", click "Continue".
-4. The app explains instant notifications in an alert: click "Allow". Android then asks whether the app may always run in the background: click "Allow" again.
-5. Click "Accept" on the conditions screen.
-6. Wait up to 60 s for the chat list, which shows "Talk to someone" while there are no conversations. Take a shot.
+2. Click the field "Your name", type `citester`, and click "Start".
+3. The app explains instant notifications in an alert: click "Allow". Android then asks whether the app may always run in the background: click "Allow" again.
+4. Wait up to 60 s for the chat list, which shows "Talk to someone" while there are no conversations. Take a shot.
 
 **B. A group, and the chat list with the toolbar at the bottom.**
 
@@ -49,8 +47,8 @@ Your working directory is where your output goes. `ui shot <name>` saves `screen
 
 You have at most 90 turns, and the whole test fits in about 45 if you chain steps whose outcome you can predict with `ui do` and look at the screen after each chain. For example:
 
-- `ui do click-text "Get started" -- click-text "Enter profile name" 30 -- type citester -- shot profile`
-- `ui do click-text "Create profile" -- wait Continue 60 -- shot your-network`
+- `ui do click-text "Get started" -- click-text "Your name" 30 -- type citester -- shot profile`
+- `ui do click-text "Start" -- wait Allow 60 -- shot notifications`
 - `ui do click-text "Start new chat" -- click-text "Create group" 10 -- wait "Enter group name" -- shot new-group`
 - `ui do relaunch -- shot chat-list-bottom`
 

@@ -70,7 +70,8 @@ fun ContactConnectionInfoView(
       ModalManager.end.showModalCloseable { close ->
         key(this) { AddContactLearnMore(close) }
       }
-    }
+    },
+    inviteCode = { linkContent -> InviteCodeView(rhId, contactConnection.pccConnId, linkContent) }
   )
 }
 
@@ -85,6 +86,7 @@ private fun ContactConnectionInfoLayout(
   deleteConnection: () -> Unit,
   onLocalAliasChanged: (String) -> Unit,
   learnMore: () -> Unit,
+  inviteCode: @Composable (linkContent: @Composable () -> Unit) -> Unit,
 ) {
   @Composable fun incognitoEnabled() {
     if (contactConnection.incognito) {
@@ -134,14 +136,18 @@ private fun ContactConnectionInfoLayout(
 
     if (connLink != null && connLink.connFullLink.isNotEmpty() && contactConnection.initiated) {
       Spacer(Modifier.height(DEFAULT_PADDING))
-      SectionViewWithButton(
-        stringResource(MR.strings.one_time_link),
-        titleButton = if (connLink.connShortLink == null) null else {{ ToggleShortLinkButton(showShortLink) }}
-      ) {
-        SimpleXCreatedLinkQRCode(connLink, short = showShortLink.value)
-        incognitoEnabled()
-        ShareLinkButton(connLink.simplexChatUri(short = showShortLink.value))
-        OneTimeLinkLearnMoreButton(learnMore)
+      inviteCode {
+        SectionViewWithButton(
+          stringResource(MR.strings.one_time_link),
+          titleButton = if (connLink.connShortLink == null) null else {{ ToggleShortLinkButton(showShortLink) }}
+        ) {
+          SimpleXCreatedLinkQRCode(connLink, short = showShortLink.value)
+          ShareLinkButton(connLink.simplexChatUri(short = showShortLink.value))
+          OneTimeLinkLearnMoreButton(learnMore)
+        }
+      }
+      if (contactConnection.incognito) {
+        SectionView { incognitoEnabled() }
       }
     } else {
       SectionView {
@@ -219,7 +225,8 @@ internal fun PreviewContactConnectionInfoView() {
       rhId = null,
       deleteConnection = {},
       onLocalAliasChanged = {},
-      learnMore = {}
+      learnMore = {},
+      inviteCode = { linkContent -> InviteCodeLayout("K7QF-2MXD" to kotlinx.datetime.Instant.parse("2027-01-15T12:00:00Z"), failed = false, retry = {}, linkContent) }
     )
   }
 }

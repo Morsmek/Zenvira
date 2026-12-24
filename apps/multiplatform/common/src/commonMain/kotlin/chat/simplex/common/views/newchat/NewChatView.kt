@@ -78,7 +78,7 @@ fun ModalData.NewChatView(rh: RemoteHostInfo?, selection: NewChatOption, showQRC
         if (chatModel.showingInvitation.value?.connChatUsed == false && conn != null) {
           AlertManager.shared.showAlertDialog(
             title = generalGetString(MR.strings.keep_unused_invitation_question),
-            text = generalGetString(MR.strings.you_can_view_invitation_link_again),
+            text = generalGetString(MR.strings.keep_unused_invitation_desc),
             confirmText = generalGetString(MR.strings.delete_verb),
             dismissText = generalGetString(MR.strings.keep_invitation_link),
             destructive = true,
@@ -101,9 +101,9 @@ fun ModalData.NewChatView(rh: RemoteHostInfo?, selection: NewChatOption, showQRC
   val tabTitles = NewChatOption.values().map {
     when(it) {
       NewChatOption.INVITE ->
-        stringResource(MR.strings.one_time_link_short)
+        stringResource(MR.strings.invite_someone)
       NewChatOption.CONNECT ->
-        stringResource(MR.strings.connect_via_link)
+        stringResource(MR.strings.i_have_a_code)
     }
   }
 
@@ -144,7 +144,7 @@ fun ModalData.NewChatView(rh: RemoteHostInfo?, selection: NewChatOption, showQRC
               text = { Text(it, fontSize = 13.sp) },
               icon = {
                 Icon(
-                  if (NewChatOption.INVITE.ordinal == index) painterResource(MR.images.ic_repeat_one) else painterResource(MR.images.ic_qr_code),
+                  if (NewChatOption.INVITE.ordinal == index) painterResource(MR.images.ic_person_add) else painterResource(MR.images.ic_vpn_key_filled),
                   it
                 )
               },
@@ -483,20 +483,7 @@ private fun InviteView(rhId: Long?, connLinkInvitation: CreatedConnLink, contact
     Spacer(Modifier.height(10.dp))
   }
 
-  if (onboarding) {
-    Text(
-      stringResource(MR.strings.onboarding_send_1_time_link),
-      Modifier.fillMaxWidth().padding(horizontal = DEFAULT_PADDING, vertical = DEFAULT_PADDING_HALF),
-      style = MaterialTheme.typography.body1
-    )
-    LinkTextView(connLinkInvitation.simplexChatUri(short = showShortLink.value), true)
-    Text(
-      stringResource(MR.strings.onboarding_or_show_qr_code),
-      Modifier.fillMaxWidth().padding(horizontal = DEFAULT_PADDING, vertical = DEFAULT_PADDING_HALF),
-      style = MaterialTheme.typography.body1
-    )
-    SimpleXCreatedLinkQRCode(connLinkInvitation, short = showShortLink.value, onShare = { chatModel.markShowingInvitationUsed() })
-  } else {
+  val linkContent = @Composable {
     SectionView(stringResource(MR.strings.share_this_1_time_link), headerBottomPadding = 5.dp) {
       LinkTextView(connLinkInvitation.simplexChatUri(short = showShortLink.value), true)
     }
@@ -509,6 +496,12 @@ private fun InviteView(rhId: Long?, connLinkInvitation: CreatedConnLink, contact
     ) {
       SimpleXCreatedLinkQRCode(connLinkInvitation, short = showShortLink.value, onShare = { chatModel.markShowingInvitationUsed() })
     }
+  }
+  val conn = contactConnection.value
+  if (conn != null) {
+    InviteCodeView(rhId, conn.pccConnId, linkContent)
+  } else {
+    linkContent()
   }
 
   if (!onboarding) {
@@ -645,23 +638,25 @@ private fun ConnectView(rhId: Long?, showQRCodeScanner: MutableState<Boolean>, p
     )
   }
 
-  SectionView(stringResource(MR.strings.paste_the_link_you_received), headerBottomPadding = 5.dp) {
-    PasteLinkView(rhId, pastedLink, showQRCodeScanner, close)
-  }
+  EnterInviteCodeView(rhId, close) {
+    SectionView(stringResource(MR.strings.paste_the_link_you_received), headerBottomPadding = 5.dp) {
+      PasteLinkView(rhId, pastedLink, showQRCodeScanner, close)
+    }
 
-  if (appPlatform.isAndroid) {
-    Spacer(Modifier.height(10.dp))
+    if (appPlatform.isAndroid) {
+      Spacer(Modifier.height(10.dp))
 
-    SectionView(stringResource(MR.strings.or_scan_qr_code), headerBottomPadding = 5.dp) {
-      QRCodeScanner(showQRCodeScanner) { text ->
-        val linkVerified = verifyOnly(text)
-        if (!linkVerified) {
-          AlertManager.shared.showAlertMsg(
-            title = generalGetString(MR.strings.invalid_qr_code),
-            text = generalGetString(MR.strings.code_you_scanned_is_not_simplex_link_qr_code)
-          )
+      SectionView(stringResource(MR.strings.or_scan_qr_code), headerBottomPadding = 5.dp) {
+        QRCodeScanner(showQRCodeScanner) { text ->
+          val linkVerified = verifyOnly(text)
+          if (!linkVerified) {
+            AlertManager.shared.showAlertMsg(
+              title = generalGetString(MR.strings.invalid_qr_code),
+              text = generalGetString(MR.strings.code_you_scanned_is_not_simplex_link_qr_code)
+            )
+          }
+          verifyAndConnect(rhId, text, close)
         }
-        verifyAndConnect(rhId, text, close)
       }
     }
   }

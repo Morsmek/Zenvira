@@ -72,6 +72,7 @@ import Simplex.Chat.Controller
 import Simplex.Chat.Delivery (DeliveryJobScope (..), DeliveryJobSpec (..), DeliveryWorkerScope (..))
 import Simplex.Chat.Files
 import Simplex.Chat.Image (cropToSquare, decodeResizable, resizeImageDataUri)
+import Simplex.Chat.InviteCode
 import Simplex.Chat.Markdown
 import Simplex.Chat.Messages
 import Simplex.Chat.Messages.Batch (BatchMode, encodeBatchElement)
@@ -255,7 +256,7 @@ startChatController mainApp enableSndFiles serviceRequests = do
     syncConnections' users =
       whenM (withFastStore' shouldSyncConnections) $ do
         let aUserIds = map aUserId users
-        connIds <- concat <$> forM users getConnsToSub
+        connIds <- getAllConns users
         (userDiff, connDiff) <- withAgent (\a -> syncConnections a aUserIds connIds)
         withFastStore' setConnectionsSyncTs
         toView $ CEvtConnectionsDiff (AgentUserId <$> userDiff) (AgentConnId <$> connDiff)
@@ -336,6 +337,12 @@ startChatController mainApp enableSndFiles serviceRequests = do
             ttl <- getChatItemTTL db user
             ttlCount <- getChatTTLCount db user
             pure $ ttl > 0 || ttlCount > 0
+
+getAllConns :: [User] -> CM [ConnId]
+getAllConns users = do
+  connIds <- concat <$> forM users getConnsToSub
+  codeConnIds <- withFastStore' getInviteCodeConns
+  pure $ connIds <> codeConnIds
 
 getConnsToSub :: User -> CM [ConnId]
 getConnsToSub user =
@@ -631,7 +638,7 @@ processChatCommand cxt nm = \case
   ShowConnectionsDiff showIds -> do
     users <- withFastStore' getUsers
     let aUserIds = map aUserId users
-    connIds <- concat <$> forM users getConnsToSub
+    connIds <- getAllConns users
     (userDiff, connDiff) <- withAgent (\a -> compareConnections a aUserIds connIds)
     pure $ CRConnectionsDiff showIds (AgentUserId <$> userDiff) (AgentConnId <$> connDiff)
   ResubscribeAllConnections -> withStore' getUsers >>= lift . subscribeUsers False >> ok_
@@ -2196,6 +2203,23 @@ processChatCommand cxt nm = \case
           createDirectConnection db newUser agConnId ccLink' Nothing ConnNew Nothing subMode initialChatVersion PQSupportOn
         deleteAgentConnectionAsync (aConnId' conn)
         pure conn'
+  APIGetInviteCode connId -> withUser $ \user@User {userId} -> do
+    PendingContactConnection {pccConnStatus, connLinkInv} <- withFastStore $ \db -> getPendingContactConnection db userId connId
+    invLink <- case (pccConnStatus, connShortLink' =<< connLinkInv) of
+      (ConnNew, Just sLnk) -> pure sLnk
+      _ -> throwCmdError "no unused invitation link"
+    ChatConfig {inviteCodeServer, inviteCodeTTL} <- asks config
+    ts <- liftIO getCurrentTime
+    withFastStore' (\db -> getInviteCode db connId $ addUTCTime (-inviteCodeTTL) ts) >>= \case
+      Just (code, createdAt) -> pure $ CRInviteCode user code $ addUTCTime inviteCodeTTL createdAt
+      Nothing -> do
+        code <- liftIO . randomInviteCode =<< asks random
+        acId <- withAgent $ \a -> createInviteCodeConn a nm (aUserId user) inviteCodeServer code invLink
+        withFastStore' $ \db -> createInviteCode db user connId acId code ts
+        pure $ CRInviteCode user code $ addUTCTime inviteCodeTTL ts
+  APIGetInviteCodeLink userId code -> withUserId userId $ \user -> do
+    srv <- asks $ inviteCodeServer . config
+    CRInviteCodeLink user <$> withAgent (\a -> getInviteCodeLink a nm (aUserId user) srv code)
   APIConnectPlan userId (Just ct) resolveMode linkOwnerSig_ -> withUserId userId $ \user -> do
     (ccLink, planSimplexName, otherSimplexName, plan) <- connectPlan user ct resolveMode linkOwnerSig_ Nothing
     pure $ CRConnectionPlan user ccLink planSimplexName otherSimplexName plan
@@ -6481,6 +6505,7 @@ cleanupManager = do
       -- TODO possibly, also cleanup async commands
       cleanupProbes `catchAllErrors` eToView
       cleanupStoreReceipts `catchAllErrors` eToView
+      cleanupInviteCodes `catchAllErrors` eToView
     liftIO $ threadDelay' $ diffToMicroseconds interval
   where
     runWithoutInitialDelay cleanupInterval = flip catchAllErrors eToView $ do
@@ -6520,6 +6545,13 @@ cleanupManager = do
       inProgressGroups <- withStore' $ \db -> getInProgressGroups db cxt user cutoffTs
       forM_ inProgressGroups $ \gInfo ->
         deleteInProgressGroup user gInfo `catchAllErrors` eToView
+    cleanupInviteCodes = do
+      ttl <- asks (inviteCodeTTL . config)
+      cutoffTs <- addUTCTime (-ttl) <$> liftIO getCurrentTime
+      acIds <- withStore' (`getUnusedInviteCodeConns` cutoffTs)
+      forM_ acIds $ \acId -> do
+        deleteAgentConnectionAsync acId
+        withStore' (`deleteInviteCode` acId)
     cleanupStaleRelayTestConns user = do
       ts <- liftIO getCurrentTime
       let cutoffTs = addUTCTime (-300) ts
@@ -6954,6 +6986,8 @@ chatCommandP =
       (">#" <|> "> #") *> (SendGroupMessageQuote <$> displayNameP <* A.space <* char_ '@' <*> (Just <$> displayNameP) <* A.space <*> quotedMsg <*> msgTextP),
       "/_contacts " *> (APIListContacts <$> A.decimal),
       "/contacts" $> ListContacts,
+      "/_invite code :" *> (APIGetInviteCode <$> A.decimal),
+      "/_invite link " *> (APIGetInviteCodeLink <$> A.decimal <* A.space <*> strP),
       "/_connect plan " *> (APIConnectPlan <$> A.decimal <* A.space <*> ((Just <$> strP) <|> A.takeTill (== ' ') $> Nothing) <*> ((" resolve=" *> planResolveModeP) <|> pure PRMUnknown) <*> optional (" sig=" *> jsonP)),
       "/_prepare contact " *> (APIPrepareContact <$> A.decimal <* A.space <*> connLinkP <*> optional (" domain=" *> (StrJSON <$> strP)) <* A.space <*> jsonP),
       "/_prepare group " *> (APIPrepareGroup <$> A.decimal <* A.space <*> connLinkP' <*> (" direct=" *> onOffP <|> pure True) <*> optional (" domain=" *> (StrJSON <$> strP)) <* A.space <*> jsonP),

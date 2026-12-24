@@ -185,6 +185,8 @@ undocumentedResponses =
     "CRGroupMemberSwitchStarted",
     "CRGroupProfile",
     "CRGroupUserChanged",
+    "CRInviteCode",
+    "CRInviteCodeLink",
     "CRJoinedGroupMember",
     "CRMemberSupportChatRead",
     "CRMemberSupportChatDeleted",

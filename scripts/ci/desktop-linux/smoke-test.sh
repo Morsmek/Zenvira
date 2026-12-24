@@ -383,35 +383,19 @@ send_images() {
 "$ui" start "$app_dir" NetworkSMPProxyMode=Unknown CurrentTheme=LIGHT OneHandUI=true DeveloperTools=true LogLevel=DEBUG
 
 # onboarding to the chat list
-"$ui" wait "Create your profile" 180
+"$ui" wait "Get started" 180
 "$ui" shot first-screen
 if [ "$cases" = start ]; then
   echo "smoke test: the app shows its first screen"
   exit 0
 fi
-"$ui" click-text "Create your profile"
+"$ui" click-text "Get started"
 
-"$ui" wait "Create profile" 30
-"$ui" click-text "Enter profile name"
+"$ui" wait "Your name" 30
+"$ui" click-text "Your name"
 "$ui" type citester
 "$ui" shot profile-name
-"$ui" click-text "Create profile"
-
-# a new desktop database gets a random passphrase, which onboarding offers to replace
-"$ui" wait "Use random passphrase" 60
-"$ui" shot database-passphrase
-"$ui" click-text "Use random passphrase"
-"$ui" wait "OK" 10
-"$ui" shot random-passphrase-alert
-"$ui" click-text "OK"
-
-"$ui" wait "Continue" 60
-"$ui" shot your-network
-"$ui" click-text "Continue"
-
-"$ui" wait "Accept" 30
-"$ui" shot network-commitments
-"$ui" click-text "Accept"
+"$ui" click-text "Start"
 
 "$ui" wait "Talk to someone" 60
 sleep 3

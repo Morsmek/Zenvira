@@ -1021,6 +1021,14 @@ CREATE TABLE badge_store_receipts(
   hold_kind TEXT NOT NULL DEFAULT 'purchase',
   UNIQUE(provider, transaction_ref)
 ) STRICT;
+CREATE TABLE invite_codes(
+  invite_code_id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL REFERENCES users ON DELETE CASCADE,
+  connection_id INTEGER UNIQUE REFERENCES connections ON DELETE SET NULL,
+  agent_conn_id BLOB NOT NULL UNIQUE,
+  code TEXT NOT NULL,
+  created_at TEXT NOT NULL
+) STRICT;
 CREATE INDEX contact_profiles_index ON contact_profiles(
   display_name,
   full_name
@@ -1591,6 +1599,7 @@ CREATE INDEX idx_badge_store_receipts_user ON badge_store_receipts(user_id);
 CREATE UNIQUE INDEX idx_badge_purchases_store_receipt ON badge_purchases(
   badge_store_receipt_id
 );
+CREATE INDEX idx_invite_codes_user_id ON invite_codes(user_id);
 CREATE TRIGGER on_group_members_insert_update_summary
 AFTER INSERT ON group_members
 FOR EACH ROW

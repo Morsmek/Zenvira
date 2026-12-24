@@ -37,8 +37,7 @@ passphrase in Keystore** (Android) or **Save passphrase in settings** (desktop).
 The app then asks for the passphrase each time it starts, and notifications on
 iOS and Android are limited (see
 [Notifications](./notifications.md#notifications-and-the-database-passphrase)).
-On desktop, a passphrase that you set at the first start is not saved. A lost
-passphrase cannot be recovered.
+A lost passphrase cannot be recovered.
 
 ### App data backup
 
@@ -83,8 +82,7 @@ servers.
    another device**. The app stops the chat. Set a database passphrase, or
    confirm the one you set before, and tap **Archive and upload**. When the
    upload completes, the app shows a QR code and a link.
-2. On the new device, install the app and tap **Get started** (iOS and Android)
-   or **Create your profile** (desktop). Tap **Migrate** (**Migrate from another
+2. On the new device, install the app and tap **Get started**. Tap **Migrate** (**Migrate from another
    device** on desktop) at the top of the screen. Scan the QR code (iOS and
    Android) or paste the link, then enter the database passphrase and tap **Open
    chat**.

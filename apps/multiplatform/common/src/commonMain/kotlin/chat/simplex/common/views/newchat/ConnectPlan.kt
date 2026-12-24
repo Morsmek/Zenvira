@@ -29,6 +29,7 @@ suspend fun planAndConnect(
   cleanup: (() -> Unit)? = null,
   filterKnownContact: ((Contact) -> Unit)? = null,
   filterKnownGroup: ((GroupInfo) -> Unit)? = null,
+  connectNow: Boolean = false,
 ): CompletableDeferred<Boolean> {
   when (val target = strConnectTarget(shortOrFullLink.trim())) {
     is ConnectTarget.Link -> {
@@ -51,7 +52,7 @@ suspend fun planAndConnect(
     inProgress.value = false
     cleanup?.invoke()
   }
-  return planAndConnectTask(rhId, shortOrFullLink, linkOwnerSig, close, cleanup, filterKnownContact, filterKnownGroup, inProgress)
+  return planAndConnectTask(rhId, shortOrFullLink, linkOwnerSig, close, cleanup, filterKnownContact, filterKnownGroup, connectNow, inProgress)
 }
 
 private suspend fun planAndConnectTask(
@@ -62,6 +63,7 @@ private suspend fun planAndConnectTask(
   cleanup: (() -> Unit)? = null,
   filterKnownContact: ((Contact) -> Unit)? = null,
   filterKnownGroup: ((GroupInfo) -> Unit)? = null,
+  connectNow: Boolean,
   inProgress: MutableState<Boolean>
 ): CompletableDeferred<Boolean> {
   val completable = CompletableDeferred<Boolean>()
@@ -97,6 +99,7 @@ private suspend fun planAndConnectTask(
               connectionLink,
               connectionPlan.invitationLinkPlan.contactSLinkData_,
               ownerVerification = connectionPlan.invitationLinkPlan.ownerVerification,
+              connectNow = connectNow,
               close = close,
               cleanup = cleanup
             )
@@ -163,8 +166,8 @@ private suspend fun planAndConnectTask(
               planSimplexName = planSimplexName,
               connectOtherButton = connectOtherButton,
               connectOtherLink = connectOtherLink,
-              close,
-              cleanup
+              close = close,
+              cleanup = cleanup
             )
           } else {
             Log.d(TAG, "planAndConnect, .ContactAddress, .Ok, no short link data")
@@ -709,6 +712,7 @@ fun showPrepareContactAlert(
   planSimplexName: SimplexNameInfo? = null,
   connectOtherButton: String? = null,
   connectOtherLink: String? = null,
+  connectNow: Boolean = false,
   close: (() -> Unit)?,
   cleanup: (() -> Unit)?
 ) {
@@ -728,7 +732,7 @@ fun showPrepareContactAlert(
     profileBadge = if (contactShortLinkData.localBadge?.status == BadgeStatus.ExpiredOld) null else contactShortLinkData.localBadge,
     nameCaption = planSimplexName?.shortStr,
     information = ownerVerificationMessage(ownerVerification),
-    confirmText = generalGetString(MR.strings.connect_plan_open_new_chat),
+    confirmText = generalGetString(if (connectNow) MR.strings.connect_button else MR.strings.connect_plan_open_new_chat),
     onConfirm = {
       AlertManager.privacySensitive.hideAlert()
       ModalManager.closeAllModalsEverywhere()
@@ -738,6 +742,10 @@ fun showPrepareContactAlert(
           withContext(Dispatchers.Main) {
             ChatController.chatModel.chatsContext.addChat(chat)
             openChat_(chatModel, rhId, close, chat)
+          }
+          if (connectNow) {
+            val contact = chatModel.controller.apiConnectPreparedContact(rhId, chat.chatInfo.apiId, incognito = chatModel.controller.appPrefs.incognito.get(), msg = null)
+            if (contact != null) withContext(Dispatchers.Main) { chatModel.chatsContext.updateContact(rhId, contact) }
           }
         }
         cleanup?.invoke()

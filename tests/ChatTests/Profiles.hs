@@ -21,6 +21,7 @@ import Control.Monad.Except
 import Control.Monad.Reader (runReaderT)
 import qualified Data.Attoparsec.ByteString.Char8 as A
 import qualified Data.ByteString.Char8 as B
+import Data.Char (toLower)
 import qualified Data.Text as T
 import Data.Time.Clock (UTCTime, addUTCTime, getCurrentTime, nominalDay)
 import Data.Time.Clock.POSIX (posixSecondsToUTCTime, utcTimeToPOSIXSeconds)
@@ -176,6 +177,9 @@ chatProfileTests = do
     it "unknown chat layout stored and read" testUnknownChatLayout
     it "contact chat layout from address" testAddressChatLayout
     it "business chat layout from business address" testBusinessAddressChatLayout
+  describe "invite codes" $ do
+    it "should connect via invite code" testInviteCode
+    it "should remove used and expired invite codes" testInviteCodeCleanup
   describe "short links" $ do
     it "should connect via one-time invitation" testShortLinkInvitation
     it "should plan and connect via one-time invitation" testPlanShortLinkInvitation
@@ -4068,6 +4072,71 @@ testBusinessAddressChatLayout =
       (biz <## "#alice: alice_1 joined the group")
       (alice <## "#biz: you joined the group")
     groupChatLayout alice "biz" `shouldReturn` Just CLTerminal
+
+testInviteCode :: HasCallStack => TestParams -> IO ()
+testInviteCode =
+  testChat3 aliceProfile bobProfile cathProfile $ \alice bob cath -> do
+    code <- createInviteCode alice 1
+    length code `shouldBe` 9
+    -- the same code while it is not used
+    getCode alice 1 `shouldReturn` code
+    inv <- inviteCodeLink bob $ map toLower $ filter (/= '-') code
+    bob ##> ("/_connect plan 1 " <> inv)
+    bob <## "invitation link: ok to connect"
+    _ <- getTermLine bob
+    bob ##> ("/c " <> inv)
+    bob <## "confirmation sent!"
+    concurrently_
+      (alice <## "bob (Bob): contact is connected")
+      (bob <## "alice (Alice): contact is connected")
+    alice <##> bob
+    -- the link in the code is one-time
+    alice ##> "/_invite code :1"
+    alice <##. "chat db error: SEPendingConnectionNotFound"
+    inv' <- inviteCodeLink cath code
+    inv' `shouldBe` inv
+    cath ##> ("/_connect plan 1 " <> inv)
+    cath <##. "error: connection authorization failed"
+    cath ##> "/_invite link 1 0000-0000"
+    cath <##. "error: connection authorization failed"
+    cath ##> "/_invite link 1 0000-000"
+    cath <## "bad chat command: Failed reading: empty"
+
+testInviteCodeCleanup :: HasCallStack => TestParams -> IO ()
+testInviteCodeCleanup ps =
+  withNewTestChatCfg ps cfg "alice" aliceProfile $ \alice ->
+    withNewTestChat ps "bob" bobProfile $ \bob -> do
+      code <- createInviteCode alice 1
+      inv <- inviteCodeLink bob code
+      alice ##> "/_connections diff"
+      alice <## "no difference between agent and chat connections"
+      threadDelay 4000000
+      getCode alice 1 >>= (`shouldNotBe` code)
+      bob ##> ("/_invite link 1 " <> code)
+      bob <##. "error: connection authorization failed"
+      bob ##> ("/c " <> inv)
+      bob <## "confirmation sent!"
+      concurrently_
+        (bob <## "alice (Alice): contact is connected")
+        (alice <## "bob (Bob): contact is connected")
+  where
+    cfg = testCfg {inviteCodeTTL = 2, initialCleanupManagerDelay = 0, cleanupManagerInterval = 1, cleanupManagerStepDelay = 0}
+
+createInviteCode :: HasCallStack => TestCC -> Int -> IO String
+createInviteCode cc connId = do
+  cc ##> "/_connect 1"
+  _ <- getInvitation cc
+  getCode cc connId
+
+getCode :: HasCallStack => TestCC -> Int -> IO String
+getCode cc connId = do
+  cc ##> ("/_invite code :" <> show connId)
+  dropStrPrefix "invite code: " <$> getTermLine cc
+
+inviteCodeLink :: HasCallStack => TestCC -> String -> IO String
+inviteCodeLink cc code = do
+  cc ##> ("/_invite link 1 " <> code)
+  dropStrPrefix "invitation link: " <$> getTermLine cc
 
 testShortLinkInvitation :: HasCallStack => TestParams -> IO ()
 testShortLinkInvitation =

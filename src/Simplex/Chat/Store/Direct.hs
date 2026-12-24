@@ -93,7 +93,12 @@ module Simplex.Chat.Store.Direct
     updateDirectChatTags,
     setDirectChatTTL,
     getDirectChatTTL,
-    getUserContactsToExpire
+    getUserContactsToExpire,
+    getInviteCode,
+    createInviteCode,
+    getInviteCodeConns,
+    getUnusedInviteCodeConns,
+    deleteInviteCode,
   )
 where
 
@@ -109,6 +114,7 @@ import Data.Text (Text)
 import Data.Time.Clock (UTCTime (..), getCurrentTime)
 import Data.Type.Equality
 import Simplex.Chat.Badges (ProofPresHeader, badgeToRow)
+import Simplex.Chat.InviteCode (InviteCode)
 import Simplex.Chat.Messages
 import Simplex.Chat.Store.Shared
 import Simplex.Chat.Names (SimplexDomainClaim (..))
@@ -1173,3 +1179,36 @@ getUserContactsToExpire db User {userId} globalTTL =
   map fromOnly <$> DB.query db ("SELECT contact_id FROM contacts WHERE user_id = ? AND (chat_item_ttl > 0" <> cond <> ")") (Only userId)
   where
     cond = if globalTTL == 0 then "" else " OR chat_item_ttl IS NULL"
+
+getInviteCode :: DB.Connection -> Int64 -> UTCTime -> IO (Maybe (InviteCode, UTCTime))
+getInviteCode db connId cutoffTs =
+  maybeFirstRow id $
+    DB.query db "SELECT code, created_at FROM invite_codes WHERE connection_id = ? AND created_at > ?" (connId, cutoffTs)
+
+createInviteCode :: DB.Connection -> User -> Int64 -> ConnId -> InviteCode -> UTCTime -> IO ()
+createInviteCode db User {userId} connId acId code ts = do
+  -- the previous code of this connection is removed later, as any code without connection
+  DB.execute db "UPDATE invite_codes SET connection_id = NULL WHERE connection_id = ?" (Only connId)
+  DB.execute
+    db
+    "INSERT INTO invite_codes (user_id, connection_id, agent_conn_id, code, created_at) VALUES (?,?,?,?,?)"
+    (userId, connId, DB.Binary acId, code, ts)
+
+getInviteCodeConns :: DB.Connection -> IO [ConnId]
+getInviteCodeConns db = map fromOnly <$> DB.query_ db "SELECT agent_conn_id FROM invite_codes"
+
+getUnusedInviteCodeConns :: DB.Connection -> UTCTime -> IO [ConnId]
+getUnusedInviteCodeConns db cutoffTs =
+  map fromOnly
+    <$> DB.query
+      db
+      [sql|
+        SELECT ic.agent_conn_id
+        FROM invite_codes ic
+        LEFT JOIN connections c ON c.connection_id = ic.connection_id
+        WHERE ic.created_at <= ? OR c.connection_id IS NULL OR c.conn_status != ?
+      |]
+      (cutoffTs, ConnNew)
+
+deleteInviteCode :: DB.Connection -> ConnId -> IO ()
+deleteInviteCode db acId = DB.execute db "DELETE FROM invite_codes WHERE agent_conn_id = ?" (Only $ DB.Binary acId)

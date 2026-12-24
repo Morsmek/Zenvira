@@ -29,11 +29,9 @@ On the desktop:
 2. Optionally, change **This device name**. The mobile will see this name.
 3. Click **Link a mobile** under **Devices**. The desktop shows a QR code.
 
-On a new desktop, the first screen also offers **Link a mobile**, next to
-**Create your profile**, so you can link a mobile without creating a profile on
-the desktop. The desktop can first offer to set a [database
-passphrase](./managing-data.md#database-passphrase), and then it shows the QR
-code.
+On a new desktop, the first screen also offers **Link a mobile**, under
+**Get started**, so you can link a mobile without creating a profile on
+the desktop.
 
 On the mobile:
 
