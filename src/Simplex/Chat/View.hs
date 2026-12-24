@@ -856,6 +856,8 @@ viewChatItemStatusUpdated (AChatItem _ _ chat item@ChatItem {meta = CIMeta {item
       prependFirst (viewDeliveryReceiptPartial rcptStatus <> " ") $ viewChatItem chat item False ts tz
     CISSndRcvd rcptStatus SSPComplete | testView && showReceipts ->
       prependFirst (viewDeliveryReceipt rcptStatus <> " ") $ viewChatItem chat item False ts tz
+    CISSndRead | testView && showReceipts ->
+      prependFirst "read " $ viewChatItem chat item False ts tz
     _ -> []
 
 viewDeliveryReceiptPartial :: MsgReceiptStatus -> StyledString

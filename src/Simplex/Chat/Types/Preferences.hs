@@ -49,6 +49,7 @@ data ChatFeature
   | CFFiles
   | CFCalls
   | CFSessions
+  | CFReadReceipts
   deriving (Show)
 
 data SChatFeature (f :: ChatFeature) where
@@ -59,6 +60,7 @@ data SChatFeature (f :: ChatFeature) where
   SCFFiles :: SChatFeature 'CFFiles
   SCFCalls :: SChatFeature 'CFCalls
   SCFSessions :: SChatFeature 'CFSessions
+  SCFReadReceipts :: SChatFeature 'CFReadReceipts
 
 deriving instance Show (SChatFeature f)
 
@@ -75,6 +77,7 @@ chatFeatureNameText = \case
   CFFiles -> "Files and media"
   CFCalls -> "Audio/video calls"
   CFSessions -> "Chat sessions"
+  CFReadReceipts -> "Read receipts"
 
 chatFeatureNameText' :: SChatFeature f -> Text
 chatFeatureNameText' = chatFeatureNameText . chatFeature
@@ -86,12 +89,13 @@ allChatFeatures =
     ACF SCFReactions,
     ACF SCFVoice,
     -- ACF SCFFiles, -- not showing in the UI
-    ACF SCFCalls
-    -- ACF SCFSessions -- not showing in the UI
+    ACF SCFCalls,
+    -- ACF SCFSessions, -- not showing in the UI
+    ACF SCFReadReceipts
   ]
 
 chatPrefSel :: SChatFeature f -> Preferences -> Maybe (FeaturePreference f)
-chatPrefSel f Preferences {timedMessages, fullDelete, reactions, voice, files, calls, sessions} = case f of
+chatPrefSel f Preferences {timedMessages, fullDelete, reactions, voice, files, calls, sessions, readReceipts} = case f of
   SCFTimedMessages -> timedMessages
   SCFFullDelete -> fullDelete
   SCFReactions -> reactions
@@ -99,6 +103,7 @@ chatPrefSel f Preferences {timedMessages, fullDelete, reactions, voice, files, c
   SCFFiles -> files
   SCFCalls -> calls
   SCFSessions -> sessions
+  SCFReadReceipts -> readReceipts
 
 chatFeature :: SChatFeature f -> ChatFeature
 chatFeature = \case
@@ -109,6 +114,7 @@ chatFeature = \case
   SCFFiles -> CFFiles
   SCFCalls -> CFCalls
   SCFSessions -> CFSessions
+  SCFReadReceipts -> CFReadReceipts
 
 class PreferenceI p where
   getPreference :: SChatFeature f -> p -> FeaturePreference f
@@ -120,7 +126,7 @@ instance PreferenceI (Maybe Preferences) where
   getPreference f prefs = fromMaybe (getPreference f defaultChatPrefs) (chatPrefSel f =<< prefs)
 
 instance PreferenceI FullPreferences where
-  getPreference f FullPreferences {timedMessages, fullDelete, reactions, voice, files, calls, sessions} = case f of
+  getPreference f FullPreferences {timedMessages, fullDelete, reactions, voice, files, calls, sessions, readReceipts} = case f of
     SCFTimedMessages -> timedMessages
     SCFFullDelete -> fullDelete
     SCFReactions -> reactions
@@ -128,6 +134,7 @@ instance PreferenceI FullPreferences where
     SCFFiles -> files
     SCFCalls -> calls
     SCFSessions -> sessions
+    SCFReadReceipts -> readReceipts
   {-# INLINE getPreference #-}
 
 setPreference :: forall f. FeatureI f => SChatFeature f -> Maybe FeatureAllowed -> Maybe Preferences -> Preferences
@@ -150,6 +157,7 @@ setPreference_ f pref_ prefs =
     SCFFiles -> prefs {files = pref_}
     SCFCalls -> prefs {calls = pref_}
     SCFSessions -> prefs {sessions = pref_}
+    SCFReadReceipts -> prefs {readReceipts = pref_}
 
 newtype NoJSON a = NoJSON {unNoJSON :: Maybe a}
   deriving (Eq, Show)
@@ -190,6 +198,7 @@ data Preferences = Preferences
     files :: Maybe FilesPreference,
     calls :: Maybe CallsPreference,
     sessions :: Maybe SessionsPreference,
+    readReceipts :: Maybe ReadReceiptsPreference,
     commands :: Maybe [ChatBotCommand],
     _json :: PrefsJSON
   }
@@ -481,6 +490,7 @@ data FullPreferences = FullPreferences
     files :: FilesPreference,
     calls :: CallsPreference,
     sessions :: SessionsPreference,
+    readReceipts :: ReadReceiptsPreference,
     commands :: ListDef ChatBotCommand
   }
   deriving (Eq, Show)
@@ -522,6 +532,7 @@ data ContactUserPreferences = ContactUserPreferences
     files :: ContactUserPreference FilesPreference,
     calls :: ContactUserPreference CallsPreference,
     sessions :: ContactUserPreference SessionsPreference,
+    readReceipts :: ContactUserPreference ReadReceiptsPreference,
     commands :: Maybe [ChatBotCommand]
   }
   deriving (Eq, Show)
@@ -537,7 +548,7 @@ data ContactUserPref p = CUPContact {preference :: p} | CUPUser {preference :: p
   deriving (Eq, Show)
 
 toChatPrefs :: FullPreferences -> Preferences
-toChatPrefs FullPreferences {timedMessages, fullDelete, reactions, voice, files, calls, sessions, commands = ListDef cmds} =
+toChatPrefs FullPreferences {timedMessages, fullDelete, reactions, voice, files, calls, sessions, readReceipts, commands = ListDef cmds} =
   Preferences
     { timedMessages = Just timedMessages,
       fullDelete = Just fullDelete,
@@ -546,6 +557,7 @@ toChatPrefs FullPreferences {timedMessages, fullDelete, reactions, voice, files,
       files = Just files,
       calls = Just calls,
       sessions = Just sessions,
+      readReceipts = Just readReceipts,
       commands = Just cmds,
       _json = NoJSON Nothing
     }
@@ -560,11 +572,12 @@ defaultChatPrefs =
       files = FilesPreference {allow = FAAlways},
       calls = CallsPreference {allow = FAYes},
       sessions = SessionsPreference {allow = FANo},
+      readReceipts = ReadReceiptsPreference {allow = FANo},
       commands = ListDef []
     }
 
 emptyChatPrefs :: Preferences
-emptyChatPrefs = Preferences Nothing Nothing Nothing Nothing Nothing Nothing Nothing Nothing (NoJSON Nothing)
+emptyChatPrefs = Preferences Nothing Nothing Nothing Nothing Nothing Nothing Nothing Nothing Nothing (NoJSON Nothing)
 
 defaultGroupPrefs :: FullGroupPreferences
 defaultGroupPrefs =
@@ -649,6 +662,9 @@ data CallsPreference = CallsPreference {allow :: FeatureAllowed}
 data SessionsPreference = SessionsPreference {allow :: FeatureAllowed}
   deriving (Eq, Show)
 
+data ReadReceiptsPreference = ReadReceiptsPreference {allow :: FeatureAllowed}
+  deriving (Eq, Show)
+
 class (Eq (FeaturePreference f), HasField "allow" (FeaturePreference f) FeatureAllowed) => FeatureI f where
   type FeaturePreference (f :: ChatFeature) = p | p -> f
   sFeature :: SChatFeature f
@@ -674,6 +690,9 @@ instance HasField "allow" CallsPreference FeatureAllowed where
 
 instance HasField "allow" SessionsPreference FeatureAllowed where
   hasField p@SessionsPreference {allow} = (\a -> p {allow = a}, allow)
+
+instance HasField "allow" ReadReceiptsPreference FeatureAllowed where
+  hasField p@ReadReceiptsPreference {allow} = (\a -> p {allow = a}, allow)
 
 instance FeatureI 'CFTimedMessages where
   type FeaturePreference 'CFTimedMessages = TimedMessagesPreference
@@ -708,6 +727,11 @@ instance FeatureI 'CFCalls where
 instance FeatureI 'CFSessions where
   type FeaturePreference 'CFSessions = SessionsPreference
   sFeature = SCFSessions
+  prefParam _ = Nothing
+
+instance FeatureI 'CFReadReceipts where
+  type FeaturePreference 'CFReadReceipts = ReadReceiptsPreference
+  sFeature = SCFReadReceipts
   prefParam _ = Nothing
 
 data GroupPreference = GroupPreference
@@ -1061,6 +1085,7 @@ mergePreferences contactPrefs userPreferences canFallbackToUserTTL =
       files = pref SCFFiles,
       calls = pref SCFCalls,
       sessions = pref SCFSessions,
+      readReceipts = pref SCFReadReceipts,
       commands = ListDef $ fromMaybe [] $ (contactPrefs >>= commands_) <|> (userPreferences >>= commands_)
     }
   where
@@ -1088,6 +1113,7 @@ fullPreferences' userPreferences =
       files = pref SCFFiles,
       calls = pref SCFCalls,
       sessions = pref SCFSessions,
+      readReceipts = pref SCFReadReceipts,
       commands = ListDef $ fromMaybe [] $ userPreferences >>= commands_
     }
   where
@@ -1198,7 +1224,7 @@ preferenceState pref =
    in (allow, param)
 
 getContactUserPreference :: SChatFeature f -> ContactUserPreferences -> ContactUserPreference (FeaturePreference f)
-getContactUserPreference f ContactUserPreferences {timedMessages, fullDelete, reactions, voice, files, calls, sessions} = case f of
+getContactUserPreference f ContactUserPreferences {timedMessages, fullDelete, reactions, voice, files, calls, sessions, readReceipts} = case f of
   SCFTimedMessages -> timedMessages
   SCFFullDelete -> fullDelete
   SCFReactions -> reactions
@@ -1206,6 +1232,7 @@ getContactUserPreference f ContactUserPreferences {timedMessages, fullDelete, re
   SCFFiles -> files
   SCFCalls -> calls
   SCFSessions -> sessions
+  SCFReadReceipts -> readReceipts
 
 $(J.deriveJSON (enumJSON $ dropPrefix "CF") ''ChatFeature)
 
@@ -1232,6 +1259,12 @@ $(J.deriveToJSON defaultJSON ''SessionsPreference)
 instance FromJSON SessionsPreference where
   parseJSON v = $(J.mkParseJSON defaultJSON ''SessionsPreference) v
   omittedField = Just SessionsPreference {allow = FANo}
+
+$(J.deriveToJSON defaultJSON ''ReadReceiptsPreference)
+
+instance FromJSON ReadReceiptsPreference where
+  parseJSON v = $(J.mkParseJSON defaultJSON ''ReadReceiptsPreference) v
+  omittedField = Just ReadReceiptsPreference {allow = FANo}
 
 $(J.deriveJSON (taggedObjectJSON $ dropPrefix "CBC") ''ChatBotCommand)
 

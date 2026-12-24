@@ -77,6 +77,8 @@ module Simplex.Chat.Store.Messages
     deleteLocalChatItem,
     updateDirectChatItemsRead,
     getDirectUnreadTimedItems,
+    getDirectUnreadMsgIds,
+    getDirectUnreadMsgId,
     updateDirectChatItemsReadList,
     setDirectChatItemRead,
     setDirectChatItemsDeleteAt,
@@ -2051,6 +2053,31 @@ getDirectUnreadTimedItems db User {userId} contactId =
       WHERE user_id = ? AND contact_id = ? AND item_status = ? AND timed_ttl IS NOT NULL AND timed_delete_at IS NULL
     |]
     (userId, contactId, CISRcvNew)
+
+getDirectUnreadMsgIds :: DB.Connection -> User -> ContactId -> IO [SharedMsgId]
+getDirectUnreadMsgIds db User {userId} contactId =
+  map fromOnly
+    <$> DB.query
+      db
+      [sql|
+        SELECT shared_msg_id
+        FROM chat_items
+        WHERE user_id = ? AND contact_id = ? AND item_status = ? AND item_content_tag = 'rcvMsgContent' AND shared_msg_id IS NOT NULL
+        ORDER BY chat_item_id
+      |]
+      (userId, contactId, CISRcvNew)
+
+getDirectUnreadMsgId :: DB.Connection -> User -> ContactId -> ChatItemId -> IO (Maybe SharedMsgId)
+getDirectUnreadMsgId db User {userId} contactId itemId =
+  maybeFirstRow fromOnly $
+    DB.query
+      db
+      [sql|
+        SELECT shared_msg_id
+        FROM chat_items
+        WHERE user_id = ? AND contact_id = ? AND item_status = ? AND item_content_tag = 'rcvMsgContent' AND chat_item_id = ? AND shared_msg_id IS NOT NULL
+      |]
+      (userId, contactId, CISRcvNew, itemId)
 
 updateDirectChatItemsReadList :: DB.Connection -> User -> ContactId -> NonEmpty ChatItemId -> IO [(ChatItemId, Int)]
 updateDirectChatItemsReadList db user@User {userId} contactId itemIds = do

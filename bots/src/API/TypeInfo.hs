@@ -240,6 +240,7 @@ toTypeInfo tr =
         "FilesPreference",
         "FullDeletePreference",
         "ReactionsPreference",
+        "ReadReceiptsPreference",
         "SessionsPreference",
         "VoicePreference"
       ]

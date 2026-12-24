@@ -1147,6 +1147,7 @@ SndRcvd:
 - type: "sndRcvd"
 - msgRcptStatus: [MsgReceiptStatus](#msgreceiptstatus)
 - sndProgress: [SndCIStatusProgress](#sndcistatusprogress)
+- itemRead: bool?
 
 SndErrorAuth:
 - type: "sndErrorAuth"
@@ -1565,6 +1566,7 @@ Exception:
 - "files"
 - "calls"
 - "sessions"
+- "readReceipts"
 
 
 ---
@@ -2214,6 +2216,7 @@ User:
 - files: [ContactUserPreference](#contactuserpreference)
 - calls: [ContactUserPreference](#contactuserpreference)
 - sessions: [ContactUserPreference](#contactuserpreference)
+- readReceipts: [ContactUserPreference](#contactuserpreference)
 - commands: [[ChatBotCommand](#chatbotcommand)]?
 
 
@@ -2602,6 +2605,7 @@ Markup:
 - files: [SimplePreference](#simplepreference)
 - calls: [SimplePreference](#simplepreference)
 - sessions: [SimplePreference](#simplepreference)
+- readReceipts: [SimplePreference](#simplepreference)
 - commands: [[ChatBotCommand](#chatbotcommand)]
 
 
@@ -3688,6 +3692,7 @@ self == 'allGroups' ? ' resolve=allGroups' : self == 'never' ? ' resolve=never' 
 - files: [SimplePreference](#simplepreference)?
 - calls: [SimplePreference](#simplepreference)?
 - sessions: [SimplePreference](#simplepreference)?
+- readReceipts: [SimplePreference](#simplepreference)?
 - commands: [[ChatBotCommand](#chatbotcommand)]?
 
 

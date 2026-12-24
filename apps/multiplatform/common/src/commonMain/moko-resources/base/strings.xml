@@ -2015,7 +2015,7 @@
   <string name="address_section_title">Address</string>
   <string name="share_address">Share address</string>
   <string name="you_can_share_this_address_with_your_contacts">You can share this address with your contacts to let them connect with %s.</string>
-  <string name="send_receipts">Send receipts</string>
+  <string name="send_receipts">Send delivery receipts</string>
   <string name="send_receipts_disabled">disabled</string>
   <string name="send_receipts_disabled_alert_title">Receipts are disabled</string>
   <string name="send_receipts_disabled_alert_msg">This group has over %1$d members, delivery receipts are not sent.</string>
@@ -2376,6 +2376,13 @@
   <string name="simplex_links">4D2D links</string>
   <string name="recent_history">Visible history</string>
   <string name="audio_video_calls">Audio/video calls</string>
+  <string name="read_receipts">Read receipts</string>
+  <string name="allow_read_receipts_only_if">Allow read receipts only if your contact allows them.</string>
+  <string name="read_receipts_on">You both see when messages are read: the two ticks turn blue.</string>
+  <string name="read_receipts_off">Read receipts are off.</string>
+  <string name="read_receipts_off_info">Turn on to see when messages are read. It starts when %1$s accepts, and works both ways.</string>
+  <string name="read_receipts_waiting">Waiting for %1$s to accept.</string>
+  <string name="read_receipts_offered">%1$s allows read receipts. Turn on to accept, then you both see when messages are read.</string>
   <string name="feature_enabled">enabled</string>
   <string name="feature_enabled_for_you">enabled for you</string>
   <string name="feature_enabled_for_contact">enabled for contact</string>

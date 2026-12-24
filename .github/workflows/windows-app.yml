@@ -1,6 +1,6 @@
 name: windows-app
 
-# The Windows desktop app of a branch as an unsigned .msi installer, without a release. See scripts/ci/README.md
+# The Windows desktop app of a branch as an unsigned installer (.msi), without a release. See scripts/ci/README.md
 #
 # It starts by hand, and on a push that changes this file: GitHub offers the button only for workflows of the default branch.
 

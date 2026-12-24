@@ -792,6 +792,7 @@ class CIStatus_sndRcvd(TypedDict):
     type: Literal["sndRcvd"]
     msgRcptStatus: "MsgReceiptStatus"
     sndProgress: "SndCIStatusProgress"
+    itemRead: NotRequired[bool]
 
 class CIStatus_sndErrorAuth(TypedDict):
     type: Literal["sndErrorAuth"]
@@ -1262,7 +1263,7 @@ ChatErrorType = (
 
 ChatErrorType_Tag = Literal["noActiveUser", "noConnectionUser", "noSndFileUser", "noRcvFileUser", "userUnknown", "userExists", "chatRelayExists", "differentActiveUser", "cantDeleteActiveUser", "cantDeleteLastUser", "cantHideLastUser", "hiddenUserAlwaysMuted", "emptyUserPassword", "userAlreadyHidden", "userNotHidden", "invalidDisplayName", "chatNotStarted", "chatNotStopped", "chatStoreChanged", "invalidConnReq", "simplexDomainNotReady", "notResolvedLocally", "unsupportedConnReq", "connReqMessageProhibited", "contactNotReady", "contactNotActive", "contactDisabled", "connectionDisabled", "groupUserRole", "groupMemberInitialRole", "contactIncognitoCantInvite", "groupIncognitoCantInvite", "groupContactRole", "groupDuplicateMember", "groupDuplicateMemberId", "groupNotJoined", "groupMemberNotActive", "cantBlockMemberForSelf", "groupMemberUserRemoved", "groupMemberNotFound", "groupCantResendInvitation", "groupInternal", "fileNotFound", "fileSize", "fileAlreadyReceiving", "fileCancelled", "fileCancel", "fileAlreadyExists", "fileWrite", "fileSend", "fileRcvChunk", "fileInternal", "fileImageType", "fileImageSize", "fileNotReceived", "fileNotApproved", "fallbackToSMPProhibited", "inlineFileProhibited", "invalidForward", "invalidChatItemUpdate", "invalidChatItemDelete", "hasCurrentCall", "noCurrentCall", "callContact", "directMessagesProhibited", "agentVersion", "agentNoSubResult", "commandError", "badgeRedeemError", "agentCommandError", "invalidFileDescription", "connectionIncognitoChangeProhibited", "connectionUserChangeProhibited", "peerChatVRangeIncompatible", "relayTestError", "internalError", "exception"]
 
-ChatFeature = Literal["timedMessages", "fullDelete", "reactions", "voice", "files", "calls", "sessions"]
+ChatFeature = Literal["timedMessages", "fullDelete", "reactions", "voice", "files", "calls", "sessions", "readReceipts"]
 
 class ChatInfo_direct(TypedDict):
     type: Literal["direct"]
@@ -1749,6 +1750,7 @@ class ContactUserPreferences(TypedDict):
     files: "ContactUserPreference"
     calls: "ContactUserPreference"
     sessions: "ContactUserPreference"
+    readReceipts: "ContactUserPreference"
     commands: NotRequired[list["ChatBotCommand"]]
 
 class CreatedConnLink(TypedDict):
@@ -2064,6 +2066,7 @@ class FullPreferences(TypedDict):
     files: "SimplePreference"
     calls: "SimplePreference"
     sessions: "SimplePreference"
+    readReceipts: "SimplePreference"
     commands: list["ChatBotCommand"]
 
 class Group(TypedDict):
@@ -2774,6 +2777,7 @@ class Preferences(TypedDict):
     files: NotRequired["SimplePreference"]
     calls: NotRequired["SimplePreference"]
     sessions: NotRequired["SimplePreference"]
+    readReceipts: NotRequired["SimplePreference"]
     commands: NotRequired[list["ChatBotCommand"]]
 
 class PreparedContact(TypedDict):

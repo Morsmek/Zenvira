@@ -88,6 +88,11 @@ fun ChatInfoView(
         updateChatSettings(chat.remoteHostId, chatInfo, chatSettings, chatModel)
         sendReceipts.value = sendRcpts
       },
+      setReadReceipts = { on ->
+        withBGApi {
+          chatModel.controller.allowFeatureToContact(chatRh, contact, ChatFeature.ReadReceipts, allowed = if (on) FeatureAllowed.YES else FeatureAllowed.NO)
+        }
+      },
       chatItemTTL = chatItemTTL,
       setChatItemTTL = {
         if (it == chatItemTTL.value) {
@@ -524,6 +529,7 @@ fun ChatInfoLayout(
   currentUser: User,
   sendReceipts: State<SendReceipts>,
   setSendReceipts: (SendReceipts) -> Unit,
+  setReadReceipts: (Boolean) -> Unit,
   chatItemTTL: MutableState<ChatItemTTL?>,
   setChatItemTTL: (ChatItemTTL?) -> Unit,
   connStats: MutableState<ConnectionStats?>,
@@ -599,6 +605,7 @@ fun ChatInfoLayout(
         }
         ContactPreferencesButton(openPreferences)
         SendReceiptsOption(currentUser, sendReceipts, setSendReceipts)
+        ReadReceiptsToggle(contact, setReadReceipts)
         if (cStats != null && cStats.ratchetSyncAllowed) {
           SynchronizeConnectionButton(syncContactConnection)
         }
@@ -1228,6 +1235,27 @@ private fun ContactPreferencesButton(onClick: () -> Unit) {
 }
 
 @Composable
+private fun ReadReceiptsToggle(contact: Contact, onChange: (Boolean) -> Unit) {
+  val userAllows = contact.userAllowsFeature(ChatFeature.ReadReceipts)
+  val contactAllows = contact.allowsFeature(ChatFeature.ReadReceipts)
+  PreferenceToggleWithIcon(
+    stringResource(MR.strings.read_receipts),
+    painterResource(MR.images.ic_double_check),
+    iconColor = if (userAllows && contactAllows) ReadReceiptBlue else MaterialTheme.colors.secondary,
+    checked = userAllows,
+    onChange = onChange
+  )
+  SectionTextFooter(
+    when {
+      userAllows && contactAllows -> stringResource(MR.strings.read_receipts_on)
+      userAllows -> String.format(stringResource(MR.strings.read_receipts_waiting), contact.displayName)
+      contactAllows -> String.format(stringResource(MR.strings.read_receipts_offered), contact.displayName)
+      else -> String.format(stringResource(MR.strings.read_receipts_off_info), contact.displayName)
+    }
+  )
+}
+
+@Composable
 private fun SendReceiptsOption(currentUser: User, state: State<SendReceipts>, onSelected: (SendReceipts) -> Unit) {
   val values = remember(currentUser.sendRcptsContacts) {
     mutableListOf(SendReceipts.Yes, SendReceipts.No, SendReceipts.UserDefault(currentUser.sendRcptsContacts)).map { it to it.text }
@@ -1536,6 +1564,7 @@ fun PreviewChatInfoLayout() {
       User.sampleData,
       sendReceipts = remember { mutableStateOf(SendReceipts.Yes) },
       setSendReceipts = {},
+      setReadReceipts = {},
       chatItemTTL = remember { mutableStateOf(ChatItemTTL.fromSeconds(0)) },
       setChatItemTTL = {},
       localAlias = "",

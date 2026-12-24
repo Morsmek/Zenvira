@@ -170,6 +170,9 @@ chatDirectTests = do
   describe "delivery receipts" $ do
     it "should send delivery receipts" testSendDeliveryReceipts
     it "should send delivery receipts depending on configuration" testConfigureDeliveryReceipts
+  describe "read receipts" $ do
+    it "should send read receipts only when both contacts allow them" testReadReceipts
+    it "should not send read receipts when only one contact allows them" testReadReceiptsNotAccepted
   describe "link content filter" $ do
     it "filter chat by link content" testLinkContentFilter
   describe "negotiate connection peer chat protocol version range" $ do
@@ -3470,6 +3473,107 @@ testConfigureDeliveryReceipts ps =
       cc1 #> ("@" <> name2 <> " " <> msg)
       cc2 <# (name1 <> "> " <> msg)
       cc1 <// 50000
+
+testReadReceipts :: HasCallStack => TestParams -> IO ()
+testReadReceipts ps =
+  withReadReceiptsChats ps $ \alice bob -> do
+    -- off by default, there is no item about it in the chat
+    alice #> "@bob 1"
+    bob <# "alice> 1"
+    alice ⩗ "@bob 1"
+    readChat bob
+    alice <// 50000
+    alice #$> ("/_get chat @2 count=100", chat, chatFeatures <> [(1, "1")])
+
+    -- alice offers, bob accepts
+    alice ##> "/_set prefs @2 {\"readReceipts\": {\"allow\": \"yes\"}}"
+    alice <## "you updated preferences for bob:"
+    alice <## "Read receipts: off (you allow: yes, contact allows: no)"
+    bob <## "alice updated preferences for you:"
+    bob <## "Read receipts: off (you allow: default (no), contact allows: yes)"
+    alice #$> ("/_get chat @2 count=1", chat, [(1, "you offered Read receipts")])
+    bob #$> ("/_get chat @2 count=1", chat, [(0, "offered Read receipts")])
+    bob ##> "/_set prefs @2 {\"readReceipts\": {\"allow\": \"yes\"}}"
+    bob <## "you updated preferences for alice:"
+    bob <## "Read receipts: enabled (you allow: yes, contact allows: yes)"
+    alice <## "bob updated preferences for you:"
+    alice <## "Read receipts: enabled (you allow: yes, contact allows: yes)"
+    alice #$> ("/_get chat @2 count=1", chat, [(0, "Read receipts: enabled")])
+
+    -- all unread messages of the chat
+    alice #> "@bob 2"
+    bob <# "alice> 2"
+    alice ⩗ "@bob 2"
+    alice #> "@bob 3"
+    bob <# "alice> 3"
+    alice ⩗ "@bob 3"
+    alice <// 50000
+    readChat bob
+    alice `showsRead` "@bob 2"
+    alice `showsRead` "@bob 3"
+    -- reading again sends nothing
+    readChat bob
+    alice <// 50000
+
+    -- one message
+    bob #> "@alice 4"
+    alice <# "bob> 4"
+    bob ⩗ "@alice 4"
+    itemId4 <- lastItemId alice
+    alice #$> ("/_read chat items @2 " <> itemId4, id, "items read for chat")
+    bob `showsRead` "@alice 4"
+
+    -- bob turns them off for both
+    bob ##> "/_set prefs @2 {\"readReceipts\": {\"allow\": \"no\"}}"
+    bob <## "you updated preferences for alice:"
+    bob <## "Read receipts: off (you allow: no, contact allows: yes)"
+    alice <## "bob updated preferences for you:"
+    alice <## "Read receipts: off (you allow: yes, contact allows: no)"
+    alice #> "@bob 5"
+    bob <# "alice> 5"
+    alice ⩗ "@bob 5"
+    readChat bob
+    alice <// 50000
+    bob #> "@alice 6"
+    alice <# "bob> 6"
+    bob ⩗ "@alice 6"
+    readChat alice
+    bob <// 50000
+
+testReadReceiptsNotAccepted :: HasCallStack => TestParams -> IO ()
+testReadReceiptsNotAccepted ps =
+  withReadReceiptsChats ps $ \alice bob -> do
+    alice ##> "/_set prefs @2 {\"readReceipts\": {\"allow\": \"always\"}}"
+    alice <## "you updated preferences for bob:"
+    alice <## "Read receipts: off (you allow: always, contact allows: no)"
+    bob <## "alice updated preferences for you:"
+    bob <## "Read receipts: off (you allow: default (no), contact allows: always)"
+    alice #> "@bob hi"
+    bob <# "alice> hi"
+    alice ⩗ "@bob hi"
+    readChat bob
+    alice <// 50000
+    bob #> "@alice hey"
+    alice <# "bob> hey"
+    bob ⩗ "@alice hey"
+    readChat alice
+    bob <// 50000
+
+withReadReceiptsChats :: HasCallStack => TestParams -> (HasCallStack => TestCC -> TestCC -> IO ()) -> IO ()
+withReadReceiptsChats ps test =
+  withNewTestChatCfgOpts ps cfg opts "alice" aliceProfile $ \alice ->
+    withNewTestChatCfgOpts ps cfg opts "bob" bobProfile $ \bob -> do
+      connectUsers alice bob
+      test alice bob
+  where
+    cfg = testCfg {showReceipts = True}
+    opts = testOpts {markRead = False}
+
+showsRead :: HasCallStack => TestCC -> String -> Expectation
+showsRead cc line = (fmap dropTime . stripPrefix "read " <$> getTermLine cc) `shouldReturn` Just line
+
+readChat :: HasCallStack => TestCC -> IO ()
+readChat cc = cc #$> ("/_read chat @2", id, "ok")
 
 testConnInvChatVRange :: HasCallStack => VersionRangeChat -> VersionRangeChat -> TestParams -> IO ()
 testConnInvChatVRange ct1VRange ct2VRange ps =

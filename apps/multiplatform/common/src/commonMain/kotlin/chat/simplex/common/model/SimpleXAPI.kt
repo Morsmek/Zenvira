@@ -2713,8 +2713,8 @@ object ChatController {
     return null
   }
 
-  suspend fun allowFeatureToContact(rh: Long?, contact: Contact, feature: ChatFeature, param: Int? = null) {
-    val prefs = contact.userPreferences.setAllowed(feature, param = param)
+  suspend fun allowFeatureToContact(rh: Long?, contact: Contact, feature: ChatFeature, param: Int? = null, allowed: FeatureAllowed = FeatureAllowed.YES) {
+    val prefs = contact.userPreferences.setAllowed(feature, allowed, param)
     val toContact = apiSetContactPrefs(rh, contact.contactId, prefs)
     if (toContact != null) {
       withContext(Dispatchers.Main) {
@@ -5627,6 +5627,7 @@ data class FullChatPreferences(
   val voice: SimpleChatPreference,
   val files: SimpleChatPreference,
   val calls: SimpleChatPreference,
+  val readReceipts: SimpleChatPreference = SimpleChatPreference(allow = FeatureAllowed.NO),
   val commands: List<ChatBotCommand>
 ) {
   fun toPreferences(): ChatPreferences = ChatPreferences(
@@ -5636,6 +5637,7 @@ data class FullChatPreferences(
     voice = voice,
     files = files,
     calls = calls,
+    readReceipts = readReceipts,
     commands = commands,
   )
 
@@ -5660,6 +5662,7 @@ data class ChatPreferences(
   val voice: SimpleChatPreference?,
   val files: SimpleChatPreference?,
   val calls: SimpleChatPreference?,
+  val readReceipts: SimpleChatPreference? = null,
   val commands: List<ChatBotCommand>?,
 ) {
   fun setAllowed(feature: ChatFeature, allowed: FeatureAllowed = FeatureAllowed.YES, param: Int? = null): ChatPreferences =
@@ -5670,6 +5673,7 @@ data class ChatPreferences(
       ChatFeature.Voice -> this.copy(voice = SimpleChatPreference(allow = allowed))
       ChatFeature.Files -> this.copy(files = SimpleChatPreference(allow = allowed))
       ChatFeature.Calls -> this.copy(calls = SimpleChatPreference(allow = allowed))
+      ChatFeature.ReadReceipts -> this.copy(readReceipts = SimpleChatPreference(allow = allowed))
     }
 
   companion object {
@@ -5966,6 +5970,11 @@ data class ContactUserPreferences(
   val voice: ContactUserPreference,
   val files: ContactUserPreference,
   val calls: ContactUserPreference,
+  val readReceipts: ContactUserPreference = ContactUserPreference(
+    enabled = FeatureEnabled(forUser = false, forContact = false),
+    userPreference = ContactUserPref.User(preference = SimpleChatPreference(allow = FeatureAllowed.NO)),
+    contactPreference = SimpleChatPreference(allow = FeatureAllowed.NO)
+  ),
   val commands: List<ChatBotCommand>?,
 ) {
   companion object {
@@ -6091,10 +6100,11 @@ enum class ChatFeature: Feature {
   @SerialName("reactions") Reactions,
   @SerialName("voice") Voice,
   @SerialName("files") Files,
-  @SerialName("calls") Calls;
+  @SerialName("calls") Calls,
+  @SerialName("readReceipts") ReadReceipts;
 
   val asymmetric: Boolean get() = when (this) {
-    TimedMessages -> false
+    TimedMessages, ReadReceipts -> false
     else -> true
   }
 
@@ -6112,6 +6122,7 @@ enum class ChatFeature: Feature {
       Voice -> generalGetString(MR.strings.voice_messages)
       Files -> generalGetString(MR.strings.files_and_media)
       Calls -> generalGetString(MR.strings.audio_video_calls)
+      ReadReceipts -> generalGetString(MR.strings.read_receipts)
     }
 
   val icon: Painter
@@ -6122,6 +6133,7 @@ enum class ChatFeature: Feature {
       Voice -> painterResource(MR.images.ic_keyboard_voice)
       Files -> painterResource(MR.images.ic_draft)
       Calls -> painterResource(MR.images.ic_call)
+      ReadReceipts -> painterResource(MR.images.ic_double_check)
     }
 
   @Composable
@@ -6132,6 +6144,7 @@ enum class ChatFeature: Feature {
       Voice -> painterResource(MR.images.ic_keyboard_voice_filled)
       Files -> painterResource(MR.images.ic_draft_filled)
       Calls -> painterResource(MR.images.ic_call_filled)
+      ReadReceipts -> painterResource(MR.images.ic_double_check)
   }
 
   fun allowDescription(allowed: FeatureAllowed): String =
@@ -6165,6 +6178,10 @@ enum class ChatFeature: Feature {
         FeatureAllowed.ALWAYS -> generalGetString(MR.strings.allow_your_contacts_to_call)
         FeatureAllowed.YES -> generalGetString(MR.strings.allow_calls_only_if)
         FeatureAllowed.NO -> generalGetString(MR.strings.prohibit_calls)
+      }
+      ReadReceipts -> when (allowed) {
+        FeatureAllowed.ALWAYS, FeatureAllowed.YES -> generalGetString(MR.strings.allow_read_receipts_only_if)
+        FeatureAllowed.NO -> generalGetString(MR.strings.read_receipts_off)
       }
     }
 
@@ -6206,6 +6223,9 @@ enum class ChatFeature: Feature {
         enabled.forContact -> generalGetString(MR.strings.only_your_contact_can_make_calls)
         else -> generalGetString(MR.strings.calls_prohibited_with_this_contact)
       }
+      ReadReceipts ->
+        if (enabled.forUser) generalGetString(MR.strings.read_receipts_on)
+        else generalGetString(MR.strings.read_receipts_off)
     }
 }
 
@@ -6423,6 +6443,7 @@ data class ContactFeaturesAllowed(
   val voice: ContactFeatureAllowed,
   val files: ContactFeatureAllowed,
   val calls: ContactFeatureAllowed,
+  val readReceipts: ContactFeatureAllowed = ContactFeatureAllowed.UserDefault(FeatureAllowed.NO),
   val commands: List<ChatBotCommand>?,
 ) {
   companion object {
@@ -6450,6 +6471,7 @@ fun contactUserPrefsToFeaturesAllowed(contactUserPreferences: ContactUserPrefere
     voice = contactUserPrefToFeatureAllowed(contactUserPreferences.voice),
     files = contactUserPrefToFeatureAllowed(contactUserPreferences.files),
     calls = contactUserPrefToFeatureAllowed(contactUserPreferences.calls),
+    readReceipts = contactUserPrefToFeatureAllowed(contactUserPreferences.readReceipts),
     commands = contactUserPreferences.commands,
   )
 }
@@ -6472,6 +6494,7 @@ fun contactFeaturesAllowedToPrefs(contactFeaturesAllowed: ContactFeaturesAllowed
     voice = contactFeatureAllowedToPref(contactFeaturesAllowed.voice),
     files = contactFeatureAllowedToPref(contactFeaturesAllowed.files),
     calls = contactFeatureAllowedToPref(contactFeaturesAllowed.calls),
+    readReceipts = contactFeatureAllowedToPref(contactFeaturesAllowed.readReceipts),
     commands = contactFeaturesAllowed.commands,
   )
 

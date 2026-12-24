@@ -959,6 +959,7 @@ data CIStatus (d :: MsgDirection) where
   CISSndNew :: CIStatus 'MDSnd
   CISSndSent :: SndCIStatusProgress -> CIStatus 'MDSnd
   CISSndRcvd :: MsgReceiptStatus -> SndCIStatusProgress -> CIStatus 'MDSnd
+  CISSndRead :: CIStatus 'MDSnd -- the contact read the message, only in direct chats with read receipts
   CISSndErrorAuth :: CIStatus 'MDSnd -- deprecated
   CISSndError :: SndError -> CIStatus 'MDSnd
   CISSndWarning :: SndError -> CIStatus 'MDSnd
@@ -979,6 +980,7 @@ instance MsgDirectionI d => StrEncoding (CIStatus d) where
     CISSndNew -> "snd_new"
     CISSndSent sndProgress -> "snd_sent " <> strEncode sndProgress
     CISSndRcvd msgRcptStatus sndProgress -> "snd_rcvd " <> strEncode msgRcptStatus <> " " <> strEncode sndProgress
+    CISSndRead -> "snd_read"
     CISSndErrorAuth -> "snd_error_auth"
     CISSndError sndErr -> "snd_error " <> strEncode sndErr
     CISSndWarning sndErr -> "snd_warning " <> strEncode sndErr
@@ -998,6 +1000,7 @@ instance StrEncoding ACIStatus where
           "snd_new" -> pure $ ACIStatus SMDSnd CISSndNew
           "snd_sent" -> ACIStatus SMDSnd . CISSndSent <$> ((A.space *> strP) <|> pure SSPComplete)
           "snd_rcvd" -> ACIStatus SMDSnd <$> (CISSndRcvd <$> (A.space *> strP) <*> ((A.space *> strP) <|> pure SSPComplete))
+          "snd_read" -> pure $ ACIStatus SMDSnd CISSndRead
           "snd_error_auth" -> pure $ ACIStatus SMDSnd CISSndErrorAuth
           "snd_error" -> ACIStatus SMDSnd . CISSndError <$> (A.space *> strP)
           "snd_warning" -> ACIStatus SMDSnd . CISSndWarning <$> (A.space *> strP)
@@ -1057,7 +1060,7 @@ instance StrEncoding SrvError where
 data JSONCIStatus
   = JCISSndNew
   | JCISSndSent {sndProgress :: SndCIStatusProgress}
-  | JCISSndRcvd {msgRcptStatus :: MsgReceiptStatus, sndProgress :: SndCIStatusProgress}
+  | JCISSndRcvd {msgRcptStatus :: MsgReceiptStatus, sndProgress :: SndCIStatusProgress, itemRead :: Maybe Bool} -- itemRead is optional for remote connections of different versions
   | JCISSndErrorAuth -- deprecated
   | JCISSndError {agentError :: SndError}
   | JCISSndWarning {agentError :: SndError}
@@ -1070,7 +1073,8 @@ jsonCIStatus :: CIStatus d -> JSONCIStatus
 jsonCIStatus = \case
   CISSndNew -> JCISSndNew
   CISSndSent sndProgress -> JCISSndSent sndProgress
-  CISSndRcvd msgRcptStatus sndProgress -> JCISSndRcvd msgRcptStatus sndProgress
+  CISSndRcvd msgRcptStatus sndProgress -> JCISSndRcvd msgRcptStatus sndProgress Nothing
+  CISSndRead -> JCISSndRcvd MROk SSPComplete (Just True)
   CISSndErrorAuth -> JCISSndErrorAuth
   CISSndError sndErr -> JCISSndError sndErr
   CISSndWarning sndErr -> JCISSndWarning sndErr
@@ -1082,7 +1086,8 @@ jsonACIStatus :: JSONCIStatus -> ACIStatus
 jsonACIStatus = \case
   JCISSndNew -> ACIStatus SMDSnd CISSndNew
   JCISSndSent sndProgress -> ACIStatus SMDSnd $ CISSndSent sndProgress
-  JCISSndRcvd msgRcptStatus sndProgress -> ACIStatus SMDSnd $ CISSndRcvd msgRcptStatus sndProgress
+  JCISSndRcvd _ _ (Just True) -> ACIStatus SMDSnd CISSndRead
+  JCISSndRcvd msgRcptStatus sndProgress _ -> ACIStatus SMDSnd $ CISSndRcvd msgRcptStatus sndProgress
   JCISSndErrorAuth -> ACIStatus SMDSnd CISSndErrorAuth
   JCISSndError sndErr -> ACIStatus SMDSnd $ CISSndError sndErr
   JCISSndWarning sndErr -> ACIStatus SMDSnd $ CISSndWarning sndErr

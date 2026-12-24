@@ -1168,6 +1168,7 @@ export namespace CIStatus {
     type: "sndRcvd"
     msgRcptStatus: MsgReceiptStatus
     sndProgress: SndCIStatusProgress
+    itemRead?: boolean
   }
 
   export interface SndErrorAuth extends Interface {
@@ -1826,6 +1827,7 @@ export enum ChatFeature {
   Files = "files",
   Calls = "calls",
   Sessions = "sessions",
+  ReadReceipts = "readReceipts",
 }
 
 export type ChatInfo = 
@@ -2500,6 +2502,7 @@ export interface ContactUserPreferences {
   files: ContactUserPreference
   calls: ContactUserPreference
   sessions: ContactUserPreference
+  readReceipts: ContactUserPreference
   commands?: ChatBotCommand[]
 }
 
@@ -2941,6 +2944,7 @@ export interface FullPreferences {
   files: SimplePreference
   calls: SimplePreference
   sessions: SimplePreference
+  readReceipts: SimplePreference
   commands: ChatBotCommand[]
 }
 
@@ -3970,6 +3974,7 @@ export interface Preferences {
   files?: SimplePreference
   calls?: SimplePreference
   sessions?: SimplePreference
+  readReceipts?: SimplePreference
   commands?: ChatBotCommand[]
 }
 

@@ -56,3 +56,10 @@ The suite needs a network interface other than loopback, for the tests that link
 - the core tests for the invite codes pass: connecting with a code, a used, unknown and expired code, and the cleanup;
 - two copies of the desktop app with a test message server on the same computer: sign-up with only a name, a code from "Invite someone" typed in the other copy, a wrong code, and the connection;
 - the page that `setup-single-server.sh` shows for links, in Chromium with the screen sizes of a phone and a computer. "Open 4D2D" on this page was not tried on a phone.
+
+## Read receipts
+
+24 December 2026, version 1.2.0, on the same kind of computer:
+
+- the core tests for read receipts pass: off by default, offered and not accepted, on for both, one message and all messages of a chat, and off again;
+- two copies of the desktop app with a test message server on the same computer: the switch, "Accept", ticks that turn blue in both apps, and grey ticks after it is turned off.

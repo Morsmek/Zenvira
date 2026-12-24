@@ -3273,9 +3273,14 @@ createFeatureEnabledItems user ct = createFeatureEnabledItems_ user ct >>= toVie
 
 createFeatureEnabledItems_ :: User -> Contact -> CM [AChatItem]
 createFeatureEnabledItems_ user ct@Contact {mergedPreferences} =
-  forM allChatFeatures $ \(ACF f) -> do
+  forM (filter shown allChatFeatures) $ \(ACF f) -> do
     let state = featureState $ getContactUserPreference f mergedPreferences
     createChatItem user (CDDirectRcv ct) False (uncurry (CIRcvChatFeature $ chatFeature f) state) Nothing Nothing Nothing
+  where
+    -- read receipts are off until both contacts agree, the item is created when it changes
+    shown = \case
+      ACF SCFReadReceipts -> featureAllowed SCFReadReceipts forUser ct
+      _ -> True
 
 createFeatureItems ::
   MsgDirectionI d =>

@@ -1955,6 +1955,7 @@ data class Contact(
     ChatFeature.Voice -> mergedPreferences.voice.enabled.forUser
     ChatFeature.Files -> mergedPreferences.files.enabled.forUser
     ChatFeature.Calls -> mergedPreferences.calls.enabled.forUser
+    ChatFeature.ReadReceipts -> mergedPreferences.readReceipts.enabled.forUser
   }
   override val timedMessagesTTL: Int? get() = with(mergedPreferences.timedMessages) { if (enabled.forUser) userPreference.pref.ttl else null }
   override val displayName get() = localAlias.ifEmpty { profile.displayName }
@@ -1996,6 +1997,7 @@ data class Contact(
     ChatFeature.Files -> mergedPreferences.files.contactPreference.allow != FeatureAllowed.NO
     ChatFeature.Reactions -> mergedPreferences.reactions.contactPreference.allow != FeatureAllowed.NO
     ChatFeature.Calls -> mergedPreferences.calls.contactPreference.allow != FeatureAllowed.NO
+    ChatFeature.ReadReceipts -> mergedPreferences.readReceipts.contactPreference.allow != FeatureAllowed.NO
   }
 
   fun userAllowsFeature(feature: ChatFeature): Boolean = when (feature) {
@@ -2005,6 +2007,7 @@ data class Contact(
     ChatFeature.Voice -> mergedPreferences.voice.userPreference.pref.allow != FeatureAllowed.NO
     ChatFeature.Files -> mergedPreferences.files.userPreference.pref.allow != FeatureAllowed.NO
     ChatFeature.Calls -> mergedPreferences.calls.userPreference.pref.allow != FeatureAllowed.NO
+    ChatFeature.ReadReceipts -> mergedPreferences.readReceipts.userPreference.pref.allow != FeatureAllowed.NO
   }
 
   companion object {
@@ -2687,6 +2690,7 @@ data class GroupInfo (
     ChatFeature.Voice -> fullGroupPreferences.voice.on(membership)
     ChatFeature.Files -> fullGroupPreferences.files.on(membership)
     ChatFeature.Calls -> false
+    ChatFeature.ReadReceipts -> false
   }
   override val timedMessagesTTL: Int? get() = with(fullGroupPreferences.timedMessages) { if (on) ttl else null }
   val isChannel: Boolean get() = groupProfile.isChannel
@@ -3330,6 +3334,7 @@ class NoteFolder(
     ChatFeature.Voice -> true
     ChatFeature.Files -> true
     ChatFeature.Calls -> false
+    ChatFeature.ReadReceipts -> false
   }
   override val timedMessagesTTL: Int? get() = null
   override val displayName get() = generalGetString(MR.strings.note_folder_local_display_name)
@@ -4179,7 +4184,7 @@ fun localDate(t: Instant): String {
 sealed class CIStatus {
   @Serializable @SerialName("sndNew") class SndNew: CIStatus()
   @Serializable @SerialName("sndSent") class SndSent(val sndProgress: SndCIStatusProgress): CIStatus()
-  @Serializable @SerialName("sndRcvd") class SndRcvd(val msgRcptStatus: MsgReceiptStatus, val sndProgress: SndCIStatusProgress): CIStatus()
+  @Serializable @SerialName("sndRcvd") class SndRcvd(val msgRcptStatus: MsgReceiptStatus, val sndProgress: SndCIStatusProgress, val itemRead: Boolean? = null): CIStatus()
   @Serializable @SerialName("sndErrorAuth") class SndErrorAuth: CIStatus()
   @Serializable @SerialName("sndError") class CISSndError(val agentError: SndError): CIStatus()
   @Serializable @SerialName("sndWarning") class SndWarning(val agentError: SndError): CIStatus()
@@ -4213,7 +4218,7 @@ sealed class CIStatus {
       }
       is SndRcvd -> when(this.msgRcptStatus) {
         MsgReceiptStatus.Ok -> when (this.sndProgress) {
-          SndCIStatusProgress.Complete -> MR.images.ic_double_check to metaColor
+          SndCIStatusProgress.Complete -> MR.images.ic_double_check to if (this.itemRead == true) ReadReceiptBlue else metaColor
           SndCIStatusProgress.Partial -> MR.images.ic_double_check to paleMetaColor
         }
         MsgReceiptStatus.BadMsgHash -> MR.images.ic_double_check to Color.Red
@@ -4242,6 +4247,7 @@ sealed class CIStatus {
 fun shouldKeepOldSndCIStatus(oldStatus: CIStatus, newStatus: CIStatus): Boolean =
   when {
     oldStatus is CIStatus.SndRcvd && newStatus !is CIStatus.SndRcvd -> true
+    oldStatus is CIStatus.SndRcvd && oldStatus.itemRead == true && newStatus is CIStatus.SndRcvd && newStatus.itemRead != true -> true
     oldStatus.isSent() && newStatus is CIStatus.SndNew -> true
     else -> false
   }

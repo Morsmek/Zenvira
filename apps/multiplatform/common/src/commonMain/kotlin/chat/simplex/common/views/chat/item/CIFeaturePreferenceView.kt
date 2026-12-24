@@ -29,7 +29,7 @@ fun CIFeaturePreferenceView(
     ) {
       Icon(feature.icon, feature.text, Modifier.inlineIcon().size(18.dp), tint = MaterialTheme.colors.secondary)
       if (contact != null && allowed != FeatureAllowed.NO && contact.allowsFeature(feature) && !contact.userAllowsFeature(feature)) {
-        val acceptStyle = SpanStyle(color = MaterialTheme.colors.primary, fontSize = 12.sp)
+        val acceptStyle = SpanStyle(color = MaterialTheme.colors.primary, fontSize = 14.sp, fontWeight = FontWeight.Bold)
         val setParam = feature == ChatFeature.TimedMessages && contact.mergedPreferences.timedMessages.userPreference.pref.ttl == null
         val acceptTextId = if (setParam) MR.strings.accept_feature_set_1_day else MR.strings.accept_feature
         val param = if (setParam) 86400 else null

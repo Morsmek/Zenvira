@@ -590,6 +590,7 @@ processAgentMessageConn cxt user@User {userId} entity gks_ corrId agentConnId ag
                 XMsgUpdate sharedMsgId mContent _ ttl live _msgScope _ -> messageUpdate ct'' sharedMsgId mContent msg msgMeta ttl live
                 XMsgDel sharedMsgId _ _ _ -> messageDelete ct'' sharedMsgId msg msgMeta
                 XMsgReact sharedMsgId _ _ reaction add -> directMsgReaction ct'' sharedMsgId reaction add msg msgMeta
+                XMsgRead msgIds -> directMsgsRead ct'' msgIds
                 -- TODO discontinue XFile
                 XFile fInv -> processFileInvitation' ct'' fInv msg msgMeta
                 XFileCancel sharedMsgId -> xFileCancel ct'' sharedMsgId
@@ -4122,6 +4123,24 @@ processAgentMessageConn cxt user@User {userId} entity gks_ corrId agentConnId ag
         withStore' $ \db -> updateSndMsgDeliveryStatus db connId agentMsgId $ MDSSndRcvd msgRcptStatus
         updateDirectItemStatus ct conn agentMsgId $ CISSndRcvd msgRcptStatus SSPComplete
 
+    -- a contact can only change the status of the messages sent to this contact
+    directMsgsRead :: Contact -> NonEmpty SharedMsgId -> CM ()
+    directMsgsRead ct@Contact {contactId} msgIds = when (featureAllowed SCFReadReceipts forUser ct) $ do
+      cis <- withStore' $ \db -> catMaybes <$> mapM (setItemRead db) (L.toList msgIds)
+      unless (null cis) $ toView $ CEvtChatItemsStatusesUpdated user $ map (AChatItem SCTDirect SMDSnd (DirectChat ct)) cis
+      where
+        setItemRead db msgId =
+          runExceptT (getDirectChatItemBySharedMsgId db user contactId msgId) >>= \case
+            Right (CChatItem SMDSnd ChatItem {meta = CIMeta {itemId, itemStatus}})
+              | canBeRead itemStatus -> eitherToMaybe <$> runExceptT (updateDirectChatItemStatus db user ct itemId CISSndRead)
+            _ -> pure Nothing
+        canBeRead = \case
+          CISSndNew -> True
+          CISSndSent _ -> True
+          CISSndRcvd MROk _ -> True
+          CISSndWarning _ -> True
+          _ -> False
+
     groupMsgReceived :: GroupInfo -> GroupMember -> Connection -> MsgMeta -> NonEmpty MsgReceipt -> CM ()
     groupMsgReceived gInfo m conn@Connection {connId} msgMeta msgRcpts = do
       (gInfo', m', scopeInfo) <- mkGroupChatScope gInfo m
@@ -4157,6 +4176,7 @@ processAgentMessageConn cxt user@User {userId} entity gks_ corrId agentConnId ag
         updateItem :: CChatItem 'CTDirect -> ExceptT StoreError IO (Maybe (ChatItem 'CTDirect 'MDSnd))
         updateItem = \case
           (CChatItem SMDSnd ChatItem {meta = CIMeta {itemStatus = CISSndRcvd _ _}}) -> pure Nothing
+          (CChatItem SMDSnd ChatItem {meta = CIMeta {itemStatus = CISSndRead}}) -> pure Nothing
           (CChatItem SMDSnd ChatItem {meta = CIMeta {itemId, itemStatus}})
             | itemStatus == newStatus -> pure Nothing
             | otherwise -> Just <$> updateDirectChatItemStatus db user ct itemId newStatus

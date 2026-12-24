@@ -514,6 +514,16 @@
         }
       }
     },
+    "x.msg.read": {
+      "properties": {
+        "msgId": {"ref": "base64url"},
+        "params": {
+          "properties": {
+            "msgIds": {"elements": {"ref": "base64url"}}
+          }
+        }
+      }
+    },
     "x.file.acpt": {
       "properties": {
         "msgId": {"ref": "base64url"},

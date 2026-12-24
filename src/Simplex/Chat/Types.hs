@@ -712,6 +712,7 @@ contactUserPreferences user userPreferences contactPreferences connectedIncognit
       files = pref SCFFiles,
       calls = pref SCFCalls,
       sessions = pref SCFSessions,
+      readReceipts = pref SCFReadReceipts,
       commands = contactPreferences >>= commands_
     }
   where
@@ -725,6 +726,7 @@ contactUserPreferences user userPreferences contactPreferences connectedIncognit
         }
       where
         asymmetric SCFTimedMessages = False
+        asymmetric SCFReadReceipts = False
         asymmetric _ = True
         ctUserPref = getPreference f userPreferences
         ctUserPref_ = chatPrefSel f userPreferences

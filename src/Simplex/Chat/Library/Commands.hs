@@ -35,7 +35,7 @@ import qualified Data.ByteString.Char8 as B
 import qualified Data.ByteString.Lazy.Char8 as LB
 import Data.Char
 import Data.Constraint (Dict (..))
-import Data.Either (fromRight, partitionEithers, rights)
+import Data.Either (fromRight, isRight, partitionEithers, rights)
 import Data.Foldable (foldr')
 import Data.Functor (($>))
 import Data.Functor.Identity (Identity (..), runIdentity)
@@ -1282,12 +1282,17 @@ processChatCommand cxt nm = \case
   UserRead -> withUser $ \User {userId} -> processChatCommand cxt nm $ APIUserRead userId
   APIChatRead chatRef@(ChatRef cType chatId scope_) -> withUser $ \_ -> case cType of
     CTDirect -> do
-      user <- withFastStore $ \db -> getUserByContactId db chatId
+      (user, ct) <- withFastStore $ \db -> do
+        user <- getUserByContactId db chatId
+        ct <- getContact db cxt user chatId
+        pure (user, ct)
       ts <- liftIO getCurrentTime
-      timedItems <- withFastStore' $ \db -> do
+      (timedItems, readMsgIds) <- withFastStore' $ \db -> do
         timedItems <- getDirectUnreadTimedItems db user chatId
+        readMsgIds <- if sendsReadReceipts ct then getDirectUnreadMsgIds db user chatId else pure []
         updateDirectChatItemsRead db user chatId
-        setDirectChatItemsDeleteAt db user chatId timedItems ts
+        (,readMsgIds) <$> setDirectChatItemsDeleteAt db user chatId timedItems ts
+      sendReadReceipts user ct readMsgIds
       forM_ timedItems $ \(itemId, deleteAt) -> startProximateTimedItemThread user (chatRef, itemId) deleteAt
       ok user
     CTGroup -> do
@@ -1325,9 +1330,11 @@ processChatCommand cxt nm = \case
         user <- getUserByContactId db chatId
         ct <- getContact db cxt user chatId
         pure (user, ct)
-      timedItems <- withFastStore' $ \db -> do
+      (timedItems, readMsgIds) <- withFastStore' $ \db -> do
+        readMsgIds <- if sendsReadReceipts ct then catMaybes . L.toList <$> mapM (getDirectUnreadMsgId db user chatId) itemIds else pure []
         timedItems <- updateDirectChatItemsReadList db user chatId itemIds
-        setDirectChatItemsDeleteAt db user chatId timedItems =<< getCurrentTime
+        (,readMsgIds) <$> (setDirectChatItemsDeleteAt db user chatId timedItems =<< getCurrentTime)
+      sendReadReceipts user ct readMsgIds
       forM_ timedItems $ \(itemId, deleteAt) -> startProximateTimedItemThread user (chatRef, itemId) deleteAt
       pure $ CRItemsReadForChat user (AChatInfo SCTDirect $ DirectChat ct)
     CTGroup -> do
@@ -5317,6 +5324,20 @@ data ChangedProfileContact = ChangedProfileContact
     mergedProfile' :: Profile,
     conn :: Connection
   }
+
+sendsReadReceipts :: Contact -> Bool
+sendsReadReceipts ct = featureAllowed SCFReadReceipts forUser ct && isRight (contactSendConn_ ct)
+
+sendReadReceipts :: User -> Contact -> [SharedMsgId] -> CM ()
+sendReadReceipts user ct@Contact {contactId} msgIds =
+  unless (null msgIds) . (`catchAllErrors` eToView) . withContactLock "sendReadReceipts" contactId $ sendIds msgIds
+  where
+    -- the IDs in one message are limited to fit its size
+    sendIds ids = forM_ (L.nonEmpty batch) $ \batch' -> do
+      void $ sendDirectContactMessage user ct $ XMsgRead batch'
+      sendIds rest
+      where
+        (batch, rest) = splitAt 200 ids
 
 createContactsSndFeatureItems :: User -> [ChangedProfileContact] -> CM' ()
 createContactsSndFeatureItems user cts =

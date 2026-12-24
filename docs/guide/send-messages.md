@@ -83,6 +83,27 @@ messages.
 To send one disappearing message, type it, then tap and hold the "Send" button
 (right-click on desktop), choose "Disappearing message" and the time.
 
+### How to see when messages are read
+
+One tick next to your message means that it is sent, and two ticks that it is
+delivered. With read receipts, the two ticks turn blue once your contact has
+read the message.
+
+Read receipts are off until both of you agree:
+
+- Tap on name of the conversation and turn on "Read receipts".
+- Your contact sees "offered Read receipts" in the conversation and taps
+  "Accept", or turns on "Read receipts" in the same place.
+
+They work both ways: your contact also sees when you read messages. Either of
+you can turn them off at any time, and then nobody sends them. Messages that
+were already read are not reported when you turn them on. "Mark read" in the chat
+list also tells your contact that you read the messages.
+
+**Please note**: read receipts work in conversations with one contact, not in
+groups, and both of you need 4D2D version 1.2 or later for Android or desktop.
+See [what they reveal](../4d2d/READ_RECEIPTS.md).
+
 ### Sending "live" messages
 
 You can use "live" messages for your recipients to see the messages as you type them, without having to tap "Send" button until it's completed. It can be useful in these scenarios:
